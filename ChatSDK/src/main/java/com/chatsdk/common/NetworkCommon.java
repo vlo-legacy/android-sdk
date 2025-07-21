@@ -14,8 +14,8 @@ public class NetworkCommon {
     public static final String UPLOAD_BASE_URL = Constant.BASE_URL + "uploadphototmp/";
     private static List<String> addr = new ArrayList<>();
     private static List<Integer> port = new ArrayList<>();
-    private static String server_1 = "192.168.1.101";
-    private static String server_2 = "192.168.1.101";
+    private static String server_1 = "192.168.24.103";
+    private static String server_2 = "192.168.24.103";
 
     public static void initAddr() {
         listMasterAzStackServer.clear();
@@ -43,10 +43,10 @@ public class NetworkCommon {
         addr.clear();
         port.clear();
         if (type == AzOptions.TYPE_AZSTACK_SERVER_TEST) {
-            addr.add("192.168.1.101");
+            addr.add("192.168.24.103");
             port.add(8688);
 
-            addr.add("192.168.1.101");
+            addr.add("192.168.24.103");
             port.add(8688);
         } else if (type == AzOptions.TYPE_AZSTACK_SERVER_PRODUCTION) {
             addr.add(server_1);
@@ -62,10 +62,10 @@ public class NetworkCommon {
                 port.add(8688);
             }
         } else if (type == 999) {//burudi
-            addr.add("192.168.1.101");
+            addr.add("192.168.24.103");
             port.add(8688);
         } else if (type == 29) {//tingting
-            addr.add("192.168.1.101");
+            addr.add("192.168.24.103");
             port.add(8691);
         }
     }
