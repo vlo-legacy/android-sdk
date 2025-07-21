@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <item name="chatsdk_gridview" type="id"/>
+    <item name="chatsdk_webview" type="id"/>
+    <item name="chatsdk_scrollview" type="id"/>
+    <item name="chatsdk_selected_view" type="id"/>
+
+</resources>

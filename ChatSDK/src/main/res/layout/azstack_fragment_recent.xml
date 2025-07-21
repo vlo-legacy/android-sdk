@@ -1,0 +1,53 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/v_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/chatsdk_white">
+
+    <TextView
+        android:visibility="gone"
+        android:background="@color/chatsdk_gray_light"
+        android:id="@+id/tvNotifyArpu20"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="@dimen/chatsdk_margin_horizontal"
+        android:text=""
+        android:textSize="16sp" />
+
+
+    <include
+        android:id="@+id/v_keyboard"
+        layout="@layout/azstack_view_keyboard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" />
+
+    <ListView
+        android:id="@+id/lv_recent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/v_keyboard"
+        android:layout_below="@+id/tvNotifyArpu20"
+        android:background="@color/chatsdk_white"
+        android:cacheColorHint="@android:color/transparent"
+        android:divider="@color/chatsdk_gray"
+        android:dividerHeight="0dp"
+        android:fadingEdge="none"
+        android:footerDividersEnabled="true"
+        android:listSelector="@drawable/azstack_orange_selector" />
+
+    <TextView
+        android:id="@+id/tv_no_recents"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/v_keyboard"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:text="@string/chatsdk_no_recents"
+        android:textColor="@color/chatsdk_text_help"
+        android:textSize="@dimen/chatsdk_text_larger2"
+        android:textStyle="normal"
+        android:visibility="visible" />
+
+</RelativeLayout>

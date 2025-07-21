@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/chatsdk_white">
+
+    <Button
+        android:id="@+id/btn_set_theme"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_button_height"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/chatsdk_margin_small"
+        android:layout_marginLeft="@dimen/chatsdk_margin_small"
+        android:layout_marginRight="@dimen/chatsdk_margin_small"
+        android:layout_marginTop="@dimen/chatsdk_margin_small"
+        android:background="@drawable/emma_cus_button_blue"
+        android:text="@string/chatsdk_set_background"
+        android:textColor="@color/chatsdk_app_color"
+        android:textSize="@dimen/chatsdk_text_button"/>
+
+    <com.chatsdk.sephiroth.widget.HListView
+        android:id="@+id/lv_background"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_above="@id/btn_set_theme"
+        android:layout_marginBottom="@dimen/chatsdk_margin_small"
+        android:background="@color/chatsdk_white"
+        android:divider="@color/chatsdk_white"
+        android:dividerHeight="20dp"
+        android:scrollbars="none"/>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/lv_background"
+        android:layout_margin="@dimen/chatsdk_margin_small"
+        android:padding="1dp">
+
+        <ImageView
+            android:id="@+id/imv_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:adjustViewBounds="true"
+            android:background="@color/chatsdk_white"
+            android:scaleType="fitXY"/>
+    </RelativeLayout>
+
+</RelativeLayout>

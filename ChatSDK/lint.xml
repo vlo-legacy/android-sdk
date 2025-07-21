@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <issue id="ClickableViewAccessibility">
+        <ignore path="src/com/bomchat/activity/ChatGroupActivity.java" />
+    </issue>
+    <issue id="DefaultLocale" severity="ignore" />
+    <issue id="InflateParams" severity="ignore">
+        <ignore path="src/com/bomchat/adapter/MessageAdapter.java" />
+    </issue>
+    <issue id="InlinedApi" severity="ignore" />
+    <issue id="NewApi" severity="ignore" />
+    <issue id="SimpleDateFormat" severity="ignore" />
+    <issue id="UseSparseArrays" severity="ignore" />
+</lint>

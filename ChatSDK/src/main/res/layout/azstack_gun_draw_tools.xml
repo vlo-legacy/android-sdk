@@ -1,0 +1,54 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/chatsdk_white"
+    android:gravity="center_vertical"
+    android:minHeight="50dp"
+    android:weightSum="4" >
+
+    <ImageButton
+        android:id="@+id/v_brush"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:adjustViewBounds="true"
+        android:background="@color/chatsdk_app_background"
+        android:minHeight="50dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/azstack_ng_dr_btn_brush_n" />
+
+    <ImageButton
+        android:id="@+id/v_color"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:adjustViewBounds="true"
+        android:background="@color/chatsdk_app_background"
+        android:minHeight="50dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/azstack_ng_dr_btn_color_n" />
+
+    <ImageButton
+        android:id="@+id/v_pen"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:adjustViewBounds="true"
+        android:background="@color/chatsdk_app_background"
+        android:minHeight="50dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/azstack_ng_dr_btn_pen_s" />
+
+    <ImageButton
+        android:id="@+id/v_eraser"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:adjustViewBounds="true"
+        android:background="@color/chatsdk_app_background"
+        android:minHeight="50dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/azstack_ng_dr_btn_eraser_n" />
+
+</LinearLayout>

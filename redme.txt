@@ -1,0 +1,24 @@
+build library sdk
+
+https://github.com/MrKenitvnn/Android-Self-Study/wiki/T%E1%BA%A1o-th%C6%B0-vi%E1%BB%87n-(library-%E2%80%93-aar)-v%E1%BB%9Bi-Android-Studio
+
+— Đối với window:
+
+gradlew.bat clean
+
+gradlew.bat aR
+
+
+— Với linux :
+
+./gradlew clean
+
+./gradlew aR
+
+---------------------------
+Login bintray build maven
+https://bintray.com/login
+username: info@chatsdk.co
+password: abc12345
+
+mở terminal của android studio và chạy lệnh để upload lên bintray: ./gradlew bintrayUpload

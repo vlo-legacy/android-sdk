@@ -1,0 +1,203 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/chatsdk_white"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/chatsdk_tab_file_normal"
+        android:orientation="vertical">
+
+        <com.chatsdk.sephiroth.widget.HListView
+            android:id="@+id/lv_selectec_contacts"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:listSelector="#00000000"
+            android:paddingLeft="15dp"
+            android:paddingRight="15dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/view_create_public"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_button_horizontal_margin"
+        android:background="@color/chatsdk_tab_file_normal"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/cb_create_broadcast"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/azstack_abc_checkbox_off" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginRight="@dimen/chatsdk_margin_larger"
+            android:text="@string/chatsdk_public_broadcast" />
+
+        <ImageView
+            android:id="@+id/cb_create_chanel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/azstack_abc_checkbox_off" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:text="@string/chatsdk_public_chanel" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_dilivery_size"
+        android:background="@color/chatsdk_dilivery_color" />
+
+    <LinearLayout
+        android:id="@+id/v_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/btn_search_back"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:src="@drawable/azstack_type_back" />
+            </FrameLayout>
+
+            <EditText
+                android:id="@+id/et_search_name"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@null"
+                android:gravity="center_vertical"
+                android:hint="@string/chatsdk_enter_name"
+                android:imeOptions="actionSearch"
+                android:inputType="textCapWords"
+                android:paddingLeft="10dp"
+                android:singleLine="true"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_content" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/v_position"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="#f5f5f5"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/et_search_position"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@null"
+                android:gravity="center_vertical"
+                android:hint="@string/chatsdk_enter_position"
+                android:imeOptions="actionSearch"
+                android:inputType="textCapWords"
+                android:paddingLeft="10dp"
+                android:singleLine="true"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_content" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chatsdk_dilivery_size"
+            android:background="@color/chatsdk_dilivery_color" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/v_loading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingBottom="5dp"
+        android:paddingTop="5dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/pr_loading"
+            android:layout_width="20dp"
+            android:layout_height="20dp" />
+
+        <TextView
+            android:id="@+id/tv_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:gravity="center"
+            android:text="@string/chatsdk_loading"
+            android:textColor="@color/chatsdk_text_help"
+            android:textSize="@dimen/chatsdk_text_help" />
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/v_member"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/tv_load_more"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/chatsdk_white"
+            android:gravity="center"
+            android:text="@string/chatsdk_loading"
+            android:textColor="@color/chatsdk_text_sum"
+            android:textSize="@dimen/chatsdk_text_help"
+            android:visibility="gone" />
+
+        <ListView
+            android:id="@+id/lv_contacts"
+            style="@style/AzStack_CustomListView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/tv_load_more"
+            android:cacheColorHint="@color/chatsdk_app_color"
+            android:divider="@null"
+            android:fadingEdge="none"
+            android:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tv_no_search"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="@string/chatsdk_no_result_found"
+            android:textColor="@color/chatsdk_text_help"
+            android:textSize="@dimen/chatsdk_text_larger2"
+            android:textStyle="normal"
+            android:visibility="gone" />
+    </RelativeLayout>
+
+</LinearLayout>

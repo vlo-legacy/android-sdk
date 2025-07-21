@@ -1,0 +1,39 @@
+apply plugin: 'com.github.dcendents.android-maven'
+
+group = 'com.chatsdk.sdk' // CREATE A GROUP ID FOR YOUR LIBRARY
+
+install {
+    repositories.mavenInstaller {
+        pom {
+            project {
+                packaging 'aar'
+                groupId 'com.chatsdk.sdk' // CREATE A GROUP ID FOR YOUR LIBRARY
+                artifactId 'ChatSDK' // THE NAME OF YOUR MODULE
+
+                name 'ChatSDK' // YOUR LIBRARY NAME
+                description 'Azstack sdk android' // YOUR LIBRARY DESCRIPTION
+                url 'http://git.chatsdk.co/v2tien/AzstackSDK-New' // YOUR SITE
+
+                licenses {
+                    license {
+                        name 'The Apache Software License, Version 2.0'
+                        url 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                    }
+                }
+                developers {
+                    developer {
+                        id 'chatsdk' //YOUR ID
+                        name 'chatsdk' //YOUR NAME
+                        email 'info@chatsdk.co' //YOUR EMAIL
+                    }
+                }
+                scm {
+                    connection 'http://git.chatsdk.co/v2tien/AzstackSDK-New.git' // YOUR GIT REPO
+                    developerConnection 'http://git.chatsdk.co/v2tien/AzstackSDK-New.git' // YOUR GIT REPO
+                    url 'http://git.chatsdk.co/v2tien/AzstackSDK-New' // YOUR SITE
+
+                }
+            }
+        }
+    }
+}

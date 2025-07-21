@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/azstack_btn_white_selector">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:id="@+id/v_avatar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="12dp">
+
+            <com.chatsdk.view.CircleImageView
+                android:id="@+id/im_avatar"
+                android:layout_width="@dimen/chatsdk_avatar_row_contact"
+                android:layout_height="@dimen/chatsdk_avatar_row_contact"
+                android:layout_gravity="center" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/v_call"
+            android:layout_width="@dimen/chatsdk_row_size"
+            android:layout_height="@dimen/chatsdk_row_size"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/azstack_btn_white_selector">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@drawable/azstack_ic_call" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@id/v_call"
+            android:layout_toRightOf="@id/v_avatar"
+            android:orientation="vertical"
+            android:paddingRight="10dp">
+
+
+            <com.chatsdk.view.CusTextViewRegular
+                android:id="@+id/tv_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:lines="1"
+                android:scrollHorizontally="true"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_contact_name_row"
+                android:textStyle="normal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/im_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <com.chatsdk.view.CusTextViewRegular
+                    android:id="@+id/tv_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="10dp"
+                    android:textColor="@color/chatsdk_text_status_row"
+                    android:textSize="@dimen/chatsdk_text_contact_status_row" />
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+
+    <View
+        android:id="@+id/v_dilivery"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_dilivery_size"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="80dp"
+        android:background="@color/chatsdk_dilivery_color"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/v_dilivery_emma"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/emma_dilivery"
+        android:visibility="visible" />
+
+</FrameLayout>

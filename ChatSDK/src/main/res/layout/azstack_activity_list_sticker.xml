@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/chatsdk_white"
+              android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ListView
+            android:id="@+id/lv_stickers"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:cacheColorHint="@android:color/transparent"
+            android:divider="@drawable/emma_dilivery"
+            android:dividerHeight="@dimen/chatsdk_dilivery_size"
+            android:listSelector="@android:color/transparent"
+            android:overScrollMode="never"/>
+
+        <LinearLayout
+            android:id="@+id/v_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <ProgressBar
+                android:id="@+id/pr_loading"
+                android:layout_width="20dp"
+                android:layout_height="20dp"/>
+
+            <com.chatsdk.view.CusTextViewRegular
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:text="@string/chatsdk_loading"
+                android:textColor="@color/chatsdk_text_help"
+                android:textSize="@dimen/chatsdk_text_help"/>
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/tv_no_sticker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:text="@string/chatsdk_no_sticker"
+            android:textColor="@color/chatsdk_black"
+            android:textSize="14sp"
+            android:visibility="gone"/>
+    </FrameLayout>
+
+</LinearLayout>

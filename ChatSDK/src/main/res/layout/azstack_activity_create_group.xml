@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/chatsdk_white"
+    android:orientation="vertical"
+    android:padding="@dimen/chatsdk_margin_horizontal" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_row_size"
+        android:gravity="center_vertical"
+        android:orientation="vertical" >
+
+        <EditText
+            android:id="@+id/et_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/azstack_edittext_blue"
+            android:hint="@string/chatsdk_enter_name"
+            android:inputType="textCapWords"
+            android:lines="1"
+            android:maxLength="32"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:textColor="@color/chatsdk_black"
+            android:textCursorDrawable="@null"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_continue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/chatsdk_margin_top"
+        android:background="@drawable/azstack_btn_blue_rect_selector"
+        android:enabled="false"
+        android:gravity="center"
+        android:minHeight="40dp"
+        android:minWidth="200dp"
+        android:text="@string/chatsdk_create_group"
+        android:textColor="@color/chatsdk_white"
+        android:textSize="16sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/chatsdk_margin_top"
+        android:text="@string/chatsdk_help_name"
+        android:textColor="@color/chatsdk_text_help"
+        android:textSize="@dimen/chatsdk_text_help" />
+
+</LinearLayout>

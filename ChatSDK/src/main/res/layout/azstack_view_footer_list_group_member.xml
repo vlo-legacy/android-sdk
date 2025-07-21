@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/azstack_panel"
+    android:orientation="vertical" >
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="@color/chatsdk_gray_light" />
+
+    <LinearLayout
+        android:id="@+id/btn_add_member"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_row_size"
+        android:background="@drawable/azstack_btn_white_selector"
+        android:descendantFocusability="blocksDescendants"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" >
+
+        <FrameLayout
+            android:layout_width="@dimen/chatsdk_row_size"
+            android:layout_height="@dimen/chatsdk_row_size" >
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@color/chatsdk_transparent"
+                android:src="@drawable/azstack_ic_add_friend" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/chatsdk_add_member"
+            android:textColor="@color/chatsdk_app_color"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="@color/chatsdk_gray_light" />
+
+    <LinearLayout
+        android:id="@+id/btn_leave_group"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_row_size"
+        android:background="@drawable/azstack_btn_white_selector"
+        android:descendantFocusability="blocksDescendants"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" >
+
+        <FrameLayout
+            android:layout_width="@dimen/chatsdk_row_size"
+            android:layout_height="@dimen/chatsdk_row_size" >
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@color/chatsdk_transparent"
+                android:src="@drawable/azstack_ic_leave_group" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/chatsdk_leave_group_menu"
+            android:textColor="@color/chatsdk_red_color"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+</LinearLayout>

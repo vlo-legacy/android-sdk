@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/chatsdk_menu_delete"
+        android:icon="@drawable/azstack_ic_menu_delete"
+        android:title="@string/chatsdk_delete"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/chatsdk_menu_copy"
+        android:icon="@drawable/azstack_menu_copy"
+        android:title="@string/chatsdk_copy"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/chatsdk_menu_cancel"
+        android:icon="@drawable/azstack_menu_restore"
+        android:title="@string/chatsdk_cancel_msg"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/chatsdk_menu_forward"
+        android:icon="@drawable/azstack_ic_forward"
+        android:title="@string/chatsdk_forward"
+        android:visible="false"
+        app:showAsAction="always" />
+
+</menu>

@@ -1,0 +1,17 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools" >
+
+    <item
+        android:id="@+id/action_edit_task"
+        android:title="@string/chatsdk_task"
+        android:icon="@drawable/azstack_ic_edit"
+        app:showAsAction="always"/>
+    <item
+        android:id="@+id/action_done_task"
+        android:title="@string/chatsdk_task"
+        android:visible="false"
+        android:icon="@drawable/azstack_ic_ok"
+        app:showAsAction="always"/>
+
+</menu>

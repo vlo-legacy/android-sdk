@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/chatsdk_app_color" >
+
+    <RelativeLayout
+        android:id="@+id/v_headerbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_actionbar_height" >
+
+        <LinearLayout
+            android:id="@+id/v_headerbar_search"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone" >
+
+            <FrameLayout
+                android:id="@+id/btn_search_back"
+                android:layout_width="@dimen/chatsdk_actionbar_height"
+                android:layout_height="@dimen/chatsdk_actionbar_height"
+                android:background="@drawable/azstack_btn_transparent_selector" >
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:src="@drawable/azstack_navigate_back" />
+            </FrameLayout>
+
+            <EditText
+                android:id="@+id/et_search"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginRight="5dp"
+                android:background="@color/chatsdk_transparent"
+                android:gravity="center_vertical"
+                android:hint="@string/chatsdk_search"
+                android:lines="1"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textColor="@color/chatsdk_white"
+                android:textColorHint="@color/chatsdk_text_color_hint"
+                android:textSize="@dimen/chatsdk_text_title" />
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/v_headerbar_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" >
+
+            <FrameLayout
+                android:id="@+id/btn_home"
+                android:layout_width="@dimen/chatsdk_actionbar_height"
+                android:layout_height="@dimen/chatsdk_actionbar_height"
+                android:background="@drawable/azstack_btn_transparent_selector" >
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:src="@drawable/azstack_navigate_back" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/v_menu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:orientation="horizontal" >
+
+                <FrameLayout
+                    android:id="@+id/btn_search"
+                    android:layout_width="@dimen/chatsdk_button_actionbar_width"
+                    android:layout_height="@dimen/chatsdk_actionbar_height"
+                    android:background="@drawable/azstack_btn_transparent_selector"
+                    android:visibility="visible" >
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/azstack_ic_search_white" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/btn_menu_right"
+                    android:layout_width="@dimen/chatsdk_button_actionbar_width"
+                    android:layout_height="@dimen/chatsdk_actionbar_height"
+                    android:background="@drawable/azstack_btn_transparent_selector"
+                    android:visibility="visible" >
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/azstack_ic_ok_white" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/actionbar_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toLeftOf="@id/v_menu"
+                android:layout_toRightOf="@id/btn_home"
+                android:ellipsize="end"
+                android:lines="1"
+                android:singleLine="true"
+                android:text="@string/chatsdk_create_chat_group"
+                android:textColor="@color/chatsdk_white"
+                android:textSize="@dimen/chatsdk_text_title"
+                android:textStyle="normal"
+                android:visibility="visible" />
+        </RelativeLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

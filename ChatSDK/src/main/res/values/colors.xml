@@ -1,0 +1,73 @@
+<resources>
+    <color name="colorPrimary">#3598DC</color>
+    <color name="colorPrimaryDark">#0683d9</color>
+    <color name="chatsdk_transparent">#00000000</color>
+    <color name="chatsdk_transparent_dark">#22000000</color>
+    <color name="chatsdk_red_color">#FF0013</color>
+    <color name="chatsdk_red_color_light">#ffbcc1</color>
+    <color name="chatsdk_cyan">#00f0ff</color>
+    <color name="chatsdk_cyan_light">#99f4fa</color>
+    <color name="chatsdk_grey_light">#f1f1f1</color>
+    <color name="chatsdk_grey">#e1e1e1</color>
+    <color name="chatsdk_gray_dark">#cccccc</color>
+    <color name="chatsdk_gray">#e2e2e2</color>
+    <color name="chatsdk_gray_light">#ededed</color>
+    <color name="chatsdk_dark">#666666</color>
+    <color name="chatsdk_dark_light">#888888</color>
+    <color name="chatsdk_answer">#4ac960</color>
+    <color name="chatsdk_answer_pressed">#3fab52</color>
+    <color name="chatsdk_msg_status">#96e5fe</color>
+    <color name="chatsdk_item_selected">#7ccae6</color>
+    <color name="chatsdk_white">#ffffff</color>
+    <color name="chatsdk_white_transparent">#66ffffff</color>
+    <color name="chatsdk_white_dark">#f9f9f9</color>
+    <color name="chatsdk_txt_pull">#7d7e87</color>
+    <color name="chatsdk_setting_bg">#f0eff4</color>
+    <color name="chatsdk_txt_status">#888888</color>
+    <color name="chatsdk_end_call">#c1372f</color>
+    <color name="chatsdk_end_call_pressed">#b1b1b1</color>
+    <color name="chatsdk_txt_name">#494949</color>
+    <color name="chatsdk_txt_msg">#505050</color>
+    <color name="chatsdk_pic_selected">#887ccae6</color>
+    <color name="chatsdk_black">#000000</color>
+    <color name="chatsdk_background_app">#e4e8e9</color>
+    <color name="chatsdk_footer_bar_home">#888888</color>
+    <color name="chatsdk_popup_menu_black">#cc000000</color>
+    <color name="chatsdk_ab_bg_black">#99000000</color>
+    <color name="chatsdk_tab_file_normal">#fff7f7f7</color>
+
+    <!-- New Style Chat Screen -->
+    <color name="chatsdk_chat_date_color">#666666</color>
+    <color name="chatsdk_white_dark_transparent">#33f9f9f9</color>
+
+    <!-- danh cho nhung dong highlight -->
+    <color name="chatsdk_highlight">#7daecc</color>
+    <color name="chatsdk_status_highlight">#91DBD6</color>
+    <color name="chatsdk_contact_row_highlight">#e2e2e2</color>
+
+    <!-- NEW -->
+    <color name="chatsdk_app_color">#ff3598DC</color>
+    <color name="chatsdk_app_color_light">#ff6DB9ED</color>
+    <color name="chatsdk_app_color_dark">#ff1E7ABA</color>
+    <color name="chatsdk_app_background">#ffE0E3E6</color>
+    <color name="chatsdk_app_disable">#b0b4bb</color>
+    <color name="chatsdk_text_color">#ff666666</color>
+    <color name="chatsdk_text_color_hint">#cfcfcf</color>
+    <color name="chatsdk_text_chat_send">#101010</color>
+    <color name="chatsdk_text_chat_to">#101010</color>
+    <color name="chatsdk_text_chat_time">#a5a5a5</color>
+    <color name="chatsdk_dilivery_contact">#ededed</color>
+    <color name="chatsdk_dilivery_color">#e2e2e2</color>
+    <color name="chatsdk_orange_select">#efd44d</color>
+    <color name="chatsdk_orange">#FFA200</color>
+    <color name="chatsdk_text_name_row">#5a5959</color>
+    <color name="chatsdk_text_status_row">#8b8a8a</color>
+    <color name="chatsdk_text_time">#c2c3c4</color>
+    <color name="chatsdk_text_help">#c2c3c4</color>
+    <color name="chatsdk_attach_background">#fff1f3f5</color>
+    <color name="chatsdk_text_button_dialog">#009688</color>
+    <color name="chatsdk_text_sum">#a5a5a5</color>
+    <color name="chatsdk_message_datetime_header">#ffD6D6D6</color>
+    <color name="chatsdk_green">#13BD16</color>
+
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/chatsdk_row_size"
+    android:background="@color/chatsdk_white" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_row_size"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/chatsdk_margin_larger"
+        android:paddingRight="@dimen/chatsdk_margin_larger" >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical" >
+
+            <TextView
+                android:id="@+id/tv_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_content" />
+
+            <ImageView
+                android:id="@+id/im_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical" >
+
+            <TextView
+                android:id="@+id/tv_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:textColor="@color/chatsdk_text_sum"
+                android:textSize="@dimen/chatsdk_text_sum" />
+
+            <TextView
+                android:id="@+id/tv_call_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:textColor="@color/chatsdk_text_sum"
+                android:textSize="@dimen/chatsdk_text_sum" />
+        </RelativeLayout>
+    </LinearLayout>
+
+</RelativeLayout>

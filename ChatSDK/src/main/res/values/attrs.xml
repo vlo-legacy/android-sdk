@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="AzStack_TriangleView">
+        <attr name="chatsdk_angle" format="integer" />
+        <attr name="chatsdk_directiontriangle" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="AzStack_SlidingKeyboard">
+        <attr name="chatsdk_handle" format="reference" />
+        <attr name="chatsdk_content" format="reference" />
+        <attr name="chatsdk_direction" />
+        <attr name="chatsdk_bottomOffset" format="dimension" />
+        <attr name="chatsdk_topOffset" format="dimension" />
+        <attr name="chatsdk_allowSingleTap" format="boolean" />
+        <attr name="chatsdk_animateOnClick" format="boolean" />
+    </declare-styleable>
+
+    <attr name="chatsdk_direction">
+        <enum name="rightToLeft" value="0" />
+        <enum name="bottomToTop" value="1" />
+        <enum name="leftToRight" value="2" />
+        <enum name="topToBottom" value="3" />
+    </attr>
+
+    <declare-styleable name="AzStack_CircleImageView">
+        <attr name="chatsdk_border" format="boolean"></attr>
+        <attr name="chatsdk_border_width" format="dimension"></attr>
+        <attr name="chatsdk_border_color" format="color"></attr>
+        <attr name="chatsdk_shadow" format="boolean"></attr>
+    </declare-styleable>
+
+    <!-- Cho cac hinh progress -->
+    <declare-styleable name="AzStack_CircleProgress">
+        <attr name="chatsdk_circle_progress" format="integer" />
+        <attr name="chatsdk_circle_max" format="integer" />
+        <attr name="chatsdk_circle_unfinished_color" format="color" />
+        <attr name="chatsdk_circle_finished_color" format="color" />
+        <attr name="chatsdk_circle_text_size" format="dimension" />
+        <attr name="chatsdk_circle_text_color" format="color" />
+        <attr name="chatsdk_circle_prefix_text" format="string" />
+        <attr name="chatsdk_circle_suffix_text" format="string" />
+    </declare-styleable>
+    <declare-styleable name="AzStack_DonutProgress">
+        <attr name="chatsdk_donut_progress" format="integer" />
+        <attr name="chatsdk_donut_max" format="integer" />
+        <attr name="chatsdk_donut_unfinished_color" format="color" />
+        <attr name="chatsdk_donut_finished_color" format="color" />
+        <attr name="chatsdk_donut_finished_stroke_width" format="dimension" />
+        <attr name="chatsdk_donut_unfinished_stroke_width" format="dimension" />
+        <attr name="chatsdk_donut_text_size" format="dimension" />
+        <attr name="chatsdk_donut_text_color" format="color" />
+        <attr name="chatsdk_donut_prefix_text" format="string" />
+        <attr name="chatsdk_donut_suffix_text" format="string" />
+        <attr name="chatsdk_donut_background_color" format="color" />
+        <attr name="chatsdk_donut_inner_bottom_text" format="string" />
+        <attr name="chatsdk_donut_inner_bottom_text_size" format="dimension" />
+        <attr name="chatsdk_donut_inner_bottom_text_color" format="color" />
+    </declare-styleable>
+    <declare-styleable name="AzStack_ArcProgress">
+        <attr name="chatsdk_arc_progress" format="integer" />
+        <attr name="chatsdk_arc_angle" format="float" />
+        <attr name="chatsdk_arc_stroke_width" format="dimension" />
+        <attr name="chatsdk_arc_max" format="integer" />
+        <attr name="chatsdk_arc_unfinished_color" format="color" />
+        <attr name="chatsdk_arc_finished_color" format="color" />
+        <attr name="chatsdk_arc_text_size" format="dimension" />
+        <attr name="chatsdk_arc_text_color" format="color" />
+        <attr name="chatsdk_arc_suffix_text" format="string" />
+        <attr name="chatsdk_arc_suffix_text_size" format="dimension" />
+        <attr name="chatsdk_arc_suffix_text_padding" format="dimension" />
+        <attr name="chatsdk_arc_bottom_text" format="string" />
+        <attr name="chatsdk_arc_bottom_text_size" format="dimension" />
+    </declare-styleable>
+
+</resources>

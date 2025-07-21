@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="list_action_callout" >
+        <item>@string/chatsdk_call_out</item>
+        <item>@string/call_gsm</item>
+        <item>@string/chatsdk_copy</item>
+
+    </string-array>
+
+</resources>

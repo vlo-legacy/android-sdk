@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bgTask"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="@dimen/chatsdk_margin_normal"
+    android:paddingTop="@dimen/chatsdk_margin_normal">
+
+    <ImageView
+        android:id="@+id/btn_resend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="@dimen/chatsdk_margin_normal"
+        android:src="@drawable/azstack_ic_resend" />
+
+    <FrameLayout
+        android:id="@+id/v_avatar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="@dimen/chatsdk_margin_normal"
+        android:layout_marginRight="@dimen/chatsdk_margin_normal">
+
+        <com.chatsdk.view.CircleImageView
+            android:id="@+id/imv_avatar"
+            android:layout_width="@dimen/emma_avatar_chat_size"
+            android:layout_height="@dimen/emma_avatar_chat_size"
+            android:layout_gravity="center"
+            android:src="@drawable/azstack_avatar_default" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/v_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="@dimen/chatsdk_margin_normal"
+        android:layout_toLeftOf="@+id/btn_resend"
+        android:layout_toRightOf="@+id/v_avatar"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_chat_name"
+                android:textStyle="normal" />
+
+            <TextView
+                android:id="@+id/tv_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/chatsdk_margin_small"
+                android:textColor="@color/chatsdk_text_chat_time"
+                android:textSize="@dimen/chatsdk_text_chat_time"
+                android:textStyle="normal" />
+
+            <ImageView
+                android:id="@+id/im_status_sent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/chatsdk_margin_small"
+                android:src="@drawable/azstack_message_sending" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/view_task"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/chatsdk_margin_small"
+            android:background="@drawable/emma_shape_buble_chat"
+            android:orientation="vertical"
+            android:padding="@dimen/chatsdk_margin_normal">
+
+            <TextView
+                android:id="@+id/tv_name_assign"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="Luân nguyễn"
+                android:textColor="@color/chatsdk_text_chat_send"
+                android:textSize="@dimen/chatsdk_text_chat_time" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/chatsdk_margin_small"
+                android:orientation="horizontal"
+                android:weightSum="4">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/chatsdk_margin_small"
+                    android:layout_weight="3"
+                    android:text="@string/chatsdk_assign_to"
+                    android:textColor="@color/chatsdk_text_chat_time"
+                    android:textSize="@dimen/chatsdk_text_chat_time"
+                    android:textStyle="normal" />
+
+                <TextView
+                    android:id="@+id/tv_name_assigned"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Tien Vu"
+                    android:textColor="@color/chatsdk_text_chat_send"
+                    android:textSize="@dimen/chatsdk_text_sum"
+                    android:textStyle="normal" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/chatsdk_margin_small"
+                android:orientation="horizontal"
+                android:weightSum="4">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/chatsdk_margin_small"
+                    android:layout_weight="3"
+                    android:text="@string/chatsdk_dateline"
+                    android:textColor="@color/chatsdk_text_chat_time"
+                    android:textSize="@dimen/chatsdk_text_chat_time"
+                    android:textStyle="normal" />
+
+                <TextView
+                    android:id="@+id/tv_due_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="25/04/2016 -- 26/04/2016"
+                    android:textColor="@color/chatsdk_text_chat_send"
+                    android:textSize="@dimen/chatsdk_text_chat_time"
+                    android:textStyle="normal" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_title_task"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/chatsdk_margin_small"
+                android:maxLines="2"
+                android:text="Lam Prototype task trong sdk"
+                android:textColor="@color/chatsdk_app_color"
+                android:textSize="@dimen/chatsdk_text_sum"
+                android:textStyle="normal" />
+
+            <LinearLayout
+                android:id="@+id/v_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imv_status_task"
+                    android:layout_width="@dimen/chatsdk_margin_horizontal"
+                    android:layout_height="@dimen/chatsdk_margin_vertical"
+                    android:src="@drawable/azstack_abc_checkbox_off"
+                    android:textColor="@color/chatsdk_text_chat_send"
+                    android:textSize="@dimen/chatsdk_text_chat_time" />
+
+                <TextView
+                    android:id="@+id/tv_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chatsdk_task_no_done"
+                    android:textColor="@color/chatsdk_text_chat_send"
+                    android:textSize="@dimen/chatsdk_text_chat_time" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

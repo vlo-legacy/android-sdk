@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:background="@drawable/emma_btn_white_dark_selector">
+
+    <RelativeLayout
+        android:id="@+id/v_contact_row"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_row_size"
+        android:background="@drawable/emma_btn_white_dark_selector"
+        android:descendantFocusability="blocksDescendants"
+        android:minHeight="@dimen/chatsdk_row_size">
+
+        <FrameLayout
+            android:id="@+id/v_avatar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="24dp">
+
+            <com.chatsdk.view.CircleImageView
+                android:id="@+id/im_avatar"
+                android:layout_width="@dimen/chatsdk_avatar_row_contact"
+                android:layout_height="@dimen/chatsdk_avatar_row_contact"
+                android:contentDescription="@string/chatsdk_desc"
+                android:src="@drawable/azstack_ic_male"/>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/im_admin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="10dp"
+            android:text="@string/chatsdk_admin"
+            android:textColor="@color/chatsdk_text_sum"
+            android:textSize="@dimen/chatsdk_text_contact_status_row"
+            android:textStyle="bold"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="12dp"
+            android:layout_toLeftOf="@id/im_admin"
+            android:layout_toRightOf="@id/v_avatar"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <com.chatsdk.view.CusTextViewRegular
+                android:id="@+id/contactName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lines="1"
+                android:textColor="@color/chatsdk_txt_name"
+                android:textSize="@dimen/chatsdk_text_contact_name_row"
+                android:textStyle="normal"/>
+
+            <com.chatsdk.view.CusTextViewRegular
+                android:id="@+id/tv_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:lines="1"
+                android:textColor="@color/chatsdk_text_sum"
+                android:textSize="@dimen/chatsdk_text_contact_status_row"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/v_dilivery"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/emma_dilivery"/>
+    </RelativeLayout>
+
+</FrameLayout>

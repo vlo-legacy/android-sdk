@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/chatsdk_menu_call_visitor"
+        android:icon="@drawable/azstack_ic_menu_call_white"
+        android:title="@string/chatsdk_call"
+        android:visible="false"
+        app:showAsAction="always" />
+
+
+    <item
+        android:id="@+id/chatsdk_menu_more"
+        android:icon="@drawable/azstack_ic_menu_more"
+        android:title="@string/chatsdk_more"
+        android:visible="true"
+        app:showAsAction="always">
+        <menu>
+            <item
+                android:id="@+id/chatsdk_menu_end_support"
+                android:title="@string/chatsdk_end_support"
+                android:visible="false"
+                app:showAsAction="never" />
+            <item
+                android:id="@+id/chatsdk_menu_info"
+                android:title="@string/chatsdk_details"
+                android:visible="false"
+                app:showAsAction="collapseActionView" />
+            <item
+                android:id="@+id/chatsdk_menu_favorite"
+                android:title="@string/chatsdk_add_favorite_chat"
+                android:visible="false"
+                app:showAsAction="collapseActionView" />
+            <item
+                android:id="@+id/chatsdk_menu_background"
+                android:title="@string/chatsdk_background"
+                android:visible="false"
+                app:showAsAction="collapseActionView" />
+
+            <item
+                android:id="@+id/chatsdk_mute_notification"
+                android:title="@string/chatsdk_mute_notification"
+                android:visible="false"
+                app:showAsAction="collapseActionView" />
+        </menu>
+    </item>
+</menu>

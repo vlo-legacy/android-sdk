@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:installLocation="auto"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <!--<permission-->
+        <!--android:name="chatsdk.permission.MAPS_RECEIVE"-->
+        <!--android:protectionLevel="signature" />-->
+
+    <!--<uses-permission android:name="android.permission.READ_CONTACTS" />-->
+    <!--<uses-permission android:name="android.permission.READ_SMS" />-->
+    <!--<uses-permission android:name="android.permission.WRITE_CONTACTS" />-->
+    <!--<uses-permission android:name="android.permission.WRITE_SMS" />-->
+    <!--<uses-permission android:name="android.permission.RECEIVE_SMS" />-->
+    <!--<uses-permission android:name="android.permission.SEND_SMS" />-->
+    <!--<uses-permission android:name="chatsdk.permission.MAPS_RECEIVE" />-->
+    <!--<uses-permission android:name="android.permission.INTERNET" />-->
+    <!--<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />-->
+    <!--<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />-->
+    <!--<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />-->
+    <!--<uses-permission android:name="android.permission.CAMERA" />-->
+    <!--<uses-permission android:name="android.permission.VIBRATE" />-->
+    <!--<uses-permission android:name="android.permission.RECORD_AUDIO" />-->
+    <!--<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />-->
+    <!--<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />-->
+    <!--<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />-->
+    <!--<uses-permission android:name="android.permission.DISABLE_KEYGUARD" />-->
+    <!--<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />-->
+    <!--<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />-->
+    <!--<uses-permission android:name="android.permission.GET_TASKS" />-->
+    <!--<uses-permission android:name="com.sonyericsson.home.permission.BROADCAST_BADGE" />-->
+    <!--<uses-permission android:name="android.permission.READ_PHONE_STATE" />-->
+
+    <!--<permission-->
+        <!--android:name="chatsdk.permission.C2D_MESSAGE"-->
+        <!--android:protectionLevel="signature" />-->
+
+    <!--<uses-permission android:name="chatsdk.permission.C2D_MESSAGE" />-->
+    <!--&lt;!&ndash; App receives GCM messages. &ndash;&gt;-->
+    <!--<uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />-->
+    <!--&lt;!&ndash; GCM requires a Google account. &ndash;&gt;-->
+    <!--<uses-permission android:name="android.permission.GET_ACCOUNTS" />-->
+    <!--&lt;!&ndash; Keeps the processor from sleeping when a message is received. &ndash;&gt;-->
+    <!--<uses-permission android:name="android.permission.WAKE_LOCK" />-->
+
+    <!--<uses-feature android:name="android.hardware.camera" />-->
+    <!--<uses-feature android:name="android.hardware.camera.autofocus" />-->
+    <!--<uses-feature-->
+        <!--android:glEsVersion="0x00020000"-->
+        <!--android:required="true" />-->
+
+    <!--<application-->
+        <!--android:name="az.sample.CusApplication"-->
+        <!--android:alwaysRetainTaskState="true"-->
+        <!--android:icon="@drawable/azstack_notify_icon"-->
+        <!--android:label="@string/chatsdk_cloud_sample"-->
+        <!--android:largeHeap="true">-->
+
+        <!--&lt;!&ndash; activity chatsdk &ndash;&gt;-->
+        <!--<activity-->
+            <!--android:name="az.sample.SampleActivity"-->
+            <!--android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"-->
+            <!--android:launchMode="singleTask"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="android.intent.action.MAIN" />-->
+                <!--<category android:name="android.intent.category.LAUNCHER" />-->
+            <!--</intent-filter>-->
+        <!--</activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ChatRoomListActivity"-->
+            <!--android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"-->
+            <!--android:launchMode="singleTask"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ChatRoomInfoActivity"-->
+            <!--android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"-->
+            <!--android:launchMode="singleTask"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ChatRoomActivity"-->
+            <!--android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"-->
+            <!--android:launchMode="singleTask"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ChatActivity"-->
+            <!--android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"-->
+            <!--android:launchMode="singleTask"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ChatGroupActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:launchMode="singleTask"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.CallFromActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.CallToActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.FreeCallActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.CallOutFromActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.CallOutSentActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.IncomingCallActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.RecentDetailActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ViewPhotoActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/Theme.AppCompat.NoActionBar"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ReviewPhotoActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/Theme.AppCompat.NoActionBar"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ConversationActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.RecentActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.GroupListActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.GroupInfoActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Light"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.SendLocationActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ShowLocationActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ForwardActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.SelectContactChatGroupActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.SelectContactPageActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.FileExplorerActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.SelectContactChatActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.GunDrawActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.GunGGalleryActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.GunGDirectoryActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.FileDetailActivity"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"></activity>-->
+        <!--&lt;!&ndash;<activity&ndash;&gt;-->
+        <!--&lt;!&ndash;android:name="chatsdk.activity.TaskNewActivity"&ndash;&gt;-->
+        <!--&lt;!&ndash;android:screenOrientation="portrait"&ndash;&gt;-->
+        <!--&lt;!&ndash;android:theme="@style/AzStackTheme.Emma"></activity>&ndash;&gt;-->
+        <!--&lt;!&ndash;<activity&ndash;&gt;-->
+        <!--&lt;!&ndash;android:name="chatsdk.activity.TaskDetailActivity"&ndash;&gt;-->
+        <!--&lt;!&ndash;android:screenOrientation="portrait"&ndash;&gt;-->
+        <!--&lt;!&ndash;android:theme="@style/AzStackTheme.Emma"></activity>&ndash;&gt;-->
+        <!--&lt;!&ndash;<activity&ndash;&gt;-->
+        <!--&lt;!&ndash;android:name="chatsdk.activity.TaskActivity"&ndash;&gt;-->
+        <!--&lt;!&ndash;android:screenOrientation="portrait"&ndash;&gt;-->
+        <!--&lt;!&ndash;android:theme="@style/AzStackTheme.Emma"></activity>&ndash;&gt;-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ChatBroadcastActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:launchMode="singleTask"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/AzStackTheme.Emma"-->
+            <!--android:windowSoftInputMode="stateHidden|adjustResize"></activity>-->
+        <!--<activity-->
+            <!--android:name="chatsdk.activity.ViewPagerPhotoActivity"-->
+            <!--android:configChanges="keyboardHidden|orientation|screenSize"-->
+            <!--android:screenOrientation="portrait"-->
+            <!--android:theme="@style/Theme.AppCompat.NoActionBar"></activity>-->
+
+        <!--<receiver android:name=".service.AzStackHeadsetIntentReceiver">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="android.intent.action.HEADSET_PLUG" />-->
+            <!--</intent-filter>-->
+        <!--</receiver>-->
+
+        <!--<meta-data-->
+            <!--android:name="com.google.android.maps.v2.API_KEY"-->
+            <!--android:value="AIzaSyB9srUVqAcbHHAJaeNcMWaHx7bThvYrbq0" />-->
+        <!--<meta-data-->
+            <!--android:name="com.google.android.gms.version"-->
+            <!--android:value="@integer/google_play_services_version" />-->
+
+        <!--<service-->
+            <!--android:name="chatsdk.AzStackInstanceIDListenerService"-->
+            <!--android:exported="false">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="com.google.android.gms.iid.InstanceID" />-->
+            <!--</intent-filter>-->
+        <!--</service>-->
+        <!--<service-->
+            <!--android:name="chatsdk.RegistrationIntentService"-->
+            <!--android:exported="false" />-->
+        <!--&lt;!&ndash; [END gcm_service] &ndash;&gt;-->
+    <!--</application>-->
+</manifest>

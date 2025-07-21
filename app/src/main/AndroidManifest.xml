@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.chatsdk.sample">
+
+    <!--<uses-sdk-->
+    <!--android:minSdkVersion="16"-->
+    <!--android:targetSdkVersion="28" />-->
+
+    <permission
+        android:name="com.chatsdk.sample.permission.MAPS_RECEIVE"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+    <uses-permission android:name="com.android.launcher.permission.UNINSTALL_SHORTCUT" />
+    <uses-permission android:name="com.chatsdk.sample.permission.MAPS_RECEIVE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.GET_TASKS" />
+
+    <!-- [START gcm_permission] -->
+    <permission
+        android:name="com.chatsdk.sample.permission.C2D_MESSAGE"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.chatsdk.sample.permission.C2D_MESSAGE" />
+    <!-- App receives GCM messages. -->
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+    <!-- GCM requires a Google account. -->
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <!-- Keeps the processor from sleeping when a message is received. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- [END gcm_permission] -->
+
+    <uses-feature android:name="android.hardware.camera" />
+    <uses-feature
+        android:glEsVersion="0x00020000"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:name="com.chatsdk.sample.MyApplication"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        tools:ignore="GoogleAppIndexingWarning">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.chatsdk.sample.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <activity
+            android:name="com.chatsdk.sample.activity.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.chatsdk.sample.activity.ChatWithActivity"
+            android:label="@string/app_name"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.chatsdk.sample.activity.CreateGroupActivity"
+            android:label="@string/app_name"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+
+        <!-- ChatSDK activities-->
+
+        <activity
+            android:name="com.chatsdk.activity.ChatActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name="com.chatsdk.activity.ChatGroupActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name="com.chatsdk.activity.CallFromActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.CallToActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.CallOutSentActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.CallOutWRTCActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.CallInWRTCActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.ViewPagerPhotoActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+        <activity
+            android:name="com.chatsdk.activity.ReviewPhotoActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+        <activity
+            android:name="com.chatsdk.activity.ConversationActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.GroupListActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.GroupInfoActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.SendLocationActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.ShowLocationActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.ForwardActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.FileExplorerActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name="com.chatsdk.activity.GunDrawActivity"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name="com.chatsdk.activity.GunGGalleryActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.GunGDirectoryActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.SelectContactPageActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.StickerDetailActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.StickerListActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.PublicGroupListActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.RecentDetailActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <activity
+            android:name="com.chatsdk.activity.RecentActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+
+        <activity
+            android:name="com.chatsdk.activity.TestCallInActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AzStackTheme.Light" />
+        <!-- ChatSDK activities-->
+
+        <!-- [START gcm_receiver] -->
+        <receiver
+            android:name="com.google.android.gms.gcm.GcmReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+
+                <category android:name="com.chatsdk.sample" />
+            </intent-filter>
+        </receiver>
+        <!-- [END gcm_receiver] -->
+
+
+        <!-- [START gcm_service] -->
+        <service
+            android:name="com.chatsdk.sample.MyGcmListenerService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.chatsdk.AzStackInstanceIDListenerService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.android.gms.iid.InstanceID" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.chatsdk.RegistrationIntentService"
+            android:exported="false" />
+        <!-- [END gcm_service] -->
+
+        <meta-data
+            android:name="com.google.android.maps.v2.API_KEY"
+            android:value="AIzaSyD9tNZ77JIyKjkjjqTxX4Znr4rGf2YHY6Y" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <service android:name="com.chatsdk.service.CallNotificationService" />
+    </application>
+
+</manifest>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@color/chatsdk_transparent"
+    android:clickable="false"
+    android:focusable="false" >
+
+    <LinearLayout
+        android:id="@+id/v_suggest"
+        android:layout_width="@dimen/chatsdk_row_size"
+        android:layout_height="@dimen/chatsdk_row_size"
+        android:gravity="center_horizontal"
+        android:orientation="vertical" >
+
+        <com.chatsdk.view.CircleImageView
+            android:id="@+id/imv_avatar"
+            android:layout_width="@dimen/chatsdk_avatar_size"
+            android:layout_height="@dimen/chatsdk_avatar_size"
+            android:src="@drawable/azstack_avatar_default" />
+
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lines="1"
+            android:singleLine="true"
+            android:textColor="@color/chatsdk_black"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</RelativeLayout>

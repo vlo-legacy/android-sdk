@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.chatsdk.view.uikit.AzActionbarRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/actionbar_left"
+    android:background="@color/chatsdk_app_color"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        android:descendantFocusability="blocksDescendants"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingRight="5dp" >
+
+        <FrameLayout
+            android:id="@+id/btn_home"
+            android:layout_width="@dimen/chatsdk_actionbar_height"
+            android:layout_height="@dimen/chatsdk_actionbar_height"
+            android:background="@drawable/azstack_actionbar_transparent_selectable" >
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:paddingRight="0dp"
+                android:src="@drawable/azstack_navigate_back" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:ellipsize="end"
+            android:lines="1"
+            android:textColor="@color/chatsdk_white"
+            android:textSize="20sp"
+            android:textStyle="normal" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btn_menu_right"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/azstack_actionbar_transparent_selectable"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/azstack_ic_ok_white"
+        android:visibility="gone" />
+
+</com.chatsdk.view.uikit.AzActionbarRelativeLayout>

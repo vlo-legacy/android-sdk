@@ -1,0 +1,16 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <item
+        android:id="@+id/chatsdk_action_search"
+        android:icon="@drawable/azstack_ic_search_dark"
+        android:title="@string/chatsdk_search"
+        android:visible="true"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_invite"
+        android:icon="@drawable/emma_ic_new_public_chat"
+        android:title="@string/chatsdk_new_chanel"
+        app:showAsAction="always" />
+
+</menu>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="3dp">
+
+    <!--<RelativeLayout-->
+    <!--android:layout_width="match_parent"-->
+    <!--android:layout_height="wrap_content">-->
+
+    <RelativeLayout
+        android:id="@+id/v_avatar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="3dp"
+        android:layout_marginRight="3dp">
+
+        <CheckBox
+            android:id="@+id/cb_select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:button="@drawable/azstack_radiobutton"
+            android:clickable="false"
+            android:enabled="false"
+            android:focusable="false"
+            android:visibility="gone" />
+
+        <com.chatsdk.view.CircleImageView
+            android:id="@+id/imv_avatar"
+            android:layout_width="@dimen/chatsdk_avatar_chat_size"
+            android:layout_height="@dimen/chatsdk_avatar_chat_size"
+            android:layout_centerInParent="true"
+            android:src="@drawable/azstack_avatar_contact_large" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/v_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/azstack_bg_bubble_chat_to_2"
+        android:orientation="vertical"
+        android:paddingBottom="5dp"
+        android:paddingLeft="12dp"
+        android:paddingRight="5dp"
+        android:paddingTop="5dp">
+
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/chatsdk_margin_small"
+            android:textColor="@color/chatsdk_dark"
+            android:textSize="@dimen/chatsdk_text_chat_name"
+            android:textStyle="normal"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/im_file"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_name"
+            android:adjustViewBounds="true"
+            android:src="@drawable/azstack_location_msg" />
+
+        <TextView
+            android:id="@+id/tv_address"
+            android:layout_width="190dp"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/im_file"
+            android:layout_marginLeft="8dp"
+            android:layout_marginTop="8dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/chatsdk_text_chat_to"
+            android:textSize="@dimen/chatsdk_text_chat_time" />
+
+        <TextView
+            android:id="@+id/tv_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignRight="@id/im_file"
+            android:layout_below="@id/tv_address"
+            android:paddingRight="3dp"
+            android:textColor="@color/chatsdk_text_chat_time"
+            android:textSize="@dimen/chatsdk_text_chat_time"
+            android:textStyle="normal" />
+    </RelativeLayout>
+    <!--</RelativeLayout>-->
+
+</LinearLayout>
