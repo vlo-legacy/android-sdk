@@ -54,7 +54,7 @@ public class QuickAction extends PopupWindows implements OnDismissListener {
 	public QuickAction(Context context) {
 		super(context);
 		mInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-		setRootViewId(R.layout.azstack_popup_vertical);
+		setRootViewId(R.layout.chatsdk_popup_vertical);
 		mAnimStyle = ANIM_AUTO;
 		mChildPos = 0;
 	}
@@ -125,7 +125,7 @@ public class QuickAction extends PopupWindows implements OnDismissListener {
 		String title = action.getTitle();
 		Drawable icon = action.getIcon();
 
-		View container = mInflater.inflate(R.layout.azstack_popup_item_vertical, null);
+		View container = mInflater.inflate(R.layout.chatsdk_popup_item_vertical, null);
 
 		ImageView img = (ImageView) container.findViewById(R.id.iv_icon);
 		TextView text = (TextView) container.findViewById(R.id.tv_text);
@@ -264,35 +264,35 @@ public class QuickAction extends PopupWindows implements OnDismissListener {
 
 		switch (mAnimStyle) {
 		case ANIM_GROW_FROM_LEFT:
-			mWindow.setAnimationStyle((onTop) ? R.style.AzStack_Animations_PopUpMenu_Left
-					: R.style.AzStack_Animations_PopDownMenu_Left);
+			mWindow.setAnimationStyle((onTop) ? R.style.ChatSdk_Animations_PopUpMenu_Left
+					: R.style.ChatSdk_Animations_PopDownMenu_Left);
 			break;
 
 		case ANIM_GROW_FROM_RIGHT:
-			mWindow.setAnimationStyle((onTop) ? R.style.AzStack_Animations_PopUpMenu_Right
-					: R.style.AzStack_Animations_PopDownMenu_Right);
+			mWindow.setAnimationStyle((onTop) ? R.style.ChatSdk_Animations_PopUpMenu_Right
+					: R.style.ChatSdk_Animations_PopDownMenu_Right);
 			break;
 
 		case ANIM_GROW_FROM_CENTER:
-			mWindow.setAnimationStyle((onTop) ? R.style.AzStack_Animations_PopUpMenu_Center
-					: R.style.AzStack_Animations_PopDownMenu_Center);
+			mWindow.setAnimationStyle((onTop) ? R.style.ChatSdk_Animations_PopUpMenu_Center
+					: R.style.ChatSdk_Animations_PopDownMenu_Center);
 			break;
 
 		case ANIM_REFLECT:
-			mWindow.setAnimationStyle((onTop) ? R.style.AzStack_Animations_PopUpMenu_Reflect
-					: R.style.AzStack_Animations_PopDownMenu_Reflect);
+			mWindow.setAnimationStyle((onTop) ? R.style.ChatSdk_Animations_PopUpMenu_Reflect
+					: R.style.ChatSdk_Animations_PopDownMenu_Reflect);
 			break;
 
 		case ANIM_AUTO:
 			if (arrowPos <= screenWidth / 4) {
-				mWindow.setAnimationStyle((onTop) ? R.style.AzStack_Animations_PopUpMenu_Left
-						: R.style.AzStack_Animations_PopDownMenu_Left);
+				mWindow.setAnimationStyle((onTop) ? R.style.ChatSdk_Animations_PopUpMenu_Left
+						: R.style.ChatSdk_Animations_PopDownMenu_Left);
 			} else if (arrowPos > screenWidth / 4 && arrowPos < 3 * (screenWidth / 4)) {
-				mWindow.setAnimationStyle((onTop) ? R.style.AzStack_Animations_PopUpMenu_Center
-						: R.style.AzStack_Animations_PopDownMenu_Center);
+				mWindow.setAnimationStyle((onTop) ? R.style.ChatSdk_Animations_PopUpMenu_Center
+						: R.style.ChatSdk_Animations_PopDownMenu_Center);
 			} else {
-				mWindow.setAnimationStyle((onTop) ? R.style.AzStack_Animations_PopUpMenu_Right
-						: R.style.AzStack_Animations_PopDownMenu_Right);
+				mWindow.setAnimationStyle((onTop) ? R.style.ChatSdk_Animations_PopUpMenu_Right
+						: R.style.ChatSdk_Animations_PopDownMenu_Right);
 			}
 
 			break;

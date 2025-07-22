@@ -24,7 +24,7 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.activity.RecentDetailActivity;
 import com.chatsdk.adapter.RecentAdapter;
@@ -67,10 +67,10 @@ public class AzRecentFragment extends MFragment implements CallBack {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_fragment_recent, null);
+        View view = inflater.inflate(R.layout.chatsdk_fragment_recent, null);
 
         tvNotifyArpu20 = (TextView) view.findViewById(R.id.tvNotifyArpu20);
-        outAnimation = (Animation) AnimationUtils.loadAnimation(getActivity(), R.anim.azstack_out_animation);
+        outAnimation = (Animation) AnimationUtils.loadAnimation(getActivity(), R.anim.chatsdk_out_animation);
         outAnimation.setAnimationListener(new AnimationListener() {
 
             @Override
@@ -87,7 +87,7 @@ public class AzRecentFragment extends MFragment implements CallBack {
                 vKeyboard.setVisibility(View.GONE);
             }
         });
-        inAnimation = (Animation) AnimationUtils.loadAnimation(getActivity(), R.anim.azstack_in_animation);
+        inAnimation = (Animation) AnimationUtils.loadAnimation(getActivity(), R.anim.chatsdk_in_animation);
         inAnimation.setAnimationListener(new AnimationListener() {
 
             @Override
@@ -221,7 +221,7 @@ public class AzRecentFragment extends MFragment implements CallBack {
 
         // String textHelp = getString(R.string.chatsdk_call_help);
         // ImageSpan spanImage = new ImageSpan(getActivity(),
-        // R.drawable.azstack_ic_call_black);
+        // R.drawable.chatsdk_ic_call_black);
         // int index = textHelp.indexOf("[icon]");
         // spanTextHelp = new SpannableString(textHelp);
         // spanTextHelp.setSpan(spanImage, index, index + 6, 0);
@@ -237,7 +237,7 @@ public class AzRecentFragment extends MFragment implements CallBack {
                 intent.putExtra("userId", recent.getUserId());
                 intent.putExtra("type", recent.getType());
                 intent.putExtra("name", recent.getName());
-                intent.putExtra("azStackUserId", recent.getAppUserId());
+                intent.putExtra("chatSdkUserId", recent.getAppUserId());
                 startActivity(intent);
             }
         });
@@ -248,8 +248,8 @@ public class AzRecentFragment extends MFragment implements CallBack {
             @Override
             public boolean onTouch(View arg0, MotionEvent arg1) {
                 if (isShowKeyboard) {
-                    if (AzStackClient.getInstance().azStackKeyboardRecentListener != null)
-                        AzStackClient.getInstance().azStackKeyboardRecentListener.onShow(false);
+                    if (ChatSdkClient.getInstance().chatSdkKeyboardRecentListener != null)
+                        ChatSdkClient.getInstance().chatSdkKeyboardRecentListener.onShow(false);
 
                     // hide keyboard
                     vKeyboard.startAnimation(outAnimation);
@@ -266,8 +266,8 @@ public class AzRecentFragment extends MFragment implements CallBack {
             @Override
             public boolean onTouch(View arg0, MotionEvent arg1) {
                 if (isShowKeyboard) {
-                    if (AzStackClient.getInstance().azStackKeyboardRecentListener != null)
-                        AzStackClient.getInstance().azStackKeyboardRecentListener.onShow(false);
+                    if (ChatSdkClient.getInstance().chatSdkKeyboardRecentListener != null)
+                        ChatSdkClient.getInstance().chatSdkKeyboardRecentListener.onShow(false);
 
                     // hide keyboard
                     vKeyboard.startAnimation(outAnimation);
@@ -303,8 +303,8 @@ public class AzRecentFragment extends MFragment implements CallBack {
             tvNotifyArpu20.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    if (AzStackClient.getInstance().getAzStackClickNotifyARPUListener() != null) {
-                        AzStackClient.getInstance().getAzStackClickNotifyARPUListener().onClick();
+                    if (ChatSdkClient.getInstance().getChatSdkClickNotifyARPUListener() != null) {
+                        ChatSdkClient.getInstance().getChatSdkClickNotifyARPUListener().onClick();
                     }
                 }
             });
@@ -393,15 +393,15 @@ public class AzRecentFragment extends MFragment implements CallBack {
             String phoneNumber = etKeyboardPhone.getText().toString();
             String name = phoneNumber;
 
-            if (AzStackClient.getInstance().azStackKeyboardRecentListener != null) {
-                String name2 = AzStackClient.getInstance().azStackKeyboardRecentListener.getContactNameByPhoneNumber(phoneNumber);
+            if (ChatSdkClient.getInstance().chatSdkKeyboardRecentListener != null) {
+                String name2 = ChatSdkClient.getInstance().chatSdkKeyboardRecentListener.getContactNameByPhoneNumber(phoneNumber);
                 if (name2 != null && name2.length() > 0)
                     name = name2;
             }
 
             // kiem tra xem phonenumber nay la ai
             if (phoneNumber.length() > 0) {
-                AzStackClient.getInstance().startNewCallOut(getActivity(), null, name,
+                ChatSdkClient.getInstance().startNewCallOut(getActivity(), null, name,
                         null, phoneNumber, "");
                 etKeyboardPhone.setText("");
             }

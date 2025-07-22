@@ -28,7 +28,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.SendPacketBusiness;
 import com.chatsdk.business.UserManager;
@@ -108,7 +108,7 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_income_call);
+        setContentView(R.layout.chatsdk_activity_income_call);
 
         Utils.log("start IncomingCallActivity");
 
@@ -175,8 +175,8 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
                                 reset();
                                 Common.isCalling = false;
                                 unRegisterListener();
-                                if (AzStackClient.getInstance().getChatBackListener() != null) {
-                                    //AzStackClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
+                                if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+                                    //ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
                                 }
                                 finish();
                             }
@@ -240,9 +240,9 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
 
         if (avatar != null) {
             DisplayImageOptions options = new DisplayImageOptions.Builder()
-                    .showImageOnLoading(R.drawable.azstack_avatar_contact_large)
-                    .showImageForEmptyUri(R.drawable.azstack_avatar_contact_large)
-                    .showImageOnFail(R.drawable.azstack_avatar_contact_large).cacheInMemory(true).cacheOnDisk(true)
+                    .showImageOnLoading(R.drawable.chatsdk_avatar_contact_large)
+                    .showImageForEmptyUri(R.drawable.chatsdk_avatar_contact_large)
+                    .showImageOnFail(R.drawable.chatsdk_avatar_contact_large).cacheInMemory(true).cacheOnDisk(true)
                     .build();
             try {
                 ImageLoader.getInstance().displayImage(avatar, imAvatar, options);
@@ -253,7 +253,7 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
 
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         if (audioManager.getRingerMode() == AudioManager.RINGER_MODE_NORMAL) {
-            ringingPlayer = MediaPlayer.create(this, R.raw.azstack_incoming_call_ring3);
+            ringingPlayer = MediaPlayer.create(this, R.raw.chatsdk_incoming_call_ring3);
             ringingPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
             audioManager.setSpeakerphoneOn(true);
             ringingPlayer.setLooping(true);
@@ -262,7 +262,7 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
         long[] pattern = {0, 2000, 1000};
         vibrator.vibrate(pattern, 0);
 
-        endcallPlayer = MediaPlayer.create(this, R.raw.azstack_call_ended);
+        endcallPlayer = MediaPlayer.create(this, R.raw.chatsdk_call_ended);
         endcallPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
         endcallPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             @Override
@@ -327,7 +327,7 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
 
                         @Override
                         public void run() {
-                            vReject.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                            vReject.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                         }
                     }, 500);
                     handler.postDelayed(new Runnable() {
@@ -337,8 +337,8 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
                             reset();
                             Common.isCalling = false;
                             unRegisterListener();
-                            if (AzStackClient.getInstance().getChatBackListener() != null) {
-                                //AzStackClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
+                            if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+                                //ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
                             }
                             finish();
                         }
@@ -435,8 +435,8 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
         public void onOneClick(View v) {
             if (v.getId() == R.id.btn_answer) {
                 //check connect chatsdkclient
-                if (AzStackClient.getInstance() != null)
-                    AzStackClient.getInstance().connectIfDiconnect();
+                if (ChatSdkClient.getInstance() != null)
+                    ChatSdkClient.getInstance().connectIfDiconnect();
 
                 mSensorManager.registerListener(IncomingCallActivity.this, mProximity,
                         SensorManager.SENSOR_DELAY_NORMAL);
@@ -492,8 +492,8 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
                 timer.schedule(timerTask, 0, 1000);
             } else if (v.getId() == R.id.v_reject) {
                 //check connect chatsdkclient
-                if (AzStackClient.getInstance() != null)
-                    AzStackClient.getInstance().connectIfDiconnect();
+                if (ChatSdkClient.getInstance() != null)
+                    ChatSdkClient.getInstance().connectIfDiconnect();
 
                 tvStatus.setText(R.string.chatsdk_call_ended);
                 vReject.setEnabled(false);
@@ -503,7 +503,7 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
 
                     @Override
                     public void run() {
-                        vReject.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                        vReject.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     }
                 }, 500);
                 handler.postDelayed(new Runnable() {
@@ -513,8 +513,8 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
                         reset();
                         Common.isCalling = false;
                         unRegisterListener();
-                        if (AzStackClient.getInstance().getChatBackListener() != null) {
-                            //AzStackClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
+                        if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+                            //ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
                         }
                         finish();
                     }
@@ -558,8 +558,8 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
 //                thread.start();
             } else if (v.getId() == R.id.btn_end) {
                 //check connect chatsdkclient
-                if (AzStackClient.getInstance() != null)
-                    AzStackClient.getInstance().connectIfDiconnect();
+                if (ChatSdkClient.getInstance() != null)
+                    ChatSdkClient.getInstance().connectIfDiconnect();
 
                 mSensorManager.unregisterListener(IncomingCallActivity.this);
                 tvStatus.setText(R.string.chatsdk_call_ended);
@@ -570,7 +570,7 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
 
                     @Override
                     public void run() {
-                        btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                        btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     }
                 }, 500);
                 handler.postDelayed(new Runnable() {
@@ -580,8 +580,8 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
                         reset();
                         Common.isCalling = false;
                         unRegisterListener();
-                        if (AzStackClient.getInstance().getChatBackListener() != null) {
-                            //AzStackClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
+                        if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+                            //ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(IncomingCallActivity.this);
                         }
                         finish();
                     }
@@ -631,20 +631,20 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
                 if (isSpeaker) {
                     // audioManager.setMode(AudioManager.MODE_CURRENT);
                     audioManager.setSpeakerphoneOn(true);
-                    btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker_selected);
+                    btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker_selected);
                 } else {
                     // audioManager.setMode(AudioManager.MODE_NORMAL);
                     audioManager.setSpeakerphoneOn(false);
-                    btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker);
+                    btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker);
                 }
             } else if (v.getId() == R.id.btn_mute) {
                 isMute = !isMute;
                 if (isMute) {
                     audioManager.setMicrophoneMute(true);
-                    btnMute.setBackgroundResource(R.drawable.azstack_mute_selected);
+                    btnMute.setBackgroundResource(R.drawable.chatsdk_mute_selected);
                 } else {
                     audioManager.setMicrophoneMute(false);
-                    btnMute.setBackgroundResource(R.drawable.azstack_mute);
+                    btnMute.setBackgroundResource(R.drawable.chatsdk_mute);
                 }
             }
         }
@@ -653,7 +653,7 @@ public class IncomingCallActivity extends CusActionbarActivity implements Sensor
     private void reset() {
         // audioManager.setMode(AudioManager.MODE_NORMAL);
         audioManager.setSpeakerphoneOn(false);
-        btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker);
+        btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker);
     }
 
     @Override

@@ -22,8 +22,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.chatsdk.AzOptions;
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackConfig;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkConfig;
 import com.chatsdk.AzUI;
 import com.chatsdk.R;
 import com.chatsdk.adapter.ContactAdapter;
@@ -37,7 +37,7 @@ import com.chatsdk.common.Notify;
 import com.chatsdk.common.Utils;
 import com.chatsdk.database.model.AzContact;
 import com.chatsdk.database.model.Group;
-import com.chatsdk.listener.AzStackGroupListener;
+import com.chatsdk.listener.ChatSdkGroupListener;
 import com.chatsdk.view.ExpandableHeightListView;
 import com.chatsdk.view.dialog.AzEnterNameDialog;
 import com.chatsdk.view.dialog.AzEnterNameDialog.BtnCreateGroupDialogListener;
@@ -79,7 +79,7 @@ public class GroupInfoActivity extends CusActionbarActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (AzOptions.CODE_TYPE == 0) {
-            setContentView(R.layout.azstack_activity_group_info);
+            setContentView(R.layout.chatsdk_activity_group_info);
             getSupportActionBar().setBackgroundDrawable(new ColorDrawable(0xff3598DC));
         } else if (AzOptions.CODE_TYPE == 1) {
             setContentView(R.layout.emma_activity_group_info);
@@ -174,7 +174,7 @@ public class GroupInfoActivity extends CusActionbarActivity {
                                     ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
         getMenuInflater()
-                .inflate(R.menu.azstack_menu_context_group_info, menu);
+                .inflate(R.menu.chatsdk_menu_context_group_info, menu);
     }
 
     private void setComponentView() {
@@ -232,7 +232,7 @@ public class GroupInfoActivity extends CusActionbarActivity {
                 // go to contact info
                 try {
                     AzContact user = mAdapter.getUsers().get(position);
-                    AzStackClient.getInstance().getUserListener().viewUserInfo(user.getAzStackUserId());
+                    ChatSdkClient.getInstance().getUserListener().viewUserInfo(user.getChatSdkUserId());
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -262,7 +262,7 @@ public class GroupInfoActivity extends CusActionbarActivity {
                 if (!mGroup.isContainMe()) {
                     Utils.reportMessage(getBaseContext(), getString(R.string.chatsdk_not_member_of_group));
                 } else {
-                    AzStackGroupListener groupListener = AzStackClient.getInstance().getGroupListener();
+                    ChatSdkGroupListener groupListener = ChatSdkClient.getInstance().getGroupListener();
                     if (groupListener != null) {
                         groupListener.onAddUsersToGroup(groupId);
                     } else {
@@ -393,7 +393,7 @@ public class GroupInfoActivity extends CusActionbarActivity {
         } else {
             btnLeaveGroup.setEnabled(true);
             btnAddMember.setEnabled(true);
-            if (AzOptions.CODE_TYPE == AzStackConfig.CodeType.TYPE_EMMA) {
+            if (AzOptions.CODE_TYPE == ChatSdkConfig.CodeType.TYPE_EMMA) {
                 btnLeaveGroup.setTextColor(getResources().getColor(R.color.chatsdk_green));
                 btnAddMember.setTextColor(getResources().getColor(R.color.chatsdk_app_color));
             } else {
@@ -422,7 +422,7 @@ public class GroupInfoActivity extends CusActionbarActivity {
         // request list contact tu ben ngoai vao
 
         int sdkId = 0;
-        AzOptions options = AzStackClient.getInstance().getOptions();
+        AzOptions options = ChatSdkClient.getInstance().getOptions();
         if (options != null) {
             sdkId = options.getSdkId();
         }

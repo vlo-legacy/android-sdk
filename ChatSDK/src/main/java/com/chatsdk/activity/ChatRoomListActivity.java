@@ -8,14 +8,14 @@ import com.chatsdk.R;
 import com.chatsdk.fragment.AzListRoomFragment;
 
 /**
- * Created by tantn on 05/04/2016.
+ * Created by Zaider
  */
 public class ChatRoomListActivity extends CusActionbarActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_contain);
+        setContentView(R.layout.chatsdk_activity_contain);
 
         getSupportActionBar().setTitle(R.string.chatsdk_call_history);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

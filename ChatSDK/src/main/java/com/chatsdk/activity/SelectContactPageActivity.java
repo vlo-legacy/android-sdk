@@ -34,7 +34,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.chatsdk.AzOptions;
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.AzUI;
 import com.chatsdk.R;
 import com.chatsdk.adapter.ContactAdapter;
@@ -50,7 +50,7 @@ import com.chatsdk.common.GroupUtils;
 import com.chatsdk.common.Notify;
 import com.chatsdk.common.Utils;
 import com.chatsdk.database.model.AzContact;
-import com.chatsdk.listener.AzStackUserPageListener;
+import com.chatsdk.listener.ChatSdkUserPageListener;
 import com.chatsdk.network.connect.PacketSenderThread;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.network.packet.ServiceType;
@@ -73,7 +73,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
     private BroadcastReceiver inviteChatGroupReceiver;// receiver report invite
     private BroadcastReceiver inviteChatBroadcastReceiver;
     private BroadcastReceiver receiverCreateGroup;
-    private BroadcastReceiver listUserIdByAzStackUserId;
+    private BroadcastReceiver listUserIdByChatSdkUserId;
     private BroadcastReceiver makeGroupNotifyReceiver;
     private BroadcastReceiver getListFriendPageReceiver;
     private BroadcastReceiver searchListFriendPageReceiver;
@@ -123,7 +123,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_select_contact_page);
+        setContentView(R.layout.chatsdk_activity_select_contact_page);
 
         mode = getIntent().getIntExtra("mode", ContactAdapter.MODE_CHOOSE_MULTI);
 
@@ -153,7 +153,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         registerBroadcastReceiver();
 
         // Get app contacts
-        AzStackUserPageListener userPageListener = AzStackClient.getInstance().getUserPageListener();
+        ChatSdkUserPageListener userPageListener = ChatSdkClient.getInstance().getUserPageListener();
         if (userPageListener != null) {
             userPageListener.getListFriendPage(page);
         }
@@ -165,15 +165,15 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         searchItem.setVisible(true);
 
         int sdkId = 0;
-        AzOptions azOptions = AzStackClient.getInstance().getOptions();
+        AzOptions azOptions = ChatSdkClient.getInstance().getOptions();
         if (azOptions != null) {
             sdkId = azOptions.getSdkId();
         }
 
         if (sdkId == 0) {
-            searchItem.setIcon(R.drawable.azstack_ic_search_white);
+            searchItem.setIcon(R.drawable.chatsdk_ic_search_white);
         } else if (sdkId == 1) {
-//            searchItem.setIcon(R.drawable.azstack_ic_search_dark);
+//            searchItem.setIcon(R.drawable.chatsdk_ic_search_dark);
             searchItem.setVisible(false);
         }
 
@@ -203,7 +203,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_send, menu);
+        inflater.inflate(R.menu.chatsdk_menu_send, menu);
         return true;
     }
 
@@ -215,17 +215,17 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
 //                closeLayout();
 //
 //                int sdkId = 0;
-//                AzOptions azOptions = AzStackClient.getInstance().getOptions();
+//                AzOptions azOptions = ChatSdkClient.getInstance().getOptions();
 //                if (azOptions != null) {
 //                    sdkId = azOptions.getSdkId();
 //                }
 //                if (sdkId == 1) {
-//                    getSupportActionBar().setHomeAsUpIndicator(R.drawable.azstack_type_back);
+//                    getSupportActionBar().setHomeAsUpIndicator(R.drawable.chatsdk_type_back);
 //                }
 //
 //                if (mListView.getVisibility() == View.GONE) {
 //                    mListView.setVisibility(View.VISIBLE);
-//                    Animation animation4 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.azstack_layout_up);
+//                    Animation animation4 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.chatsdk_layout_up);
 //                    animation4.setDuration(250);
 //                    mListView.setAnimation(animation4);
 //                    mListView.animate();
@@ -364,7 +364,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
 //                etSearchPosition.setText("");
 //                vSearch.setVisibility(View.VISIBLE);
 //                getSupportActionBar().hide();
-//                Animation animation1 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.azstack_layout_open);
+//                Animation animation1 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.chatsdk_layout_open);
 //                animation1.setDuration(250);
 //                vSearch.setAnimation(animation1);
 //                vSearch.animate();
@@ -380,16 +380,16 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
 //                closeLayout();
 //
 //                int sdkId = 0;
-//                AzOptions azOptions = AzStackClient.getInstance().getOptions();
+//                AzOptions azOptions = ChatSdkClient.getInstance().getOptions();
 //                if (azOptions != null) {
 //                    sdkId = azOptions.getSdkId();
 //                }
 //                if (sdkId == 1) {
-//                    getSupportActionBar().setHomeAsUpIndicator(R.drawable.azstack_type_back);
+//                    getSupportActionBar().setHomeAsUpIndicator(R.drawable.chatsdk_type_back);
 //                }
 //
 //                mListView.setVisibility(View.VISIBLE);
-//                Animation animation4 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.azstack_layout_up);
+//                Animation animation4 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.chatsdk_layout_up);
 //                animation4.setDuration(250);
 //                mListView.setAnimation(animation4);
 //                mListView.animate();
@@ -404,7 +404,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
 //        mListView.setVisibility(View.VISIBLE);
 //        vSearch.setVisibility(View.GONE);
 //        getSupportActionBar().show();
-//        Animation animation = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.azstack_layout_close);
+//        Animation animation = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.chatsdk_layout_close);
 //        animation.setDuration(250);
 //        vSearch.setAnimation(animation);
 //        vSearch.animate();
@@ -461,7 +461,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         vPosition = findViewById(R.id.v_position);
 
         int sdkId = 0;
-        AzOptions azOptions = AzStackClient.getInstance().getOptions();
+        AzOptions azOptions = ChatSdkClient.getInstance().getOptions();
         if (azOptions != null) {
             sdkId = azOptions.getSdkId();
         }
@@ -479,17 +479,17 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
 //                if (vSearch.getVisibility() == View.VISIBLE) {
 //                    closeLayout();
 //                    int sdkId = 0;
-//                    AzOptions azOptions = AzStackClient.getInstance().getOptions();
+//                    AzOptions azOptions = ChatSdkClient.getInstance().getOptions();
 //                    if (azOptions != null) {
 //                        sdkId = azOptions.getSdkId();
 //                    }
 //                    if (sdkId == 1) {
-//                        getSupportActionBar().setHomeAsUpIndicator(R.drawable.azstack_type_back);
+//                        getSupportActionBar().setHomeAsUpIndicator(R.drawable.chatsdk_type_back);
 //                    }
 //
 //                    if (mListView.getVisibility() == View.GONE) {
 //                        mListView.setVisibility(View.VISIBLE);
-//                        Animation animation4 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.azstack_layout_up);
+//                        Animation animation4 = android.view.animation.AnimationUtils.loadAnimation(SelectContactPageActivity.this, R.anim.chatsdk_layout_up);
 //                        animation4.setDuration(250);
 //                        mListView.setAnimation(animation4);
 //                        mListView.animate();
@@ -523,7 +523,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
                                 .show();
                         return;
                     }
-                    AzStackClient.getInstance().startChat(SelectContactPageActivity.this, contact.getAzStackUserId(), contact.getName(),
+                    ChatSdkClient.getInstance().startChat(SelectContactPageActivity.this, contact.getChatSdkUserId(), contact.getName(),
                             contact.getAvatar());
                     invalidateOptionsMenu();
                 }
@@ -546,7 +546,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
                         if (!isLoadMore && done == 0) {
                             isLoadMore = true;
                             vLoadMore.setVisibility(View.VISIBLE);
-                            AzStackClient.getInstance().getUserPageListener().getListFriendPage(++page);
+                            ChatSdkClient.getInstance().getUserPageListener().getListFriendPage(++page);
                         }
                     } else {
                         if (!isLoadMoreSearch && doneSearch == 0) {
@@ -631,7 +631,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
                         if (lastTime == currentTime) {
                             mListView.setVisibility(View.GONE);
                             if (s.toString().trim().length() == 0 && etSearchPosition.getText().toString().trim().length() == 0) {
-                                AzStackUserPageListener userPageListener = AzStackClient.getInstance().getUserPageListener();
+                                ChatSdkUserPageListener userPageListener = ChatSdkClient.getInstance().getUserPageListener();
                                 if (userPageListener != null) {
                                     contacts.clear();
                                     userPageListener.getListFriendPage(page);
@@ -666,7 +666,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
                         if (lastTime == currentTime) {
                             mListView.setVisibility(View.GONE);
                             if (s.toString().trim().length() == 0 && etSearchPosition.getText().toString().trim().length() == 0) {
-                                AzStackUserPageListener userPageListener = AzStackClient.getInstance().getUserPageListener();
+                                ChatSdkUserPageListener userPageListener = ChatSdkClient.getInstance().getUserPageListener();
                                 if (userPageListener != null) {
                                     contacts.clear();
                                     userPageListener.getListFriendPage(page);
@@ -685,8 +685,8 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
             public void onClick(View v) {
                 isBroadcast = true;
                 isChannel = false;
-                btnBroadcast.setImageDrawable(getResources().getDrawable(R.drawable.azstack_abc_checkbox_on));
-                btnChannel.setImageDrawable(getResources().getDrawable(R.drawable.azstack_abc_checkbox_off));
+                btnBroadcast.setImageDrawable(getResources().getDrawable(R.drawable.chatsdk_abc_checkbox_on));
+                btnChannel.setImageDrawable(getResources().getDrawable(R.drawable.chatsdk_abc_checkbox_off));
 
                 if (mapInHeader.size() > 0) {
                     lvSelectedContacts.setVisibility(View.VISIBLE);
@@ -698,8 +698,8 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
             public void onClick(View v) {
                 isBroadcast = false;
                 isChannel = true;
-                btnBroadcast.setImageDrawable(getResources().getDrawable(R.drawable.azstack_abc_checkbox_off));
-                btnChannel.setImageDrawable(getResources().getDrawable(R.drawable.azstack_abc_checkbox_on));
+                btnBroadcast.setImageDrawable(getResources().getDrawable(R.drawable.chatsdk_abc_checkbox_off));
+                btnChannel.setImageDrawable(getResources().getDrawable(R.drawable.chatsdk_abc_checkbox_on));
                 if (mapInHeader.size() > 0) {
                     lvSelectedContacts.setVisibility(View.GONE);
                 }
@@ -712,8 +712,8 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
 //            showProgressDialog(R.string.chatsdk_loading);
             searchContacts = new ArrayList<>();
         }
-        if (AzStackClient.getInstance().getUserPageListener() != null)
-            AzStackClient.getInstance().getUserPageListener().searchListFriendPage(page, etSearchName.getText().toString().trim(), etSearchPosition.getText().toString().trim());
+        if (ChatSdkClient.getInstance().getUserPageListener() != null)
+            ChatSdkClient.getInstance().getUserPageListener().searchListFriendPage(page, etSearchName.getText().toString().trim(), etSearchPosition.getText().toString().trim());
     }
 
     @SuppressLint("InflateParams")
@@ -742,7 +742,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
                 if (!mapInHeader.containsKey(key)) {
                     AzContact contact = mapSelected.get(key);
                     LayoutInflater inflater = (LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-                    final View child = inflater.inflate(R.layout.azstack_item_suggestion, null);
+                    final View child = inflater.inflate(R.layout.chatsdk_item_suggestion, null);
                     LayoutParams paramsCell = new LayoutParams((int) sizeSuggestion, LayoutParams.MATCH_PARENT);
                     child.setLayoutParams(paramsCell);
                     child.setTag(String.valueOf(contact.getUserId()));
@@ -857,15 +857,15 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
 
     private void doneGetContacts() {
         if (!isSearching()) {
-            AzContact contactAzStack = null;
+            AzContact contactChatSdk = null;
             for (AzContact contact : contacts) {
                 if (contact.getUserId() == Constant.SERVICE_ID) {
-                    contactAzStack = contact;
+                    contactChatSdk = contact;
                     break;
                 }
             }
-            if (contactAzStack != null)
-                contacts.remove(contactAzStack);
+            if (contactChatSdk != null)
+                contacts.remove(contactChatSdk);
 
             Utils.addContactHeader(contacts);
 
@@ -883,15 +883,15 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
             mListView.setVisibility(View.VISIBLE);
             vNoSearch.setVisibility(View.GONE);
         } else {
-            AzContact contactAzStack = null;
+            AzContact contactChatSdk = null;
             for (AzContact contact : searchContacts) {
                 if (contact.getUserId() == Constant.SERVICE_ID) {
-                    contactAzStack = contact;
+                    contactChatSdk = contact;
                     break;
                 }
             }
-            if (contactAzStack != null)
-                searchContacts.remove(contactAzStack);
+            if (contactChatSdk != null)
+                searchContacts.remove(contactChatSdk);
 
             Utils.addContactHeader(searchContacts);
 
@@ -931,12 +931,12 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         contacts2 = new ArrayList<>();
         JSONArray jsonArray = new JSONArray();
         for (AzContact contact : rawContacts) {
-            if (contact.getUserId() == Common.userId || contact.getAzStackUserId().equals(AzStackClient.getInstance().getAzStackUserId()))
+            if (contact.getUserId() == Common.userId || contact.getChatSdkUserId().equals(ChatSdkClient.getInstance().getChatSdkUserId()))
                 continue;
-            AzContact contact2 = UserManager.getInstance().getContactByAzStackUserId(contact.getAzStackUserId());
+            AzContact contact2 = UserManager.getInstance().getContactByChatSdkUserId(contact.getChatSdkUserId());
             if (contact2 == null) {
                 AppUserManager.getInstance().add(contact);
-                jsonArray.put(contact.getAzStackUserId());
+                jsonArray.put(contact.getChatSdkUserId());
             } else {
                 contact.setUserId(contact2.getUserId());
                 contacts2.add(contact);
@@ -946,7 +946,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         if (jsonArray.length() > 0) {
             Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERNAME);
             packet.setField("purpose", Constant.GET_USER_INFO_TO_LIST_CONTACT);
-            packet.setField("appId", AzStackClient.getAppId());
+            packet.setField("appId", ChatSdkClient.getAppId());
             packet.setField("usernameList", jsonArray);
             PacketSenderThread.getInstance().send(packet);
         }
@@ -985,12 +985,12 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         contacts3 = new ArrayList<>();
         JSONArray jsonArray = new JSONArray();
         for (AzContact contact : rawContacts) {
-            if (contact.getUserId() == Common.userId || contact.getAzStackUserId().equals(AzStackClient.getInstance().getAzStackUserId()))
+            if (contact.getUserId() == Common.userId || contact.getChatSdkUserId().equals(ChatSdkClient.getInstance().getChatSdkUserId()))
                 continue;
-            AzContact contact2 = UserManager.getInstance().getContactByAzStackUserId(contact.getAzStackUserId());
+            AzContact contact2 = UserManager.getInstance().getContactByChatSdkUserId(contact.getChatSdkUserId());
             if (contact2 == null) {
                 AppUserManager.getInstance().add(contact);
-                jsonArray.put(contact.getAzStackUserId());
+                jsonArray.put(contact.getChatSdkUserId());
             } else {
                 contact.setUserId(contact2.getUserId());
                 contacts3.add(contact);
@@ -1000,7 +1000,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         if (jsonArray.length() > 0) {
             Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERNAME);
             packet.setField("purpose", Constant.GET_USER_INFO_TO_LIST_CONTACT);
-            packet.setField("appId", AzStackClient.getAppId());
+            packet.setField("appId", ChatSdkClient.getAppId());
             packet.setField("usernameList", jsonArray);
             PacketSenderThread.getInstance().send(packet);
         }
@@ -1105,7 +1105,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
         LocalBroadcastManager.getInstance(this).registerReceiver(receiverCreateGroup, filter2);
 
         IntentFilter filter3 = new IntentFilter(Notify.LIST_USER_ID_BY_USER_NAME.getValue());
-        listUserIdByAzStackUserId = new BroadcastReceiver() {
+        listUserIdByChatSdkUserId = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
                 List<AzContact> contacts2 = intent.getParcelableArrayListExtra("contacts");
@@ -1118,7 +1118,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
                 }
             }
         };
-        LocalBroadcastManager.getInstance(this).registerReceiver(listUserIdByAzStackUserId, filter3);
+        LocalBroadcastManager.getInstance(this).registerReceiver(listUserIdByChatSdkUserId, filter3);
 
         IntentFilter filter4 = new IntentFilter(Notify.MAKE_CHAT_GROUP_NOTIFICATION.getValue());
         makeGroupNotifyReceiver = new BroadcastReceiver() {
@@ -1203,7 +1203,7 @@ public class SelectContactPageActivity extends CusActionbarActivity implements C
     private void unRegisterBroadcastReceiver() {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(inviteChatGroupReceiver);
         LocalBroadcastManager.getInstance(this).unregisterReceiver(receiverCreateGroup);
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(listUserIdByAzStackUserId);
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(listUserIdByChatSdkUserId);
         LocalBroadcastManager.getInstance(this).unregisterReceiver(makeGroupNotifyReceiver);
         LocalBroadcastManager.getInstance(this).unregisterReceiver(getListFriendPageReceiver);
         LocalBroadcastManager.getInstance(this).unregisterReceiver(searchListFriendPageReceiver);

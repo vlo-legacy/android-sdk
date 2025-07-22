@@ -31,7 +31,7 @@ public class GunGDirectoryActivity extends CusActionbarActivity implements GunGP
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_gung_directory);
+        setContentView(R.layout.chatsdk_gung_directory);
 
         mDirectory = GunGCommon.mDirectorySelected;
         if (mDirectory == null)
@@ -61,7 +61,7 @@ public class GunGDirectoryActivity extends CusActionbarActivity implements GunGP
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_send, menu);
+        inflater.inflate(R.menu.chatsdk_menu_send, menu);
 
         return true;
     }

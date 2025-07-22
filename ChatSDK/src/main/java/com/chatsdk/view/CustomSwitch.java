@@ -41,9 +41,9 @@ public class CustomSwitch extends ImageView {
 		if (enable) {
 			isCheck = pIsCheck;
 			if (isCheck) {
-				this.setImageResource(R.drawable.azstack_switch_on);
+				this.setImageResource(R.drawable.chatsdk_switch_on);
 			} else {
-				this.setImageResource(R.drawable.azstack_switch_off);
+				this.setImageResource(R.drawable.chatsdk_switch_off);
 			}
 		}
 	}

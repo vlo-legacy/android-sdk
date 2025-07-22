@@ -37,7 +37,7 @@ public class BackGroundActivity extends CusActionbarActivity implements ListThem
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_background);
+        setContentView(R.layout.chatsdk_activity_background);
 
         imvBackground = (ImageView) findViewById(R.id.imv_background);
 

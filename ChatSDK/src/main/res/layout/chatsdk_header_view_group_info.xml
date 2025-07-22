@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/chatsdk_background_header_groupinfo"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/chatsdk_margin_normal"
+        android:layout_marginRight="@dimen/chatsdk_margin_normal"
+        android:background="@drawable/chatsdk_panel"
+        android:orientation="vertical" >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/chatsdk_white" >
+
+            <FrameLayout
+                android:id="@+id/v_avatar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:layout_marginBottom="10dp"
+                android:layout_marginLeft="@dimen/chatsdk_margin_horizontal"
+                android:layout_marginRight="@dimen/chatsdk_margin_horizontal"
+                android:layout_marginTop="10dp" >
+
+                <com.chatsdk.view.CircleImageView
+                    android:id="@+id/imv_avatar"
+                    android:layout_width="@dimen/chatsdk_avatar_friend_info_size"
+                    android:layout_height="@dimen/chatsdk_avatar_friend_info_size"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/chatsdk_ic_female" />
+            </FrameLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@id/v_avatar" >
+
+                <ImageView
+                    android:id="@+id/btn_edit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginRight="10dp"
+                    android:background="@color/chatsdk_transparent"
+                    android:src="@drawable/chatsdk_ic_edit"
+                    android:visibility="visible" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@id/btn_edit"
+                    android:orientation="vertical" >
+
+                    <TextView
+                        android:id="@+id/tv_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/chatsdk_black"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_num_member"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/chatsdk_text_sum"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/chatsdk_margin_normal" >
+
+            <TextView
+                android:id="@+id/btn_message"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chatsdk_button_height"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/chatsdk_btn_app_rect_selector"
+                android:gravity="center"
+                android:text="@string/chatsdk_new_msg"
+                android:textAllCaps="true"
+                android:textColor="@color/chatsdk_white"
+                android:textSize="@dimen/chatsdk_text_button"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_add_member"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chatsdk_button_height"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginLeft="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/chatsdk_btn_app_rect_selector"
+                android:gravity="center"
+                android:text="@string/chatsdk_add_member"
+                android:textAllCaps="true"
+                android:textColor="@color/chatsdk_white"
+                android:textSize="@dimen/chatsdk_text_button"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</RelativeLayout>

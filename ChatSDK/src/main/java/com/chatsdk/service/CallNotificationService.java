@@ -53,7 +53,7 @@ public class CallNotificationService extends Service {
             PendingIntent pendingIntent = PendingIntent.getActivity(getBaseContext(), 0, myIntent, PendingIntent.FLAG_ONE_SHOT);
             String CHANNEL_ID = "call_channel";
             NotificationCompat.Builder notification = new NotificationCompat.Builder(this, CHANNEL_ID)
-                    .setSmallIcon(R.drawable.azstack_ic_call_white)
+                    .setSmallIcon(R.drawable.chatsdk_ic_call_white)
                     .setContentTitle(name)
                     .setContentText("Tap to return to call")
                     .setVibrate(new long[]{200L, 300L})

@@ -9,7 +9,7 @@ import com.chatsdk.R;
 import com.chatsdk.fragment.AzConversationFragment;
 
 /**
- * Created by tantn on 7/25/2016.
+ * Created by Zaider
  */
 public class ForwardActivity extends CusActionbarActivity {
     private int msgForwardId;
@@ -20,7 +20,7 @@ public class ForwardActivity extends CusActionbarActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         this.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
-        setContentView(R.layout.azstack_activity_contain);
+        setContentView(R.layout.chatsdk_activity_contain);
 
         getSupportActionBar().setTitle(R.string.chatsdk_forward);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

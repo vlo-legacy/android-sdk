@@ -39,7 +39,7 @@ public class ReviewPhotoActivity extends CusActionbarActivity implements CallBac
     public void onCreate(Bundle savedInstanceState) {
         // requestWindowFeature(Window.FEATURE_ACTION_BAR_OVERLAY);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_view_photo);
+        setContentView(R.layout.chatsdk_view_photo);
         progressBar = (ProgressBar) findViewById(R.id.pr_loading);
         Bundle extras = getIntent().getExtras();
         if (extras != null) {

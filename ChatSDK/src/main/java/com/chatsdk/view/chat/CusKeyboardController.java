@@ -99,7 +99,7 @@ public class CusKeyboardController implements IKeyboardChanged, OnDrawerOpenList
             imAttachLocation.setImageResource(R.drawable.emma_attach_location);
             imAttachVoice.setImageResource(R.drawable.emma_attach_voice);
             imAttachDraw.setImageResource(R.drawable.emma_attach_paint);
-            imAttachVideo.setImageResource(R.drawable.azstack_ic_video);
+            imAttachVideo.setImageResource(R.drawable.chatsdk_ic_video);
             imAttachTask.setImageResource(R.drawable.emma_attach_task);
         }
 

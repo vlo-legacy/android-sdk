@@ -1,7 +1,7 @@
 package com.chatsdk.fragment;
 
 /**
- * Created by ChatSDK on 8/25/2016.
+ * Created by Zaider
  */
 public class Abc {
     private static Abc ourInstance = new Abc();

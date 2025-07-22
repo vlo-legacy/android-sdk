@@ -24,7 +24,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.AppUserManager;
 import com.chatsdk.business.SendPacketBusiness;
@@ -93,7 +93,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
     private Sensor mProximity;
     private View vBlack;
     private Vibrator vibrator;
-    private String azStackUserId;
+    private String chatSdkUserId;
     private String phoneNumber;
     private AzContact mContact;
 
@@ -102,7 +102,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_free_call);
+        setContentView(R.layout.chatsdk_activity_free_call);
         // Keep screen active
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
@@ -119,12 +119,12 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             phoneNumber = extras.getString("phoneNumber");
-            azStackUserId = extras.getString("azStackUserId");
+            chatSdkUserId = extras.getString("chatSdkUserId");
             fullname = extras.getString("name");
             avatar = extras.getString("avatar");
         } else if (savedInstanceState != null) {
             phoneNumber = savedInstanceState.getString("phoneNumber");
-            azStackUserId = savedInstanceState.getString("azStackUserId");
+            chatSdkUserId = savedInstanceState.getString("chatSdkUserId");
             fullname = savedInstanceState.getString("name");
             avatar = savedInstanceState.getString("avatar");
         }
@@ -142,7 +142,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
         vBlack = findViewById(R.id.v_black);
         vBlack.setOnClickListener(oneClickListener);
 
-        busyPlayer = MediaPlayer.create(this, R.raw.azstack_call_busy);
+        busyPlayer = MediaPlayer.create(this, R.raw.chatsdk_call_busy);
         busyPlayer.setVolume(1.0f, 1.0f);
         busyPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
         busyPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
@@ -163,26 +163,26 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
         registerListener();
 
         mContact = UserManager.getInstance().getContactUserId(mUserId);
-        if (mContact == null && azStackUserId != null) {
-            mContact = UserManager.getInstance().getContactByAzStackUserId(azStackUserId);
+        if (mContact == null && chatSdkUserId != null) {
+            mContact = UserManager.getInstance().getContactByChatSdkUserId(chatSdkUserId);
         }
 
         if (mContact != null) {
             mUserId = mContact.getUserId();
-            azStackUserId = mContact.getAzStackUserId();
+            chatSdkUserId = mContact.getChatSdkUserId();
         }
 
 
-        // check azStackUserId == null thi call luon
-        if (azStackUserId == null || mUserId > 0) {
+        // check chatSdkUserId == null thi call luon
+        if (chatSdkUserId == null || mUserId > 0) {
             startCall();
         } else {
             showProgressDialog(R.string.chatsdk_waiting_for_get_user_info, true);
 
             if (mContact == null) {
                 mContact = new AzContact();
-                if (azStackUserId != null) {
-                    mContact.setAzStackUserId(azStackUserId);
+                if (chatSdkUserId != null) {
+                    mContact.setChatSdkUserId(chatSdkUserId);
                     AppUserManager.getInstance().add(mContact);
                 } else if (mUserId > 0) {
                     mContact.setUserId(mUserId);
@@ -192,12 +192,12 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
 
             mContact.setName(fullname);
             mContact.setAvatar(avatar);
-            if (azStackUserId != null) {
+            if (chatSdkUserId != null) {
                 Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERNAME);
                 packet.setField("purpose", Constant.GET_USER_INFO_TO_CALL);
-                packet.setField("appId", AzStackClient.getAppId());
+                packet.setField("appId", ChatSdkClient.getAppId());
                 JSONArray jsonArray = new JSONArray();
-                jsonArray.put(azStackUserId);
+                jsonArray.put(chatSdkUserId);
                 packet.setField("usernameList", jsonArray);
                 PacketSenderThread.getInstance().send(packet);
             }
@@ -214,7 +214,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
 
     @Override
     public void onSaveInstanceState(Bundle outState) {
-        outState.putString("azStackUserId", azStackUserId);
+        outState.putString("chatSdkUserId", chatSdkUserId);
         outState.putString("name", fullname);
         outState.putString("avatar", avatar);
     }
@@ -317,19 +317,19 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
                 isMute = !isMute;
                 if (isMute) {
                     audioManager.setMicrophoneMute(true);
-                    btnMute.setBackgroundResource(R.drawable.azstack_mute_selected);
+                    btnMute.setBackgroundResource(R.drawable.chatsdk_mute_selected);
                 } else {
                     audioManager.setMicrophoneMute(false);
-                    btnMute.setBackgroundResource(R.drawable.azstack_mute);
+                    btnMute.setBackgroundResource(R.drawable.chatsdk_mute);
                 }
             } else if (v.getId() == R.id.btn_speaker) {
                 isSpeaker = !isSpeaker;
                 if (isSpeaker) {
                     audioManager.setSpeakerphoneOn(true);
-                    btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker_selected);
+                    btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker_selected);
                 } else {
                     audioManager.setSpeakerphoneOn(false);
-                    btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker);
+                    btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker);
                 }
             } else if (v.getId() == R.id.btn_end) {
                 // Update ui
@@ -341,7 +341,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
 
                     @Override
                     public void run() {
-                        btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                        btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     }
                 }, 500);
 
@@ -453,12 +453,12 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
 
             @Override
             public void onDoneReceiveUserInfo(final int result, final int userId,
-                                              final String azStackUserId) {
+                                              final String chatSdkUserId) {
                 handler.post(new Runnable() {
 
                     @Override
                     public void run() {
-                        if (CallOutFromActivity.this.azStackUserId != null && azStackUserId != null && CallOutFromActivity.this.azStackUserId.equals(azStackUserId)) {
+                        if (CallOutFromActivity.this.chatSdkUserId != null && chatSdkUserId != null && CallOutFromActivity.this.chatSdkUserId.equals(chatSdkUserId)) {
                             dismissProgressDialog();
                             if (result == 0) {
                                 AzContact contact = UserManager.getInstance().getContactUserId(userId);
@@ -467,7 +467,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
                                     startCall();
                                 }
                             } else {
-                                String name = CallOutFromActivity.this.azStackUserId;
+                                String name = CallOutFromActivity.this.chatSdkUserId;
                                 if (fullname != null && fullname.trim().length() > 0) {
                                     name = fullname;
                                 }
@@ -523,7 +523,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
                     }
                     tvStatus.setText(text);
                     btnEndcall.setEnabled(false);
-                    btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                    btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     vBlack.setVisibility(View.VISIBLE);
                     vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -578,7 +578,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
                     WebRtcCallUtil.webRTCCallInfo.status = 600;
                     tvStatus.setText(R.string.chatsdk_call_busy);
                     btnEndcall.setEnabled(false);
-                    btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                    btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     vBlack.setVisibility(View.VISIBLE);
                     vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -605,7 +605,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
                     WebRtcCallUtil.webRTCCallInfo.status = 603;
                     tvStatus.setText(R.string.chatsdk_reject);
                     btnEndcall.setEnabled(false);
-                    btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                    btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     vBlack.setVisibility(View.VISIBLE);
                     vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -630,7 +630,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
                 } else if (status == 700 || status == -555 || status == 486) {//ngat may/dang call tren may khac
                     WebRtcCallUtil.webRTCCallInfo.status = 700;
                     btnEndcall.setEnabled(false);
-                    btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                    btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     vBlack.setVisibility(View.VISIBLE);
                     vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -689,7 +689,7 @@ public class CallOutFromActivity extends CusActionbarActivity implements SensorE
                             @Override
                             public void run() {
                                 btnEndcall.setEnabled(false);
-                                btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                 tvStatus.setText(R.string.chatsdk_call_time_out);
                                 vBlack.setVisibility(View.VISIBLE);
                                 vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);

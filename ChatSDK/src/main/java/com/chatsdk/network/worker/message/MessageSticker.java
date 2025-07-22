@@ -4,7 +4,7 @@ import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -137,9 +137,9 @@ public class MessageSticker extends ProcessorBase {
         NotifyService.notifyHaveMessage(imMessage);
         HaveMessage.sendReport(msgId, userId);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
         }
     }
 

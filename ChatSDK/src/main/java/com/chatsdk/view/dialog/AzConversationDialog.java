@@ -18,8 +18,8 @@ public class AzConversationDialog extends Dialog {
     private View vContactInfo, vDelete, vEdit;
 
     public AzConversationDialog(Context context, int position, String title, ConversationDialogListener listener, int chatType) {
-        super(context, R.style.AzStack_Theme_Dialog);
-        setContentView(R.layout.azstack_dialog_conversation);
+        super(context, R.style.ChatSdk_Theme_Dialog);
+        setContentView(R.layout.chatsdk_dialog_conversation);
         this.getWindow().getAttributes().windowAnimations = android.R.style.Animation_Dialog;
         setCanceledOnTouchOutside(true);
 

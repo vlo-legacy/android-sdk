@@ -8,7 +8,7 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ListView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.adapter.FileAdapter;
 import com.chatsdk.common.DataHandler;
@@ -31,7 +31,7 @@ public class FileExplorerActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_file_explorer);
+        setContentView(R.layout.chatsdk_activity_file_explorer);
         initActionbar();
         setComponentView();
         setListenerView();
@@ -118,7 +118,7 @@ public class FileExplorerActivity extends CusActionbarActivity {
         String chatsdkPath = Utils.getAppDirectory(getBaseContext()).getAbsolutePath();
         CusFile azstacFile = new CusFile();
         azstacFile.setPath(chatsdkPath);
-        azstacFile.setName(AzStackClient.getInstance().getAppName());
+        azstacFile.setName(ChatSdkClient.getInstance().getAppName());
         azstacFile.setType(CusFile.TYPE_DIRECTORY);
         files.add(azstacFile);
 

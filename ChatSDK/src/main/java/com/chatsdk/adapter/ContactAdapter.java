@@ -143,7 +143,7 @@ public class ContactAdapter extends BaseAdapter {
         AzContact contact = contacts.get(position);
         int type = contact.getType();
         if (convertView == null) {
-            convertView = inflater.inflate(R.layout.azstack_row_contact, null);
+            convertView = inflater.inflate(R.layout.chatsdk_row_contact, null);
             holder.tvName = (TextView) convertView.findViewById(R.id.contactName);
             holder.tv_mind = (TextView) convertView.findViewById(R.id.tv_mind);
             holder.imAvatar = (ImageView) convertView.findViewById(R.id.im_avatar);
@@ -231,11 +231,11 @@ public class ContactAdapter extends BaseAdapter {
 
             if (position == highlightPosition) {
                 // highlightPosition = -1;
-                holder.vContactRow.setBackgroundResource(R.drawable.azstack_highlight_row);
+                holder.vContactRow.setBackgroundResource(R.drawable.chatsdk_highlight_row);
                 TransitionDrawable transition = (TransitionDrawable) holder.vContactRow.getBackground();
                 transition.startTransition(5000);
             } else {
-                holder.vContactRow.setBackgroundResource(R.drawable.azstack_btn_white_selector);
+                holder.vContactRow.setBackgroundResource(R.drawable.chatsdk_btn_white_selector);
             }
         }
 

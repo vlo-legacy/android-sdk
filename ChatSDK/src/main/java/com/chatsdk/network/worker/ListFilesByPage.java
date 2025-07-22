@@ -2,7 +2,7 @@ package com.chatsdk.network.worker;
 
 import android.util.Log;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -488,7 +488,7 @@ public class ListFilesByPage extends ProcessorBase {
             if (lstFiles.size() == 0) {
                 long minTimeFromDb = PrefUtils.getLong(Constant.PREF_NEWEST_LOADED_FILE, 0); // get newest time from db
                 if (minTime > minTimeFromDb && minTimeFromDb > 0) {
-                    AzStackClient.getInstance().getFilesByPage(minTime);
+                    ChatSdkClient.getInstance().getFilesByPage(minTime);
                 } else {
                     PrefUtils.putLong(Constant.PREF_NEWEST_LOADED_FILE, Common.messageDb.getNewestFileTimeFromDb());
                 }

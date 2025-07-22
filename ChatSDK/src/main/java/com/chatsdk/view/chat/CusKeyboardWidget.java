@@ -147,22 +147,22 @@ public class CusKeyboardWidget extends ViewGroup {
 	 */
 	public CusKeyboardWidget(Context context, AttributeSet attrs, int defStyle) {
 		super(context, attrs, defStyle);
-		TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.AzStack_SlidingKeyboard, defStyle, 0);
+		TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.ChatSdk_SlidingKeyboard, defStyle, 0);
 
-		int orientation = a.getInt(R.styleable.AzStack_SlidingKeyboard_chatsdk_direction, ORIENTATION_BTT);
+		int orientation = a.getInt(R.styleable.ChatSdk_SlidingKeyboard_chatsdk_direction, ORIENTATION_BTT);
 		mVertical = (orientation == ORIENTATION_BTT || orientation == ORIENTATION_TTB);
-		mBottomOffset = (int) a.getDimension(R.styleable.AzStack_SlidingKeyboard_chatsdk_bottomOffset, 0.0f);
-		mTopOffset = (int) a.getDimension(R.styleable.AzStack_SlidingKeyboard_chatsdk_topOffset, 0.0f);
-		mAllowSingleTap = a.getBoolean(R.styleable.AzStack_SlidingKeyboard_chatsdk_allowSingleTap, true);
-		mAnimateOnClick = a.getBoolean(R.styleable.AzStack_SlidingKeyboard_chatsdk_animateOnClick, true);
+		mBottomOffset = (int) a.getDimension(R.styleable.ChatSdk_SlidingKeyboard_chatsdk_bottomOffset, 0.0f);
+		mTopOffset = (int) a.getDimension(R.styleable.ChatSdk_SlidingKeyboard_chatsdk_topOffset, 0.0f);
+		mAllowSingleTap = a.getBoolean(R.styleable.ChatSdk_SlidingKeyboard_chatsdk_allowSingleTap, true);
+		mAnimateOnClick = a.getBoolean(R.styleable.ChatSdk_SlidingKeyboard_chatsdk_animateOnClick, true);
 		mInvert = (orientation == ORIENTATION_TTB || orientation == ORIENTATION_LTR);
 
-		int handleId = a.getResourceId(R.styleable.AzStack_SlidingKeyboard_chatsdk_handle, 0);
+		int handleId = a.getResourceId(R.styleable.ChatSdk_SlidingKeyboard_chatsdk_handle, 0);
 		if (handleId == 0) {
 			throw new IllegalArgumentException("The handle attribute is required and must refer " + "to a valid child.");
 		}
 
-		int contentId = a.getResourceId(R.styleable.AzStack_SlidingKeyboard_chatsdk_content, 0);
+		int contentId = a.getResourceId(R.styleable.ChatSdk_SlidingKeyboard_chatsdk_content, 0);
 		if (contentId == 0) {
 			throw new IllegalArgumentException("The content attribute is required and must refer "
 					+ "to a valid child.");

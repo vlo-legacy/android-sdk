@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Created by VuVan on 08/04/2016.
+ * Created by Zaider
  * Service=ROOM_MEMBERS | DATA={"members":[{"joinTime":1460450062169,"fullname":"name_1024","userId":36484,"username":"1024"}],"done":1}
  */
 public class RoomMembers extends ProcessorBase {
@@ -47,7 +47,7 @@ public class RoomMembers extends ProcessorBase {
                     member.setUserId(userId);
                     member.setNameAscii(fullname);
                     member.setName(fullname);
-                    member.setAzStackUserId(username);
+                    member.setChatSdkUserId(username);
 
                     listMember.add(member);
                     RoomManager.getInstance().addMemberRoom(member);

@@ -1,7 +1,7 @@
 package com.chatsdk.network.worker.broadcast;
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackContact;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkContact;
 import com.chatsdk.R;
 import com.chatsdk.business.BroadcastManager;
 import com.chatsdk.business.UserManager;
@@ -12,7 +12,7 @@ import com.chatsdk.common.WaitForUserInfoPacket;
 import com.chatsdk.database.model.AzContact;
 import com.chatsdk.database.model.Group;
 import com.chatsdk.database.model.IMMessage;
-import com.chatsdk.listener.AzStackGroupListener;
+import com.chatsdk.listener.ChatSdkGroupListener;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.network.worker.ProcessorBase;
 import com.chatsdk.service.NotifyService;
@@ -60,7 +60,7 @@ public class CreateChatBroadcast extends ProcessorBase {
 //            }
 
             Group groupCheck = BroadcastManager.getInstance().getGroupOrMakeNewById(broadcastId);
-            List<AzStackContact> azStackContacts = new ArrayList<>();
+            List<ChatSdkContact> chatSdkContacts = new ArrayList<>();
             for (int i = 0; i < jsonMembers.length(); i++) {
                 int userId = jsonMembers.getInt(i);
                 // new khong co check trong database user
@@ -72,8 +72,8 @@ public class CreateChatBroadcast extends ProcessorBase {
                     return;
                 } else {
                     groupCheck.removeUserId(userId);
-                    AzStackContact azStackContact = Utils.gen(contactDb);
-                    azStackContacts.add(azStackContact);
+                    ChatSdkContact chatSdkContact = Utils.gen(contactDb);
+                    chatSdkContacts.add(chatSdkContact);
                 }
             }
 
@@ -93,7 +93,7 @@ public class CreateChatBroadcast extends ProcessorBase {
 
             if (r == 0) {
                 NotifyService.notifyCreateBroadcastSuccesfully(broadcastId, 0);
-                AzStackGroupListener groupListener = AzStackClient.getInstance().getGroupListener();
+                ChatSdkGroupListener groupListener = ChatSdkClient.getInstance().getGroupListener();
                 if (groupListener != null) {
                     groupListener.onDoneCreateGroup(broadcastId, r,"");
                 }

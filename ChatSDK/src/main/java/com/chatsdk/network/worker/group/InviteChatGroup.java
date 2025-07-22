@@ -1,6 +1,6 @@
 package com.chatsdk.network.worker.group;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -11,7 +11,7 @@ import com.chatsdk.database.model.AzContact;
 import com.chatsdk.database.model.Conversation;
 import com.chatsdk.database.model.Group;
 import com.chatsdk.database.model.IMMessage;
-import com.chatsdk.listener.AzStackGroupListener;
+import com.chatsdk.listener.ChatSdkGroupListener;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.network.worker.ProcessorBase;
 import com.chatsdk.service.GroupNotifyService;
@@ -72,7 +72,7 @@ public class InviteChatGroup extends ProcessorBase {
                 }
                 GroupNotifyService.notifyInviteChatGroup(r, groupId);
 
-                AzStackGroupListener groupListener = AzStackClient.getInstance().getGroupListener();
+                ChatSdkGroupListener groupListener = ChatSdkClient.getInstance().getGroupListener();
                 if (groupListener != null) {
                     groupListener.onDoneAddUsersToGroup(groupId, r);
                 }

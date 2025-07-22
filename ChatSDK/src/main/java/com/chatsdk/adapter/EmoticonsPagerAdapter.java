@@ -40,7 +40,7 @@ public class EmoticonsPagerAdapter extends PagerAdapter {
 	@Override
 	public Object instantiateItem(View collection, int position) {
 		View layout = ((LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE)).inflate(
-				R.layout.azstack_emotions_grid, null);
+				R.layout.chatsdk_emotions_grid, null);
 
 		GridView gridView = (GridView) layout.findViewById(R.id.emotions_grid);
 		StickerAdapter adapter = new StickerAdapter(mContext, emotions.get(position), mListener);

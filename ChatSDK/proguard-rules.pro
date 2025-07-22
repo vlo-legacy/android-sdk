@@ -22,21 +22,21 @@
 -dontnote org.apache.commons.codec.**
 -dontnote org.apache.http.**
 
--keep class com.chatsdk.AzStackClient { *; }
--keep class com.chatsdk.listener.AzStackAuthenticateListener { *; }
--keep class com.chatsdk.listener.AzStackConnectListener { *; }
--keep class com.chatsdk.listener.AzStackUserListener { *; }
--keep class com.chatsdk.listener.AzStackUserPageListener { *; }
--keep class com.chatsdk.listener.AzStackBlockListListener { *; }
--keep class com.chatsdk.listener.AzStackBlockUserListener { *; }
--keep class com.chatsdk.listener.AzStackBlockTypeListener { *; }
--keep class com.chatsdk.listener.AzStackKeyboardRecentListener { *; }
--keep class com.chatsdk.listener.AzStackTopUpListener { *; }
--keep class com.chatsdk.listener.AzStackGroupListener { *; }
--keep class com.chatsdk.listener.AzStackChatBackListener { *; }
--keep class com.chatsdk.listener.AzStackAppStatusListener { *; }
--keep class com.chatsdk.listener.AzStackChargingGetBalanceListener { *; }
--keep class com.chatsdk.listener.AzStackCountNotifyListener { *; }
+-keep class com.chatsdk.ChatSdkClient { *; }
+-keep class com.chatsdk.listener.ChatSdkAuthenticateListener { *; }
+-keep class com.chatsdk.listener.ChatSdkConnectListener { *; }
+-keep class com.chatsdk.listener.ChatSdkUserListener { *; }
+-keep class com.chatsdk.listener.ChatSdkUserPageListener { *; }
+-keep class com.chatsdk.listener.ChatSdkBlockListListener { *; }
+-keep class com.chatsdk.listener.ChatSdkBlockUserListener { *; }
+-keep class com.chatsdk.listener.ChatSdkBlockTypeListener { *; }
+-keep class com.chatsdk.listener.ChatSdkKeyboardRecentListener { *; }
+-keep class com.chatsdk.listener.ChatSdkTopUpListener { *; }
+-keep class com.chatsdk.listener.ChatSdkGroupListener { *; }
+-keep class com.chatsdk.listener.ChatSdkChatBackListener { *; }
+-keep class com.chatsdk.listener.ChatSdkAppStatusListener { *; }
+-keep class com.chatsdk.listener.ChatSdkChargingGetBalanceListener { *; }
+-keep class com.chatsdk.listener.ChatSdkCountNotifyListener { *; }
 -keep class com.chatsdk.listener.OnGetFriendsByPageListener { *; }
 -keep class com.chatsdk.adapter.GroupAdapter { *; }
 -keep class com.chatsdk.database.model.Group { *; }
@@ -49,13 +49,13 @@
 -keep class com.chatsdk.business.SendPacketBusiness { *; }
 -keep class com.chatsdk.common.Utils { *; }
 -keep class com.chatsdk.database.model.AzContact { *; }
--keep class com.chatsdk.exception.AzStackException
+-keep class com.chatsdk.exception.ChatSdkException
 -keep class com.chatsdk.activity.**
 -keep class com.chatsdk.AzOptions { *; }
--keep class com.chatsdk.AzStackConfig { *; }
--keep class com.chatsdk.AzStackConfig$CodeType { *; }
--keep class com.chatsdk.AzStackChatMenuFlag { *; }
--keep class com.chatsdk.AzStackInstanceIDListenerService
+-keep class com.chatsdk.ChatSdkConfig { *; }
+-keep class com.chatsdk.ChatSdkConfig$CodeType { *; }
+-keep class com.chatsdk.ChatSdkChatMenuFlag { *; }
+-keep class com.chatsdk.ChatSdkInstanceIDListenerService
 -keep class com.chatsdk.RegistrationIntentService
 -keep class com.chatsdk.AzUI { *; }
 -keep class com.chatsdk.extralibs.gallery.GunGPhoto { *; }
@@ -66,30 +66,30 @@
 -keep class com.chatsdk.fragment.AzConversationFragment { *; }
 -keep class com.chatsdk.fragment.AzFavoriteConversationFragmentLiveSupport { *; }
 -keep class com.chatsdk.fragment.AzFileFragment { *; }
--keep class com.chatsdk.service.AzStackNotificationReceiver { *; }
--keep class com.chatsdk.listener.AzStackSyncConversationListener { *; }
--keep class com.chatsdk.listener.AzStackSyncMessageListener { *; }
--keep class com.chatsdk.listener.AzStackMakeChatGroupListener { *; }
--keep class com.chatsdk.listener.AzStackReportSentMessageListener { *; }
--keep class com.chatsdk.listener.AzStackMessageListener { *; }
--keep class com.chatsdk.listener.AzStackConversationListener { *; }
--keep class com.chatsdk.listener.AzStackChangePasswordListener { *; }
--keep class com.chatsdk.listener.AzStackConversationLiveSupportListener { *; }
--keep class com.chatsdk.listener.AzStackEndSupportListenner { *; }
--keep class com.chatsdk.listener.AzStackCallListener { *; }
--keep class com.chatsdk.listener.AzStackCallVisitorListenner { *; }
--keep class com.chatsdk.listener.AzStackClickNotifyARPUListener { *; }
--keep class com.chatsdk.listener.AzStackChargingMobiGoListener { *; }
+-keep class com.chatsdk.service.ChatSdkNotificationReceiver { *; }
+-keep class com.chatsdk.listener.ChatSdkSyncConversationListener { *; }
+-keep class com.chatsdk.listener.ChatSdkSyncMessageListener { *; }
+-keep class com.chatsdk.listener.ChatSdkMakeChatGroupListener { *; }
+-keep class com.chatsdk.listener.ChatSdkReportSentMessageListener { *; }
+-keep class com.chatsdk.listener.ChatSdkMessageListener { *; }
+-keep class com.chatsdk.listener.ChatSdkConversationListener { *; }
+-keep class com.chatsdk.listener.ChatSdkChangePasswordListener { *; }
+-keep class com.chatsdk.listener.ChatSdkConversationLiveSupportListener { *; }
+-keep class com.chatsdk.listener.ChatSdkEndSupportListenner { *; }
+-keep class com.chatsdk.listener.ChatSdkCallListener { *; }
+-keep class com.chatsdk.listener.ChatSdkCallVisitorListenner { *; }
+-keep class com.chatsdk.listener.ChatSdkClickNotifyARPUListener { *; }
+-keep class com.chatsdk.listener.ChatSdkChargingMobiGoListener { *; }
 -keep class com.chatsdk.listener.OnClickLiveSupportListener { *; }
--keep class com.chatsdk.listener.AzStackCallFromVisitorListenner { *; }
+-keep class com.chatsdk.listener.ChatSdkCallFromVisitorListenner { *; }
 -keep class com.chatsdk.listener.AZOnClickItemListener { *; }
--keep class com.chatsdk.listener.AzStackClickBackCallListener { *; }
+-keep class com.chatsdk.listener.ChatSdkClickBackCallListener { *; }
 -keep class com.chatsdk.** { *; }
 -keep class vn.onchat.voip.** { *; }
 
--keep class com.chatsdk.AzStackContact { *; }
--keep class com.chatsdk.AzStackMessage { *; }
--keep class com.chatsdk.AzStackConversation { *; }
+-keep class com.chatsdk.ChatSdkContact { *; }
+-keep class com.chatsdk.ChatSdkMessage { *; }
+-keep class com.chatsdk.ChatSdkConversation { *; }
 
 -keep class com.chatsdk.universalimageloader.** { *; }
 -keep class org.apache.** { *; }

@@ -5,7 +5,7 @@ import java.util.Date;
 
 import org.json.JSONException;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
@@ -109,9 +109,9 @@ public class ReceiveLocation extends ProcessorBase {
                 // Send message report
                 HaveMessage.sendReport(msgId, userId);
 
-                if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+                if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
                     //get list message
-                    AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+                    ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
                 }
             } else {
                 WaitForUserInfoPacket.put(userId, packet);

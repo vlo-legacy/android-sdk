@@ -47,7 +47,7 @@ public class AzChannelListFragment extends MFragment implements CallBack {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_activity_group_list, null);
+        View view = inflater.inflate(R.layout.chatsdk_activity_group_list, null);
 
         lvGroup = (ListView) view.findViewById(R.id.groups);
         tvNoResult = view.findViewById(R.id.tv_no_result);

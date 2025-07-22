@@ -1,12 +1,12 @@
 package com.chatsdk.network.worker;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.network.packet.Packet;
 
 import org.json.JSONException;
 
 /**
- * Created by v2tie on 2017-04-26.
+ * Created by Zaider
  */
 
 class UnServiceMobigo extends ProcessorBase {
@@ -15,8 +15,8 @@ class UnServiceMobigo extends ProcessorBase {
         packet.decodeJson();
         try {
             int r = packet.getFieldInt("r");
-            if (AzStackClient.getInstance().getAzStackChargingMobiGoListener() != null) {
-                AzStackClient.getInstance().getAzStackChargingMobiGoListener().onUnService(r);
+            if (ChatSdkClient.getInstance().getChatSdkChargingMobiGoListener() != null) {
+                ChatSdkClient.getInstance().getChatSdkChargingMobiGoListener().onUnService(r);
             }
         } catch (JSONException e) {
             e.printStackTrace();

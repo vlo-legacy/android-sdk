@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.OnOneClickListener;
@@ -23,7 +23,7 @@ public class RecentHolder extends BaseHolder {
 
     public RecentHolder(Context context, LayoutInflater inflater) {
         this.context = context;
-        view = inflater.inflate(R.layout.azstack_row_recent, null);
+        view = inflater.inflate(R.layout.chatsdk_row_recent, null);
         tvName = (TextView) view.findViewById(R.id.tv_name);
         tvDate = (TextView) view.findViewById(R.id.tv_date);
         imAvatar = (ImageView) view.findViewById(R.id.im_avatar);
@@ -52,19 +52,19 @@ public class RecentHolder extends BaseHolder {
 
         switch (recent.getType()) {
             case Constant.TYPE_CALL_OUT:
-                imState.setImageResource(R.drawable.azstack_ic_callout);
+                imState.setImageResource(R.drawable.chatsdk_ic_callout);
                 break;
             case Constant.TYPE_CALL_IN:
-                imState.setImageResource(R.drawable.azstack_ic_call_to);
+                imState.setImageResource(R.drawable.chatsdk_ic_call_to);
                 break;
             case Constant.TYPE_CALL_SENT:
-                imState.setImageResource(R.drawable.azstack_ic_call_sent);
+                imState.setImageResource(R.drawable.chatsdk_ic_call_sent);
                 break;
             case Constant.TYPE_CALL_TO:
                 if (recent.getState() == Constant.MESSAGE_CALL_MISSED) {
-                    imState.setImageResource(R.drawable.azstack_ic_call_miss);
+                    imState.setImageResource(R.drawable.chatsdk_ic_call_miss);
                 } else {
-                    imState.setImageResource(R.drawable.azstack_ic_call_to);
+                    imState.setImageResource(R.drawable.chatsdk_ic_call_to);
                 }
                 break;
             default:
@@ -79,10 +79,10 @@ public class RecentHolder extends BaseHolder {
                         || recent.getType() == Constant.TYPE_CALL_IN) {
                     if (recent.getPhoneNumber() == null)
                         recent.setPhoneNumber(recent.getName());
-                    AzStackClient.getInstance().startNewCallOut(context, recent.getAppUserId(),
+                    ChatSdkClient.getInstance().startNewCallOut(context, recent.getAppUserId(),
                             recent.getName(), recent.getAvatar(), recent.getPhoneNumber(), "");
                 } else {
-                    AzStackClient.getInstance().startCall(context, recent.getAppUserId(), recent.getName(), recent.getAvatar());
+                    ChatSdkClient.getInstance().startCall(context, recent.getAppUserId(), recent.getName(), recent.getAvatar());
                 }
             }
         });

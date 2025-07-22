@@ -40,7 +40,7 @@ public class StickerToHolder extends BaseHolder {
     @SuppressLint("InflateParams")
     public StickerToHolder(Context context, LayoutInflater inflater) {
         if (AzOptions.CODE_TYPE == 0)
-            view = inflater.inflate(R.layout.azstack_row_sticker_to_new, null);
+            view = inflater.inflate(R.layout.chatsdk_row_sticker_to_new, null);
         else if (AzOptions.CODE_TYPE == 1)
             view = inflater.inflate(R.layout.emma_row_sticker_to, null);
         tvTime = (TextView) view.findViewById(R.id.tv_time);

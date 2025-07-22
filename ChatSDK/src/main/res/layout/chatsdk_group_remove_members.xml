@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#55000000">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/chatsdk_dialog_background">
+
+        <TextView
+            android:id="@+id/tv_remove"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/chatsdk_item_selectable"
+            android:padding="20dp"
+            android:text="@string/chatsdk_remove_from_group"
+            android:textColor="@color/chatsdk_text_color"
+            android:textSize="16sp" />
+    </RelativeLayout>
+
+</RelativeLayout>

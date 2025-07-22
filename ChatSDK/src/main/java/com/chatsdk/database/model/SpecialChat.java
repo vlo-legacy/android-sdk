@@ -1,7 +1,7 @@
 package com.chatsdk.database.model;
 
 /**
- * Created by tantn on 5/12/2016.
+ * Created by Zaider
  */
 public class SpecialChat {
     public String title;

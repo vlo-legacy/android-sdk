@@ -10,7 +10,7 @@ import java.util.List;
  * @author Zaider
  */
 public class NetworkCommon {
-    public static ArrayList<InetSocketAddress> listMasterAzStackServer = new ArrayList<>();
+    public static ArrayList<InetSocketAddress> listMasterChatSdkServer = new ArrayList<>();
     public static final String UPLOAD_BASE_URL = Constant.BASE_URL + "uploadphototmp/";
     private static List<String> addr = new ArrayList<>();
     private static List<Integer> port = new ArrayList<>();
@@ -18,7 +18,7 @@ public class NetworkCommon {
     private static String server_2 = "192.168.1.101";
 
     public static void initAddr() {
-        listMasterAzStackServer.clear();
+        listMasterChatSdkServer.clear();
         if (addr.size() == 0) {
             addr.add(server_1);
             if (Common.useSsl) {
@@ -34,21 +34,21 @@ public class NetworkCommon {
             }
         }
         for (int i = 0; i < addr.size(); i++) {
-            listMasterAzStackServer.add(new InetSocketAddress(addr.get(i), port.get(i)));
+            listMasterChatSdkServer.add(new InetSocketAddress(addr.get(i), port.get(i)));
         }
     }
 
-    public static void setAzStackServerType(int type) {
-        listMasterAzStackServer.clear();
+    public static void setChatSdkServerType(int type) {
+        listMasterChatSdkServer.clear();
         addr.clear();
         port.clear();
-        if (type == AzOptions.TYPE_AZSTACK_SERVER_TEST) {
+        if (type == AzOptions.TYPE_CHATSDK_SERVER_TEST) {
             addr.add("192.168.1.101");
             port.add(8688);
 
             addr.add("192.168.1.101");
             port.add(8688);
-        } else if (type == AzOptions.TYPE_AZSTACK_SERVER_PRODUCTION) {
+        } else if (type == AzOptions.TYPE_CHATSDK_SERVER_PRODUCTION) {
             addr.add(server_1);
             if (Common.useSsl) {
                 port.add(8689);

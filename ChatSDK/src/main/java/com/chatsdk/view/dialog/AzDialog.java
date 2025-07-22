@@ -15,8 +15,8 @@ public class AzDialog extends Dialog {
 	private boolean isCancelable = true;
 
 	public AzDialog(Context context) {
-		super(context, R.style.AzStack_Theme_Dialog);
-		setContentView(R.layout.azstack_dialog);
+		super(context, R.style.ChatSdk_Theme_Dialog);
+		setContentView(R.layout.chatsdk_dialog);
 
 		View vForm = findViewById(R.id.v_form);
 		vForm.setOnClickListener(new android.view.View.OnClickListener() {

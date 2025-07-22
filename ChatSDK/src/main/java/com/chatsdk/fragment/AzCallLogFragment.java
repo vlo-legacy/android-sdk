@@ -19,7 +19,7 @@ import android.view.ViewGroup;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.adapter.AZSelectNumberAdapter;
 import com.chatsdk.adapter.AzCallLogAdapter;
@@ -192,7 +192,7 @@ public class AzCallLogFragment extends MFragment implements CallBack {
         @Override
         public void onClick(int pos, Object object) {
             if (lstNumber != null && lstNumber.size() > 0) {
-                AzStackClient.getInstance().startNewCallOut(getActivity(), null,
+                ChatSdkClient.getInstance().startNewCallOut(getActivity(), null,
                         azCallLog.from, null, azCallLog.from, lstNumber.get(pos).phoneRegisterOut);
                 dialog.hide();
             }

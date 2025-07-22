@@ -10,7 +10,7 @@ import com.chatsdk.AzUI;
 import com.chatsdk.view.CusTextViewRegular;
 
 /**
- * Created by tantn5 on 10/9/2015.
+ * Created by Zaider
  */
 public class AzTextChatTo extends TextView {
     public AzTextChatTo(Context context) {

@@ -28,7 +28,7 @@ import java.util.List;
 ;
 
 /**
- * Created by tantn on 21/01/2016.
+ * Created by Zaider
  */
 public class AzListRoomFragment extends MFragment {
     private BroadcastReceiver roomListReceiver;
@@ -47,7 +47,7 @@ public class AzListRoomFragment extends MFragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_fragment_list_room, null);
+        View view = inflater.inflate(R.layout.chatsdk_fragment_list_room, null);
         lvChatRoom = (ListView) view.findViewById(R.id.lv_list_room);
         setListenerView();
 

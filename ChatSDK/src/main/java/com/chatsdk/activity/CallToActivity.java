@@ -33,7 +33,7 @@ import android.view.animation.Animation;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.SendPacketBusiness;
 import com.chatsdk.business.UserManager;
@@ -49,7 +49,7 @@ import com.chatsdk.database.model.AzContact;
 import com.chatsdk.database.model.Conversation;
 import com.chatsdk.database.model.IMMessage;
 import com.chatsdk.listener.PhoneStateChangeListener;
-import com.chatsdk.service.AzStackHeadsetIntentReceiver;
+import com.chatsdk.service.ChatSdkHeadsetIntentReceiver;
 import com.chatsdk.service.CallNotificationService;
 import com.chatsdk.service.Notification;
 import com.chatsdk.service.NotifyService;
@@ -81,7 +81,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
     private BroadcastReceiver callWebRTCStatusChangeReceiver;
     private BroadcastReceiver headsetReceiver;
     private BroadcastReceiver screenOffReceiver;
-    private AzStackHeadsetIntentReceiver azStackHeadsetIntentReceiver;
+    private ChatSdkHeadsetIntentReceiver chatSdkHeadsetIntentReceiver;
 
     private int stateNetwork = 1;//dang connect mang
 
@@ -128,7 +128,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
     private EglBase.Context remoteContext;
 
     private boolean isCallFromVisitor = false;
-    private String azStackUserIdVisitor;
+    private String chatSdkUserIdVisitor;
     private int groupIdIfIsCallFromVisitor;
 
     public static final int REQUEST_PERMISSION_CALL = 1;
@@ -138,9 +138,9 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
         super.onCreate(savedInstanceState);
         hasVideo = getIntent().getIntExtra("mediaType", 1) == 2;
         if (!hasVideo)
-            setContentView(R.layout.azstack_activity_income_call);
+            setContentView(R.layout.chatsdk_activity_income_call);
         else
-            setContentView(R.layout.azstack_activity_video_to);
+            setContentView(R.layout.chatsdk_activity_video_to);
 
         // Keep screen active
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON |
@@ -177,12 +177,12 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
             avatar = savedInstanceState.getString("avatar");
         }
 
-        if (extras.containsKey("azStackUserId")) {
-            azStackUserIdVisitor = extras.getString("azStackUserId");
-            if (azStackUserIdVisitor.contains("azc")) {
+        if (extras.containsKey("chatSdkUserId")) {
+            chatSdkUserIdVisitor = extras.getString("chatSdkUserId");
+            if (chatSdkUserIdVisitor.contains("azc")) {
                 isCallFromVisitor = true;
-                if (AzStackClient.getInstance().getAzStackCallFromVisitorListenner() != null) {
-                    groupIdIfIsCallFromVisitor = AzStackClient.getInstance().getAzStackCallFromVisitorListenner().getGroupIdOfSupport(azStackUserIdVisitor);
+                if (ChatSdkClient.getInstance().getChatSdkCallFromVisitorListenner() != null) {
+                    groupIdIfIsCallFromVisitor = ChatSdkClient.getInstance().getChatSdkCallFromVisitorListenner().getGroupIdOfSupport(chatSdkUserIdVisitor);
 
                 }
             }
@@ -222,8 +222,8 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                                 }
                                 reset();
                                 unRegisterListener();
-                                if (AzStackClient.getInstance().getChatBackListener() != null) {
-//                                    AzStackClient.getInstance().getChatBackListener()
+                                if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+//                                    ChatSdkClient.getInstance().getChatBackListener()
 // .onChatBackClick(CallToActivity.this);
                                 }
                                 endCall();
@@ -304,9 +304,9 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
 
         if (avatar != null) {
             DisplayImageOptions options = new DisplayImageOptions.Builder()
-                    .showImageOnLoading(R.drawable.azstack_avatar_contact_large)
-                    .showImageForEmptyUri(R.drawable.azstack_avatar_contact_large)
-                    .showImageOnFail(R.drawable.azstack_avatar_contact_large).cacheInMemory(true)
+                    .showImageOnLoading(R.drawable.chatsdk_avatar_contact_large)
+                    .showImageForEmptyUri(R.drawable.chatsdk_avatar_contact_large)
+                    .showImageOnFail(R.drawable.chatsdk_avatar_contact_large).cacheInMemory(true)
                     .cacheOnDisk(true)
                     .build();
             try {
@@ -335,7 +335,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
         }
 
         if (audioManager.getRingerMode() == AudioManager.RINGER_MODE_NORMAL) {
-            ringingPlayer = MediaPlayer.create(this, R.raw.azstack_incoming_call_ring3);
+            ringingPlayer = MediaPlayer.create(this, R.raw.chatsdk_incoming_call_ring3);
             ringingPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
             ringingPlayer.setLooping(true);
             ringingPlayer.start();
@@ -343,7 +343,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
         long[] pattern = {0, 2000, 1000};
         vibrator.vibrate(pattern, 0);
 
-        endcallPlayer = MediaPlayer.create(this, R.raw.azstack_call_ended);
+        endcallPlayer = MediaPlayer.create(this, R.raw.chatsdk_call_ended);
         endcallPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
 //        endcallPlayer.setLooping(true);
 
@@ -408,8 +408,8 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
 
     @Override
     public void onBackPressed() {
-        if (AzStackClient.getInstance().getAzStackClickBackCallListener() != null) {
-            AzStackClient.getInstance().getAzStackClickBackCallListener().onClick();
+        if (ChatSdkClient.getInstance().getChatSdkClickBackCallListener() != null) {
+            ChatSdkClient.getInstance().getChatSdkClickBackCallListener().onClick();
         }
     }
 
@@ -462,7 +462,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
 
                         @Override
                         public void run() {
-                            //vReject.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                            //vReject.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                         }
                     }, 500);
                     handler.postDelayed(new Runnable() {
@@ -693,12 +693,12 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                                                     imSwitchCamera
                                                             .setImageResource(R
                                                                     .drawable
-                                                                    .azstack_ic_back_camera);
+                                                                    .chatsdk_ic_back_camera);
                                                 } else {
                                                     imSwitchCamera
                                                             .setImageResource(R
                                                                     .drawable
-                                                                    .azstack_ic_front_camera);
+                                                                    .chatsdk_ic_front_camera);
                                                 }
                                                 imSwitchCamera.setVisibility(View
                                                         .VISIBLE);
@@ -723,12 +723,12 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                                     Animation animation1 = android.view.animation
                                             .AnimationUtils.loadAnimation
                                                     (CallToActivity.this, R.anim
-                                                            .azstack_slide_open_from_top);
+                                                            .chatsdk_slide_open_from_top);
                                     vTop.startAnimation(animation1);
                                     Animation animation2 = android.view.animation
                                             .AnimationUtils.loadAnimation
                                                     (CallToActivity.this, R.anim
-                                                            .azstack_slide_open_from_bottom);
+                                                            .chatsdk_slide_open_from_bottom);
                                     vBottom.startAnimation(animation2);
                                     isHide = false;
                                 }
@@ -763,7 +763,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
 
                     @Override
                     public void run() {
-                        //vReject.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                        //vReject.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     }
                 }, 500);
                 handler.postDelayed(new Runnable() {
@@ -773,8 +773,8 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                         reset();
                         Common.isWebRTCCalling = false;
                         unRegisterListener();
-                        if (AzStackClient.getInstance().getChatBackListener() != null) {
-//                            AzStackClient.getInstance().getChatBackListener().onChatBackClick
+                        if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+//                            ChatSdkClient.getInstance().getChatBackListener().onChatBackClick
 // (CallToActivity.this);
                         }
                         endCall();
@@ -812,7 +812,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
 
                     @Override
                     public void run() {
-                        //btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                        //btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     }
                 }, 500);
                 handler.postDelayed(new Runnable() {
@@ -822,8 +822,8 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                         reset();
                         Common.isWebRTCCalling = false;
                         unRegisterListener();
-                        if (AzStackClient.getInstance().getChatBackListener() != null) {
-//                            AzStackClient.getInstance().getChatBackListener().onChatBackClick
+                        if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+//                            ChatSdkClient.getInstance().getChatBackListener().onChatBackClick
 // (CallToActivity.this);
                         }
                         endCall();
@@ -861,20 +861,20 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                     if (isOffVideo) {
                         vBlackSmall.setVisibility(View.VISIBLE);
                         WebRtcCallUtil.offVideo();
-                        btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_video_off);
+                        btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_video_off);
                     } else {
                         vBlackSmall.setVisibility(View.GONE);
                         WebRtcCallUtil.onVideo();
-                        btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_video_new);
+                        btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_video_new);
                     }
                 } else {
                     isSpeaker = !isSpeaker;
                     if (isSpeaker) {
                         audioManager.setSpeakerphoneOn(true);
-                        btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker_selected);
+                        btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker_selected);
                     } else {
                         audioManager.setSpeakerphoneOn(false);
-                        btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker);
+                        btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker);
                     }
                 }
             } else if (v.getId() == R.id.btn_mute) {
@@ -882,16 +882,16 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                 if (isMute) {
                     audioManager.setMicrophoneMute(true);
                     if (hasVideo) {
-                        btnMute.setBackgroundResource(R.drawable.azstack_ic_mute_new);
+                        btnMute.setBackgroundResource(R.drawable.chatsdk_ic_mute_new);
                     } else {
-                        btnMute.setBackgroundResource(R.drawable.azstack_mute_selected);
+                        btnMute.setBackgroundResource(R.drawable.chatsdk_mute_selected);
                     }
                 } else {
                     audioManager.setMicrophoneMute(false);
                     if (hasVideo) {
-                        btnMute.setBackgroundResource(R.drawable.azstack_ic_mic);
+                        btnMute.setBackgroundResource(R.drawable.chatsdk_ic_mic);
                     } else {
-                        btnMute.setBackgroundResource(R.drawable.azstack_mute);
+                        btnMute.setBackgroundResource(R.drawable.chatsdk_mute);
                     }
                 }
             } else if (v.getId() == R.id.v_black) {
@@ -952,9 +952,9 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
             Common.messageDb.updateAllMessagesRead(mUserId);
             Common.messageDb.updateConversationRead(mUserId, Constant.CHAT_TYPE_PRIVATE);
         }
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common
                     .messageDb.getCountMessageUnread());
         }
         NotifyService.notifyHaveCall(imMessage);
@@ -999,8 +999,8 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
             LocalBroadcastManager.getInstance(this).registerReceiver(headsetReceiver, headsetFilter);
 
             IntentFilter receiverFilter = new IntentFilter(Intent.ACTION_HEADSET_PLUG);
-            azStackHeadsetIntentReceiver = new AzStackHeadsetIntentReceiver();
-            registerReceiver(azStackHeadsetIntentReceiver, receiverFilter);
+            chatSdkHeadsetIntentReceiver = new ChatSdkHeadsetIntentReceiver();
+            registerReceiver(chatSdkHeadsetIntentReceiver, receiverFilter);
 
             IntentFilter filter1 = new IntentFilter(Notify.DICONNECTED.getValue());
             diconnectedReceiver = new BroadcastReceiver() {
@@ -1023,8 +1023,8 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                     try {
                         int callId = intent.getIntExtra("callId", 0);
                         int status = intent.getIntExtra("status", 0);
-                        if (AzStackClient.getInstance().getAzStackCallListener() != null) {
-                            AzStackClient.getInstance().getAzStackCallListener().onChangeStatus(callId, status);
+                        if (ChatSdkClient.getInstance().getChatSdkCallListener() != null) {
+                            ChatSdkClient.getInstance().getChatSdkCallListener().onChangeStatus(callId, status);
                         }
                         if (WebRtcCallUtil.webRTCCallInfo == null || WebRtcCallUtil
                                 .webRTCCallInfo.callId != callId)
@@ -1043,7 +1043,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                                     vTop.setVisibility(View.VISIBLE);
                                     Animation animation1 = android.view.animation.AnimationUtils
                                             .loadAnimation(CallToActivity.this, R.anim
-                                                    .azstack_slide_open_from_top);
+                                                    .chatsdk_slide_open_from_top);
                                     vTop.startAnimation(animation1);
                                 }
                             }
@@ -1075,8 +1075,8 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                                     reset();
                                     Common.isWebRTCCalling = false;
                                     unRegisterListener();
-                                    if (AzStackClient.getInstance().getChatBackListener() != null) {
-//                                    AzStackClient.getInstance().getChatBackListener()
+                                    if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+//                                    ChatSdkClient.getInstance().getChatBackListener()
 // .onChatBackClick(CallToActivity.this);
                                     }
                                     endCall();
@@ -1185,7 +1185,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
             LocalBroadcastManager.getInstance(this).unregisterReceiver
                     (callWebRTCStatusChangeReceiver);
             LocalBroadcastManager.getInstance(this).unregisterReceiver(headsetReceiver);
-            unregisterReceiver(azStackHeadsetIntentReceiver);
+            unregisterReceiver(chatSdkHeadsetIntentReceiver);
             unregisterReceiver(screenOffReceiver);
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -1207,7 +1207,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
             @Override
             public void onFinish() {
                 Animation animation1 = android.view.animation.AnimationUtils.loadAnimation
-                        (CallToActivity.this, R.anim.azstack_slide_close_from_top);
+                        (CallToActivity.this, R.anim.chatsdk_slide_close_from_top);
                 animation1.setAnimationListener(new Animation.AnimationListener() {
                     @Override
                     public void onAnimationStart(Animation animation) {
@@ -1226,7 +1226,7 @@ public class CallToActivity extends CusActionbarActivity implements SensorEventL
                 vTop.startAnimation(animation1);
                 vTop.startAnimation(animation1);
                 Animation animation2 = android.view.animation.AnimationUtils.loadAnimation
-                        (CallToActivity.this, R.anim.azstack_slide_close_from_bottom);
+                        (CallToActivity.this, R.anim.chatsdk_slide_close_from_bottom);
                 vBottom.startAnimation(animation2);
                 isHide = true;
             }

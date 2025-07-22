@@ -13,7 +13,7 @@ import org.webrtc.SdpObserver;
 import org.webrtc.SessionDescription;
 
 /**
- * Created by daungochuy on 1/25/16.
+ * Created by Zaider
  */
 public class SDPObserver implements SdpObserver {
 

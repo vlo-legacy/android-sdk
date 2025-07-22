@@ -83,7 +83,7 @@ public class CusPopupWindow {
 		this.anchor.getLocationOnScreen(location);
 		int xPos = location[0] + xOffset;
 		int yPos = location[1] + yOffset;
-		this.window.setAnimationStyle(R.style.AzStack_PopupWindowAnimation);
+		this.window.setAnimationStyle(R.style.ChatSdk_PopupWindowAnimation);
 		this.window.showAtLocation(this.anchor, Gravity.NO_GRAVITY, xPos, yPos);
 	}
 

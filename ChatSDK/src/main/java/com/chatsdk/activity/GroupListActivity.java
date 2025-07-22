@@ -40,7 +40,7 @@ public class GroupListActivity extends CusActionbarActivity {
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		setContentView(R.layout.azstack_activity_group_list);
+		setContentView(R.layout.chatsdk_activity_group_list);
 
 		lvGroup = (ListView) findViewById(R.id.groups);
 
@@ -81,7 +81,7 @@ public class GroupListActivity extends CusActionbarActivity {
 		});
 
 		ImageButton imAddGroup = (ImageButton) findViewById(R.id.btn_menu_right);
-		imAddGroup.setImageResource(R.drawable.azstack_add_group);
+		imAddGroup.setImageResource(R.drawable.chatsdk_add_group);
 		imAddGroup.setVisibility(View.VISIBLE);
 		imAddGroup.setOnClickListener(new OnClickListener() {
 

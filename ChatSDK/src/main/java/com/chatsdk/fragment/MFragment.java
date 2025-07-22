@@ -5,7 +5,7 @@ import androidx.fragment.app.Fragment;
 import android.view.View;
 import android.view.View.OnClickListener;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 
 public class MFragment extends Fragment implements OnClickListener {
 
@@ -27,7 +27,7 @@ public class MFragment extends Fragment implements OnClickListener {
 	public void showProgressDialog(String message) {
 		try {
 			progressDialogFragment = ProgressDialogFragment.newInstance(null, message);
-			progressDialogFragment.show(getFragmentManager(), AzStackClient.getInstance().getAppName());
+			progressDialogFragment.show(getFragmentManager(), ChatSdkClient.getInstance().getAppName());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

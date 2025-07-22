@@ -20,8 +20,8 @@ public class StickerIconAdapter extends BaseAdapter {
 	private boolean[] selected;
 	private LayoutInflater mInflater;
 	private DisplayImageOptions options = new DisplayImageOptions.Builder()
-			.showImageOnLoading(R.drawable.azstack_sticker_emoticon).showImageForEmptyUri(R.drawable.azstack_sticker_emoticon)
-			.showImageOnFail(R.drawable.azstack_sticker_emoticon).cacheInMemory(true).build();
+			.showImageOnLoading(R.drawable.chatsdk_sticker_emoticon).showImageForEmptyUri(R.drawable.chatsdk_sticker_emoticon)
+			.showImageOnFail(R.drawable.chatsdk_sticker_emoticon).cacheInMemory(true).build();
 	private OnStickerChangeListener mListener;
 
 	public StickerIconAdapter(Context context, List<String> icons, OnStickerChangeListener listener) {
@@ -70,7 +70,7 @@ public class StickerIconAdapter extends BaseAdapter {
 	public View getView(final int position, View convertView, ViewGroup arg2) {
 		ViewHolder holder;
 		if (convertView == null) {
-			convertView = mInflater.inflate(R.layout.azstack_sticker_column, null);
+			convertView = mInflater.inflate(R.layout.chatsdk_sticker_column, null);
 			holder = new ViewHolder();
 			holder.imSticker = (ImageView) convertView.findViewById(R.id.im_sticker_icon);
 			convertView.setTag(holder);

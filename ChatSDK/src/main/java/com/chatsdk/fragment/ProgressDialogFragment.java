@@ -76,7 +76,7 @@ public class ProgressDialogFragment extends DialogFragment {
 		if (mStringTitle != null) {
 			return null;
 		} else {
-			View v = inflater.inflate(R.layout.azstack_progress_dialog, container, false);
+			View v = inflater.inflate(R.layout.chatsdk_progress_dialog, container, false);
 			mProgress = (ProgressBar) v.findViewById(R.id.pr_loading);
 			mTvMessgae = (TextView) v.findViewById(R.id.tv_message);
 			return v;

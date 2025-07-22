@@ -1,13 +1,13 @@
 package com.chatsdk.network.worker.group;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.GroupManager;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.WaitForUserInfoPacket;
 import com.chatsdk.database.model.AzContact;
 import com.chatsdk.database.model.Group;
-import com.chatsdk.listener.AzStackGroupListener;
+import com.chatsdk.listener.ChatSdkGroupListener;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.network.worker.ProcessorBase;
 import com.chatsdk.service.GroupNotifyService;
@@ -47,13 +47,13 @@ public class MakeChatGroup extends ProcessorBase {
 
             if (r == 2) {
                 GroupNotifyService.notifyCreateGroupSuccesfully(groupId, 2);
-                AzStackGroupListener groupListener = AzStackClient.getInstance().getGroupListener();
+                ChatSdkGroupListener groupListener = ChatSdkClient.getInstance().getGroupListener();
                 if (groupListener != null) {
                     groupListener.onDoneCreateGroup(groupId, r, tag);
                 }
             }
-            if (AzStackClient.getInstance().getAzStackMakeChatGroupListener() != null)
-                AzStackClient.getInstance().getAzStackMakeChatGroupListener().onMakeChatGroupComplete(r, groupId, groupName, null, tag);
+            if (ChatSdkClient.getInstance().getChatSdkMakeChatGroupListener() != null)
+                ChatSdkClient.getInstance().getChatSdkMakeChatGroupListener().onMakeChatGroupComplete(r, groupId, groupName, null, tag);
         } catch (Exception e) {
             e.printStackTrace();
         }

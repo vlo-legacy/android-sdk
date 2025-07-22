@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/chatsdk_menu_more"
+        android:icon="@drawable/chatsdk_ic_menu_more_dark"
+        android:title="@string/chatsdk_more"
+        android:visible="true"
+        app:showAsAction="always">
+        <menu>
+            <item
+                android:id="@+id/chatsdk_menu_room_member"
+                android:title="@string/chatsdk_room_member"
+                app:showAsAction="collapseActionView"/>
+            <item
+                android:id="@+id/chatsdk_menu_leave_room"
+                android:title="@string/chatsdk_leave_room"
+                app:showAsAction="collapseActionView"/>
+        </menu>
+    </item>
+</menu>

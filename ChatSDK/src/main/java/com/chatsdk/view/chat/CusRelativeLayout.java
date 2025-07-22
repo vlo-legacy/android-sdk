@@ -7,7 +7,7 @@ import android.util.AttributeSet;
 import android.widget.RelativeLayout;
 
 /**
- * Created by huybq7 on 9/18/2014.
+ * Created by Zaider
  */
 public class CusRelativeLayout extends RelativeLayout {
 

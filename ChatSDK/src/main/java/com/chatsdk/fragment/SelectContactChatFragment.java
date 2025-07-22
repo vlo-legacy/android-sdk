@@ -47,7 +47,7 @@ public class SelectContactChatFragment extends MFragment implements CallBack {
 
 	@Override
 	public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-		View view = inflater.inflate(R.layout.azstack_fragment_select_contact_chat, null);
+		View view = inflater.inflate(R.layout.chatsdk_fragment_select_contact_chat, null);
 
 		lvContact = (ListView) view.findViewById(R.id.lv_contacts);
 		tvNoResult = (TextView) view.findViewById(R.id.tv_no_result);
@@ -74,7 +74,7 @@ public class SelectContactChatFragment extends MFragment implements CallBack {
 	private void doGetContacts() {
 		// yeu cau truyen vao list contact
 		// contacts =
-		// AzStackClient.getInstance().getContactListener().getListFriend();
+		// ChatSdkClient.getInstance().getContactListener().getListFriend();
 
 		if (contacts == null) {
 			return;
@@ -135,7 +135,7 @@ public class SelectContactChatFragment extends MFragment implements CallBack {
 					return;
 				}
 				Intent intent = new Intent(getActivity(), ChatActivity.class);
-				intent.putExtra("appUserId", contact.getAzStackUserId());
+				intent.putExtra("appUserId", contact.getChatSdkUserId());
 				intent.putExtra("fullname", contact.getName());
 				intent.putExtra("avatar", contact.getAvatar());
 				intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

@@ -23,7 +23,7 @@ import com.chatsdk.universalimageloader.core.listener.ImageLoadingListener;
 import java.util.ArrayList;
 
 /**
- * Created by VuVan on 05/05/2016.
+ * Created by Zaider
  */
 public class ViewPagerAdapter extends PagerAdapter{
 
@@ -59,7 +59,7 @@ public class ViewPagerAdapter extends PagerAdapter{
 
     @Override
     public Object instantiateItem(final ViewGroup container, final int position) {
-        View itemView = inflater.inflate(R.layout.azstack_view_photo, container, false);
+        View itemView = inflater.inflate(R.layout.chatsdk_view_photo, container, false);
         imageView = (ImageViewTouch)itemView.findViewById(R.id.im_photo);
         imageView.setDisplayType(ImageViewTouchBase.DisplayType.FIT_TO_SCREEN);
 

@@ -48,7 +48,7 @@ public class AzGCM {
     public static void showNotification(Context context, int userId, String name, String message) {
         ((Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE)).vibrate(500);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context);
-        builder.setSmallIcon(R.drawable.azstack_notify_icon);
+        builder.setSmallIcon(R.drawable.chatsdk_notify_icon);
         builder.setContentTitle(name);
         String text = message;
         SharedPreferences preferences = context.getSharedPreferences(Constant.PREF_APP, Context.MODE_PRIVATE);

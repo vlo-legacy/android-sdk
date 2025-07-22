@@ -4,7 +4,7 @@ import org.json.JSONObject;
 import org.webrtc.MediaStream;
 
 /**
- * Created by daungochuy on 3/15/16.
+ * Created by Zaider
  */
 public interface WebRtcCallListener {
     public void onIceCandidate(JSONObject candidate);//{sdpMid, sdpMLineIndex, sdp}

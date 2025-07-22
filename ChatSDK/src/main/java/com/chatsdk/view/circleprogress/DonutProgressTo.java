@@ -87,7 +87,7 @@ public class DonutProgressTo extends View {
 		default_stroke_width = ProgressUtil.dp2px(getResources(), 1);
 		default_inner_bottom_text_size = ProgressUtil.sp2px(getResources(), 18);
 
-		final TypedArray attributes = context.getTheme().obtainStyledAttributes(attrs, R.styleable.AzStack_DonutProgress,
+		final TypedArray attributes = context.getTheme().obtainStyledAttributes(attrs, R.styleable.ChatSdk_DonutProgress,
 				defStyleAttr, 0);
 		initByAttributes(attributes);
 		attributes.recycle();
@@ -124,33 +124,33 @@ public class DonutProgressTo extends View {
 	}
 
 	protected void initByAttributes(TypedArray attributes) {
-		finishedStrokeColor = attributes.getColor(R.styleable.AzStack_DonutProgress_chatsdk_donut_finished_color,
+		finishedStrokeColor = attributes.getColor(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_finished_color,
 				default_finished_color);
-		unfinishedStrokeColor = attributes.getColor(R.styleable.AzStack_DonutProgress_chatsdk_donut_unfinished_color,
+		unfinishedStrokeColor = attributes.getColor(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_unfinished_color,
 				default_unfinished_color);
-		textColor = attributes.getColor(R.styleable.AzStack_DonutProgress_chatsdk_donut_text_color, default_text_color);
-		textSize = attributes.getDimension(R.styleable.AzStack_DonutProgress_chatsdk_donut_text_size, default_text_size);
+		textColor = attributes.getColor(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_text_color, default_text_color);
+		textSize = attributes.getDimension(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_text_size, default_text_size);
 
-		setMax(attributes.getInt(R.styleable.AzStack_DonutProgress_chatsdk_donut_max, default_max));
-		setProgress(attributes.getInt(R.styleable.AzStack_DonutProgress_chatsdk_donut_progress, 0));
-		finishedStrokeWidth = attributes.getDimension(R.styleable.AzStack_DonutProgress_chatsdk_donut_finished_stroke_width,
+		setMax(attributes.getInt(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_max, default_max));
+		setProgress(attributes.getInt(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_progress, 0));
+		finishedStrokeWidth = attributes.getDimension(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_finished_stroke_width,
 				default_stroke_width);
-		unfinishedStrokeWidth = attributes.getDimension(R.styleable.AzStack_DonutProgress_chatsdk_donut_unfinished_stroke_width,
+		unfinishedStrokeWidth = attributes.getDimension(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_unfinished_stroke_width,
 				default_stroke_width);
-		if (attributes.getString(R.styleable.AzStack_DonutProgress_chatsdk_donut_prefix_text) != null) {
-			prefixText = attributes.getString(R.styleable.AzStack_DonutProgress_chatsdk_donut_prefix_text);
+		if (attributes.getString(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_prefix_text) != null) {
+			prefixText = attributes.getString(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_prefix_text);
 		}
-		if (attributes.getString(R.styleable.AzStack_DonutProgress_chatsdk_donut_suffix_text) != null) {
-			suffixText = attributes.getString(R.styleable.AzStack_DonutProgress_chatsdk_donut_suffix_text);
+		if (attributes.getString(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_suffix_text) != null) {
+			suffixText = attributes.getString(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_suffix_text);
 		}
-		innerBackgroundColor = attributes.getColor(R.styleable.AzStack_DonutProgress_chatsdk_donut_background_color,
+		innerBackgroundColor = attributes.getColor(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_background_color,
 				default_inner_background_color);
 
-		innerBottomTextSize = attributes.getDimension(R.styleable.AzStack_DonutProgress_chatsdk_donut_inner_bottom_text_size,
+		innerBottomTextSize = attributes.getDimension(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_inner_bottom_text_size,
 				default_inner_bottom_text_size);
-		innerBottomTextColor = attributes.getColor(R.styleable.AzStack_DonutProgress_chatsdk_donut_inner_bottom_text_color,
+		innerBottomTextColor = attributes.getColor(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_inner_bottom_text_color,
 				default_inner_bottom_text_color);
-		innerBottomText = attributes.getString(R.styleable.AzStack_DonutProgress_chatsdk_donut_inner_bottom_text);
+		innerBottomText = attributes.getString(R.styleable.ChatSdk_DonutProgress_chatsdk_donut_inner_bottom_text);
 	}
 
 	@Override

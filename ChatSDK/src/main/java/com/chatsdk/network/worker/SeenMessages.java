@@ -4,7 +4,7 @@ import android.app.NotificationManager;
 import android.content.Intent;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.Notify;
@@ -13,7 +13,7 @@ import com.chatsdk.network.packet.Packet;
 import com.chatsdk.service.Notification;
 
 /**
- * Created by tantn on 4/7/2016.\
+ * Created by Zaider
  * Service=SEEN_MESSAGES | DATA={"r":0,"lastMsgCreated":1461225161246,"chatId":72,"modified":1461228246308,"list":[{"sender":86737,"msgId":1461225090},{"sender":86770,"msgId":1461225032},{"sender":86770,"msgId":1461225031},{"sender":86889,"msgId":111615647},{"sender":86889,"msgId":111615646},{"sender":86770,"msgId":1461224449},{"sender":86889,"msgId":111615645}],"type":2}
  */
 public class SeenMessages extends ProcessorBase {
@@ -32,12 +32,12 @@ public class SeenMessages extends ProcessorBase {
             intent1.putExtra("chatType", chatType);
             LocalBroadcastManager.getInstance(Common.context).sendBroadcast(intent1);
 
-            if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+            if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
                 int countNotify = Common.messageDb.getCountMessageUnread();
-                AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(countNotify);
+                ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(countNotify);
             }
 
-            if (AzStackClient.getInstance().getHomeIntent() != null) {
+            if (ChatSdkClient.getInstance().getHomeIntent() != null) {
                 if (PrefUtils.getBoolean(Constant.PREF_IS_NOTIFICATION_DISPLAY, false)) {
                     Notification.showSingleNotification(Common.context, null, true, false);
                 }

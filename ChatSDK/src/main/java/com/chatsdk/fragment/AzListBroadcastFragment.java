@@ -59,7 +59,7 @@ public class AzListBroadcastFragment extends MFragment implements CallBack {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_fragment_conversation, null);
+        View view = inflater.inflate(R.layout.chatsdk_fragment_conversation, null);
 
         lvConversations = (ListView) view.findViewById(R.id.lv_chat);
         tvNoResult = (TextView) view.findViewById(R.id.tv_no_conversations);

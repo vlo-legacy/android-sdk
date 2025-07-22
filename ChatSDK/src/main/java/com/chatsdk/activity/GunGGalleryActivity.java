@@ -40,7 +40,7 @@ public class GunGGalleryActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_gung_gallery);
+        setContentView(R.layout.chatsdk_gung_gallery);
         getSupportActionBar().setTitle(R.string.chatsdk_gallery);
 
         GunGCommon.mode = getIntent().getIntExtra("mode", GunGConfig.MODE_SELECT_MULTI);
@@ -115,7 +115,7 @@ public class GunGGalleryActivity extends CusActionbarActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_send, menu);
+        inflater.inflate(R.menu.chatsdk_menu_send, menu);
 
         return true;
     }

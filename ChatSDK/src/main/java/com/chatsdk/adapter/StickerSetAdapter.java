@@ -63,7 +63,7 @@ public class StickerSetAdapter extends BaseAdapter {
         ViewHolder holder;
         if (convertView == null) {
             holder = new ViewHolder();
-            convertView = mInflater.inflate(R.layout.azstack_sticker_set_row, null);
+            convertView = mInflater.inflate(R.layout.chatsdk_sticker_set_row, null);
             holder.imMiniCover = (ImageView) convertView
                     .findViewById(R.id.im_mini_cover);
             holder.tvName = (TextView) convertView.findViewById(R.id.tv_name);

@@ -22,7 +22,7 @@
             android:layout_width="@dimen/emma_avatar_chat_size"
             android:layout_height="@dimen/emma_avatar_chat_size"
             android:layout_gravity="center"
-            android:src="@drawable/azstack_avatar_default"/>
+            android:src="@drawable/chatsdk_avatar_default"/>
     </FrameLayout>
 
     <LinearLayout
@@ -85,7 +85,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:adjustViewBounds="true"
-                    android:src="@drawable/azstack_location_msg"/>
+                    android:src="@drawable/chatsdk_location_msg"/>
 
                 <TextView
                     android:id="@+id/tv_address"

@@ -80,7 +80,7 @@ public class SendLocationActivity extends CusActionbarActivity implements Google
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_send_location);
+        setContentView(R.layout.chatsdk_activity_send_location);
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -171,7 +171,7 @@ public class SendLocationActivity extends CusActionbarActivity implements Google
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_send, menu);
+        inflater.inflate(R.menu.chatsdk_menu_send, menu);
         MenuItem sendItem = menu.findItem(R.id.chatsdk_menu_send);
         PorterDuffColorFilter greyFilter = new PorterDuffColorFilter(AzUI.getInstance(this).getIconColor(), PorterDuff.Mode.MULTIPLY);
         sendItem.getIcon().setColorFilter(greyFilter);

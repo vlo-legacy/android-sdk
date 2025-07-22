@@ -13,7 +13,7 @@
         android:layout_alignParentRight="true"
         android:layout_centerVertical="true"
         android:layout_marginRight="@dimen/chatsdk_margin_normal"
-        android:src="@drawable/azstack_ic_resend" />
+        android:src="@drawable/chatsdk_ic_resend" />
 
     <FrameLayout
         android:id="@+id/v_avatar"
@@ -30,7 +30,7 @@
             android:layout_width="@dimen/emma_avatar_chat_size"
             android:layout_height="@dimen/emma_avatar_chat_size"
             android:layout_gravity="center"
-            android:src="@drawable/azstack_avatar_default" />
+            android:src="@drawable/chatsdk_avatar_default" />
     </FrameLayout>
 
     <LinearLayout
@@ -71,7 +71,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="@dimen/chatsdk_margin_small"
-                android:src="@drawable/azstack_message_sending" />
+                android:src="@drawable/chatsdk_message_sending" />
         </LinearLayout>
 
         <LinearLayout
@@ -170,7 +170,7 @@
                     android:id="@+id/imv_status_task"
                     android:layout_width="@dimen/chatsdk_margin_horizontal"
                     android:layout_height="@dimen/chatsdk_margin_vertical"
-                    android:src="@drawable/azstack_abc_checkbox_off"
+                    android:src="@drawable/chatsdk_abc_checkbox_off"
                     android:textColor="@color/chatsdk_text_chat_send"
                     android:textSize="@dimen/chatsdk_text_chat_time" />
 

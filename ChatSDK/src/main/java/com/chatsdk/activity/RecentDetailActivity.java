@@ -22,7 +22,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -43,7 +43,7 @@ public class RecentDetailActivity extends CusActionbarActivity {
     private View btnCall, btnMessage, btnViewInfo, btnClearHistory;
     private int userId;
     private int type;
-    private String azStackUserId;
+    private String chatSdkUserId;
     private String phoneNumber;
     private String name;
     private AzContact mContact = null;
@@ -56,9 +56,9 @@ public class RecentDetailActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_recent_detail);
+        setContentView(R.layout.chatsdk_activity_recent_detail);
 
-        azStackUserId = getIntent().getStringExtra("azStackUserId");
+        chatSdkUserId = getIntent().getStringExtra("chatSdkUserId");
         phoneNumber = getIntent().getStringExtra("phoneNumber");
         name = getIntent().getStringExtra("name");
         userId = getIntent().getIntExtra("userId", 0);
@@ -70,7 +70,7 @@ public class RecentDetailActivity extends CusActionbarActivity {
                 phoneNumber = name;
 
             mContact.setName(name);
-            mContact.setAzStackUserId(azStackUserId);
+            mContact.setChatSdkUserId(chatSdkUserId);
         } else
             mContact = UserManager.getInstance().getContactUserId(userId);
 
@@ -144,7 +144,7 @@ public class RecentDetailActivity extends CusActionbarActivity {
             public void onClick(View v) {
                 // goto activity call
                 if (type == Constant.TYPE_CALL_OUT || type == Constant.TYPE_CALL_IN) {
-                    Log.e("info call", mContact.getAzStackUserId() + "-" + mContact.getName() + "-" + phoneNumber + "");
+                    Log.e("info call", mContact.getChatSdkUserId() + "-" + mContact.getName() + "-" + phoneNumber + "");
                     AlertDialog.Builder builder = new AlertDialog.Builder(RecentDetailActivity.this);
                     builder.setTitle(phoneNumber + "");
                     String[] action = getResources().getStringArray(R.array.list_action_callout);
@@ -153,8 +153,8 @@ public class RecentDetailActivity extends CusActionbarActivity {
                         public void onClick(DialogInterface dialog, int which) {
                             switch (which) {
                                 case 0:
-                                    AzStackClient.getInstance().startNewCallOut(RecentDetailActivity.this,
-                                            mContact.getAzStackUserId(), mContact.getName(), mContact.getAvatar(), phoneNumber, "");
+                                    ChatSdkClient.getInstance().startNewCallOut(RecentDetailActivity.this,
+                                            mContact.getChatSdkUserId(), mContact.getName(), mContact.getAvatar(), phoneNumber, "");
                                     break;
                                 case 1:
                                     try {
@@ -179,7 +179,7 @@ public class RecentDetailActivity extends CusActionbarActivity {
                     builder.show();
 
                 } else {
-                    AzStackClient.getInstance().startCall(RecentDetailActivity.this, mContact.getAzStackUserId(), mContact.getName(),
+                    ChatSdkClient.getInstance().startCall(RecentDetailActivity.this, mContact.getChatSdkUserId(), mContact.getName(),
                             mContact.getAvatar());
                 }
             }
@@ -188,7 +188,7 @@ public class RecentDetailActivity extends CusActionbarActivity {
 
             @Override
             public void onClick(View v) {
-                AzStackClient.getInstance().startChat(RecentDetailActivity.this, mContact.getAzStackUserId(), mContact.getName(),
+                ChatSdkClient.getInstance().startChat(RecentDetailActivity.this, mContact.getChatSdkUserId(), mContact.getName(),
                         mContact.getAvatar());
             }
         });
@@ -196,7 +196,7 @@ public class RecentDetailActivity extends CusActionbarActivity {
 
             @Override
             public void onClick(View v) {
-                AzStackClient.getInstance().getUserListener().viewUserInfo(mContact.getAzStackUserId());
+                ChatSdkClient.getInstance().getUserListener().viewUserInfo(mContact.getChatSdkUserId());
             }
         });
         btnClearHistory.setOnClickListener(new OnClickListener() {
@@ -238,7 +238,7 @@ public class RecentDetailActivity extends CusActionbarActivity {
         for (IMMessage message : messages) {
             try {
                 LayoutInflater inflater = (LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-                View child = inflater.inflate(R.layout.azstack_row_call_history, null);
+                View child = inflater.inflate(R.layout.chatsdk_row_call_history, null);
                 TextView tvDate = (TextView) child.findViewById(R.id.tv_date);
                 TextView tvTime = (TextView) child.findViewById(R.id.tv_time);
                 TextView tvCallTime = (TextView) child.findViewById(R.id.tv_call_time);
@@ -254,14 +254,14 @@ public class RecentDetailActivity extends CusActionbarActivity {
                 switch (message.getType()) {
                     case Constant.TYPE_CALL_SENT:
                         imState.setVisibility(View.VISIBLE);
-                        imState.setImageResource(R.drawable.azstack_ic_call_sent);
+                        imState.setImageResource(R.drawable.chatsdk_ic_call_sent);
                         break;
                     case Constant.TYPE_CALL_TO:
                         imState.setVisibility(View.VISIBLE);
                         if (message.getState() == Constant.MESSAGE_CALL_MISSED)
-                            imState.setImageResource(R.drawable.azstack_ic_call_miss);
+                            imState.setImageResource(R.drawable.chatsdk_ic_call_miss);
                         else
-                            imState.setImageResource(R.drawable.azstack_ic_call_to);
+                            imState.setImageResource(R.drawable.chatsdk_ic_call_to);
                         break;
                     default:
                         imState.setVisibility(View.GONE);

@@ -28,7 +28,7 @@ public class UserManager {
 
     /**
      * Day la nhung contact can lan thong tin cua
-     * Luu theo azStackUserId - contact
+     * Luu theo chatSdkUserId - contact
      */
     private Map<String, AzContact> contactNeedGetInfos = new HashMap<>();
 
@@ -44,18 +44,18 @@ public class UserManager {
         return contact;
     }
 
-    public AzContact getContactByAzStackUserId(String azStackUserId) {
+    public AzContact getContactByChatSdkUserId(String chatSdkUserId) {
         if (contacts != null) {
             Iterator<Entry<Integer, AzContact>> iterator = contacts.entrySet().iterator();
             while (iterator.hasNext()) {
                 Entry<Integer, AzContact> entry = iterator.next();
                 AzContact contact2 = entry.getValue();
-                if (contact2.getAzStackUserId() != null && contact2.getAzStackUserId().equals(azStackUserId)) {
+                if (contact2.getChatSdkUserId() != null && contact2.getChatSdkUserId().equals(chatSdkUserId)) {
                     return contact2;
                 }
             }
         }
-        AzContact contact = Common.userDb.getContactByAzStackUserId(azStackUserId);
+        AzContact contact = Common.userDb.getContactByChatSdkUserId(chatSdkUserId);
         if (contact != null) {
             addContact(contact);
         }
@@ -84,14 +84,14 @@ public class UserManager {
     }
 
     public void addContactNeedGetInfo(AzContact contact) {
-        contactNeedGetInfos.put(contact.getAzStackUserId(), contact);
+        contactNeedGetInfos.put(contact.getChatSdkUserId(), contact);
     }
 
-    public AzContact getContactNeedGetInfoByAzStackUserId(String azStackUserId) {
-        return contactNeedGetInfos.get(azStackUserId);
+    public AzContact getContactNeedGetInfoByChatSdkUserId(String chatSdkUserId) {
+        return contactNeedGetInfos.get(chatSdkUserId);
     }
 
-    public void removeContactNeedGetInfo(String azStackUserId) {
-        contactNeedGetInfos.remove(azStackUserId);
+    public void removeContactNeedGetInfo(String chatSdkUserId) {
+        contactNeedGetInfos.remove(chatSdkUserId);
     }
 }

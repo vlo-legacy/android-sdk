@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 /**
- * Created by VuVan on 08/04/2016.
+ * Created by Zaider
  */
 public class AzRoom implements Parcelable {
 

@@ -33,7 +33,7 @@ public class ShowLocationActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_show_location);
+        setContentView(R.layout.chatsdk_activity_show_location);
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -105,7 +105,7 @@ public class ShowLocationActivity extends CusActionbarActivity {
 
                         Marker marker = googleMap.addMarker(new MarkerOptions()
                                 .position(new LatLng(Double.parseDouble(latitude), Double.parseDouble(longitude)))
-                                .icon(BitmapDescriptorFactory.fromResource(R.drawable.azstack_ic_marker)).title(mAddress));
+                                .icon(BitmapDescriptorFactory.fromResource(R.drawable.chatsdk_ic_marker)).title(mAddress));
                         marker.showInfoWindow();
 
                         CameraPosition cameraPosition = new CameraPosition.Builder()
@@ -117,7 +117,7 @@ public class ShowLocationActivity extends CusActionbarActivity {
 
                             @Override
                             public View getInfoWindow(Marker marker) {
-                                View v = getLayoutInflater().inflate(R.layout.azstack_marker_infowindow, null);
+                                View v = getLayoutInflater().inflate(R.layout.chatsdk_marker_infowindow, null);
                                 TextView title = (TextView) v.findViewById(R.id.tv_address);
                                 title.setText(marker.getTitle());
                                 return v;

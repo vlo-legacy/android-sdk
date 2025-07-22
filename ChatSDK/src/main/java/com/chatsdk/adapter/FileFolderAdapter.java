@@ -19,7 +19,7 @@ import java.util.List;
 
 
 /**
- * Created by VuVan on 27/12/2015.
+ * Created by Zaider
  */
 public class FileFolderAdapter extends BaseAdapter {
 
@@ -59,7 +59,7 @@ public class FileFolderAdapter extends BaseAdapter {
         final HolderView holder;
         if (convertView == null) {
             holder = new HolderView();
-            convertView = mInflate.inflate(R.layout.azstack_row_work_file, null);
+            convertView = mInflate.inflate(R.layout.chatsdk_row_work_file, null);
             holder.tvFileName = (TextView) convertView.findViewById(R.id.tv_file_name);
             holder.tvDate = (TextView) convertView.findViewById(R.id.tv_date);
             holder.tvFileSum = (TextView) convertView.findViewById(R.id.tv_file_sum);
@@ -86,7 +86,7 @@ public class FileFolderAdapter extends BaseAdapter {
             case Constant.TYPE_AUDIO_SENT:
                 holder.imTypeFile.setVisibility(View.VISIBLE);
                 holder.imFile.setVisibility(View.GONE);
-                holder.imTypeFile.setImageResource(R.drawable.azstack_ic_file_audio);
+                holder.imTypeFile.setImageResource(R.drawable.chatsdk_ic_file_audio);
                 holder.tvFileName.setText(R.string.chatsdk_audio);
                 break;
 //            case Constant.TYPE_VIDEO_SEND:
@@ -95,7 +95,7 @@ public class FileFolderAdapter extends BaseAdapter {
             case Constant.TYPE_FILE_SENT:
                 holder.imTypeFile.setVisibility(View.VISIBLE);
                 holder.imFile.setVisibility(View.GONE);
-                holder.imTypeFile.setImageResource(R.drawable.azstack_ic_file);
+                holder.imTypeFile.setImageResource(R.drawable.chatsdk_ic_file);
                 holder.tvFileName.setText(message.getText());
                 break;
             case Constant.TYPE_PICTURE_URL:
@@ -103,7 +103,7 @@ public class FileFolderAdapter extends BaseAdapter {
             case Constant.TYPE_PICTURE_SENT:
                 holder.imTypeFile.setVisibility(View.GONE);
                 holder.imFile.setVisibility(View.VISIBLE);
-                holder.imFile.setImageResource(R.drawable.azstack_ic_file_jpg);
+                holder.imFile.setImageResource(R.drawable.chatsdk_ic_file_jpg);
                 holder.tvFileName.setText(message.getText());
                 Utils.displaySmallImageExplorer(context, message.getFileUrl(), holder.imFile);
                 break;

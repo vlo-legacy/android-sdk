@@ -131,10 +131,10 @@ public class AzRecent {
                 this.name = contact.getName();
                 this.nameAscii = contact.getNameAscii();
                 // this.phoneNumberRaw =
-                // AzStackClient.getInstance().getContactListener()
-                // .getPhoneNumberOfContact(contact.getAzStackUserId());
+                // ChatSdkClient.getInstance().getContactListener()
+                // .getPhoneNumberOfContact(contact.getChatSdkUserId());
                 this.avatar = contact.getAvatar();
-                this.appUserId = contact.getAzStackUserId();
+                this.appUserId = contact.getChatSdkUserId();
             } else {
                 this.name = imMessage.getFullname();
                 this.phoneNumber = imMessage.getPhoneNumber();

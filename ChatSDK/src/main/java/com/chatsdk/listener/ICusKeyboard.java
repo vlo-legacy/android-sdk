@@ -3,7 +3,7 @@ package com.chatsdk.listener;
 import android.view.View;
 
 /**
- * Created by huybq7 on 9/18/2014.
+ * Created by Zaider
  */
 public class ICusKeyboard {
 	public interface InitKeyboardListener {

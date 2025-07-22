@@ -1,7 +1,7 @@
 package com.chatsdk.network.worker;
 
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.network.packet.Packet;
 
 import org.json.JSONException;
@@ -16,12 +16,12 @@ public class ChargingGetBalance extends ProcessorBase {
 
             //IMCall
             int balance = packet.getFieldInt("balance");
-            if (AzStackClient.getInstance().getChargingGetBalanceListener() != null)
-                AzStackClient.getInstance().getChargingGetBalanceListener().onCharginGetBalanceComplete(balance);
+            if (ChatSdkClient.getInstance().getChargingGetBalanceListener() != null)
+                ChatSdkClient.getInstance().getChargingGetBalanceListener().onCharginGetBalanceComplete(balance);
 
             //TingTing
-            if (AzStackClient.getInstance().getAzStackChargingMobiGoListener() != null)
-                AzStackClient.getInstance().getAzStackChargingMobiGoListener().onGetTimeMobigo(balance);
+            if (ChatSdkClient.getInstance().getChatSdkChargingMobiGoListener() != null)
+                ChatSdkClient.getInstance().getChatSdkChargingMobiGoListener().onGetTimeMobigo(balance);
         } catch (JSONException e) {
             e.printStackTrace();
         }

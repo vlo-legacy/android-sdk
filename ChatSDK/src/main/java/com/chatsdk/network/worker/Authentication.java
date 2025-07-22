@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 
 import com.chatsdk.AzOptions;
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.RegistrationIntentService;
 import com.chatsdk.business.UserManager;
@@ -13,8 +13,8 @@ import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.PrefUtils;
 import com.chatsdk.database.model.AzContact;
-import com.chatsdk.exception.AzStackException;
-import com.chatsdk.listener.AzStackConnectListener;
+import com.chatsdk.exception.ChatSdkException;
+import com.chatsdk.listener.ChatSdkConnectListener;
 import com.chatsdk.network.connect.ConnectionManager;
 import com.chatsdk.network.connect.PacketSenderThread;
 import com.chatsdk.network.packet.Packet;
@@ -38,13 +38,13 @@ public class Authentication extends ProcessorBase {
 
             if (resultCode == 1) {
                 ConnectionManager.loggedInSlaveServer = true;
-                AzStackClient.getInstance().setConnected(true);
-                AzStackClient.getInstance().setAuthenticated(true);
+                ChatSdkClient.getInstance().setConnected(true);
+                ChatSdkClient.getInstance().setAuthenticated(true);
                 PacketSenderThread.getInstance().sendAllPacketInQueue();
                 Common.userId = packet.getFieldInt("userId");
                 String sessionToken = packet.optFieldString("sessionToken", null);
                 int sessionId = packet.optFieldInt("sessionId", 0);
-                String azStackUserId = packet.getFieldString("username");
+                String chatSdkUserId = packet.getFieldString("username");
                 String fullname = packet.getFieldString("fullname");
                 String fullnameAscii = packet.getFieldString("fullnameAscii");
                 String avatar = packet.getFieldString("avatarSmall");
@@ -67,7 +67,7 @@ public class Authentication extends ProcessorBase {
                         Context.MODE_PRIVATE);
 //                boolean isRegistered = preferences.getBoolean(Constant.PREF_GCM_REGISTERED_APP_SERVER, false);
 //                if (!isRegistered) {
-                AzOptions options = AzStackClient.getInstance().getOptions();
+                AzOptions options = ChatSdkClient.getInstance().getOptions();
                 if (options != null) {
                     String senderId = options.getGoogleCloudMessagingId();
                     if (senderId != null) {
@@ -80,7 +80,7 @@ public class Authentication extends ProcessorBase {
                 //luu thong tin contact
                 AzContact contact = new AzContact();
                 contact.setUserId(Common.userId);
-                contact.setAzStackUserId(azStackUserId);
+                contact.setChatSdkUserId(chatSdkUserId);
                 contact.setName(fullname);
                 contact.setNameAscii(fullnameAscii);
                 contact.setAvatar(avatar);
@@ -93,20 +93,20 @@ public class Authentication extends ProcessorBase {
                     Common.userDb.updateContact(contact);
                 }
                 //request get my info
-                if (AzStackClient.getInstance().getUserListener() != null) {
+                if (ChatSdkClient.getInstance().getUserListener() != null) {
                     List<String> arrs = new ArrayList<>();
-                    arrs.add(azStackUserId);
+                    arrs.add(chatSdkUserId);
                     UserManager.getInstance().addContactNeedGetInfo(contact);
-                    AzStackClient.getInstance().getUserListener().getUserInfo(arrs, Constant.GET_USER_INFO_ACCOUNT);
+                    ChatSdkClient.getInstance().getUserListener().getUserInfo(arrs, Constant.GET_USER_INFO_ACCOUNT);
                 }
             }
 
-            final AzStackConnectListener listener = AzStackClient.getInstance().getConnectListener();
+            final ChatSdkConnectListener listener = ChatSdkClient.getInstance().getConnectListener();
             if (resultCode == -12) {//phai connect lai
-                ConnectionManager.slaveAzStackServerIp = packet.optFieldString("ip", "az1.chatsdk.com");
-                ConnectionManager.slaveAzStackServerPort = packet.optFieldInt("port", 0);
+                ConnectionManager.slaveChatSdkServerIp = packet.optFieldString("ip", "az1.chatsdk.com");
+                ConnectionManager.slaveChatSdkServerPort = packet.optFieldInt("port", 0);
                 if (Common.useSsl) {
-                    ConnectionManager.slaveAzStackServerPort += 1;//ssl
+                    ConnectionManager.slaveChatSdkServerPort += 1;//ssl
                 }
                 ConnectionManager.masterClient.disconnect();
                 // Ket noi den slave server
@@ -114,34 +114,34 @@ public class Authentication extends ProcessorBase {
             } else if (resultCode == 2) {
                 int userId = packet.optFieldInt("userId", 0);
                 if (listener != null) {
-                    listener.onConnectionConnected(AzStackClient.getInstance());
+                    listener.onConnectionConnected(ChatSdkClient.getInstance());
                 }
                 //ban broadcast authendicate thanh cong
                 NotifyService.notifyAuthendicate(resultCode);
 
                 Common.appStatus = Constant.APP_STATUS_UPDATING;
-                if (AzStackClient.getInstance().getAppStatusListener() != null) {
-                    AzStackClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_UPDATING, "Updating list chat");
+                if (ChatSdkClient.getInstance().getAppStatusListener() != null) {
+                    ChatSdkClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_UPDATING, "Updating list chat");
                 }
-                AzStackClient.getInstance().getConversationsPage(1);//get page 1 cua conversation
-                AzStackClient.getInstance().sendPacketOffline();
-//                AzStackClient.getInstance().getListCallLog();
+                ChatSdkClient.getInstance().getConversationsPage(1);//get page 1 cua conversation
+                ChatSdkClient.getInstance().sendPacketOffline();
+//                ChatSdkClient.getInstance().getListCallLog();
             } else if (resultCode == 1) {
                 int userId = packet.optFieldInt("userId", 0);
                 if (listener != null) {
-                    listener.onConnectionConnected(AzStackClient.getInstance());
+                    listener.onConnectionConnected(ChatSdkClient.getInstance());
                 }
 
                 //ban broadcast authendicate thanh cong
                 NotifyService.notifyAuthendicate(resultCode);
 
                 Common.appStatus = Constant.APP_STATUS_UPDATING;
-                if (AzStackClient.getInstance().getAppStatusListener() != null) {
-                    AzStackClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_UPDATING, "Updating list chat");
+                if (ChatSdkClient.getInstance().getAppStatusListener() != null) {
+                    ChatSdkClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_UPDATING, "Updating list chat");
                 }
-                AzStackClient.getInstance().getConversationsPage(1);//get page 1 cua conversation
-                AzStackClient.getInstance().sendPacketOffline();
-//                AzStackClient.getInstance().getListCallLog();
+                ChatSdkClient.getInstance().getConversationsPage(1);//get page 1 cua conversation
+                ChatSdkClient.getInstance().sendPacketOffline();
+//                ChatSdkClient.getInstance().getListCallLog();
             } else {
                 String message = "";
                 switch (resultCode) {
@@ -180,7 +180,7 @@ public class Authentication extends ProcessorBase {
                         break;
                 }
                 if (listener != null) {
-                    listener.onConnectionError(AzStackClient.getInstance(), new AzStackException("r=" + resultCode + "-message=" + message));
+                    listener.onConnectionError(ChatSdkClient.getInstance(), new ChatSdkException("r=" + resultCode + "-message=" + message));
                 }
             }
         } catch (JSONException e) {

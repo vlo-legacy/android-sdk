@@ -18,7 +18,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.adapter.ContactAdapter;
 import com.chatsdk.common.CallBack;
@@ -43,7 +43,7 @@ public class SelectContactChatActivity extends CusActionbarActivity implements C
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_choose_one_contact);
+        setContentView(R.layout.chatsdk_activity_choose_one_contact);
 
         mode = getIntent().getIntExtra("mode", ContactAdapter.MODE_CHOOSE_SINGLE);
         contacts = Utils.getListContactFromApp();
@@ -87,7 +87,7 @@ public class SelectContactChatActivity extends CusActionbarActivity implements C
     private void doGetContacts() {
         // yeu cau truyen vao list contact
         // contacts =
-        // AzStackClient.getInstance().getContactListener().getListFriend();
+        // ChatSdkClient.getInstance().getContactListener().getListFriend();
 
         if (contacts == null) {
             return;
@@ -143,10 +143,10 @@ public class SelectContactChatActivity extends CusActionbarActivity implements C
                     return;
                 }
                 if (mode == 0) {
-                    AzStackClient.getInstance().startChat(SelectContactChatActivity.this, contact.getAzStackUserId(), contact.getName(),
+                    ChatSdkClient.getInstance().startChat(SelectContactChatActivity.this, contact.getChatSdkUserId(), contact.getName(),
                             contact.getAvatar());
                 } else {
-                    AzStackClient.getInstance().startCall(SelectContactChatActivity.this, contact.getAzStackUserId(), contact.getName(),
+                    ChatSdkClient.getInstance().startCall(SelectContactChatActivity.this, contact.getChatSdkUserId(), contact.getName(),
                             contact.getAvatar());
                 }
             }

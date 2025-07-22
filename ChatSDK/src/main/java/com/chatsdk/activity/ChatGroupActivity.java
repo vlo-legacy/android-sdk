@@ -58,8 +58,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.chatsdk.AzOptions;
-import com.chatsdk.AzStackChatMenuFlag;
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkChatMenuFlag;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.AzUI;
 import com.chatsdk.R;
 import com.chatsdk.adapter.ContactAdapter;
@@ -267,7 +267,7 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.i("ChatGroupActivity", "ChatGroupActivity:onCreate");
-        setContentView(R.layout.azstack_activity_chat);
+        setContentView(R.layout.chatsdk_activity_chat);
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -331,7 +331,7 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_activity_chatgroup, menu);
+        inflater.inflate(R.menu.chatsdk_menu_activity_chatgroup, menu);
 
 
         return super.onCreateOptionsMenu(menu);
@@ -349,11 +349,11 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
         MenuItem menuViewDetail = menu.findItem(R.id.chatsdk_menu_info);
 
         menuBackground.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_CHANGE_BACKGROUND_GROUP_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_CHANGE_BACKGROUND_GROUP_CHAT));
         menuFavorite.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_FAVORITE_GROUP_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_FAVORITE_GROUP_CHAT));
         menuMuteNotification.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_ON_OFF_NOTIFICATION_GROUP_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_ON_OFF_NOTIFICATION_GROUP_CHAT));
         menuViewDetail.setVisible(true);
         menuMoreItem.setVisible(menuFavorite.isVisible() || menuMuteNotification.isVisible() ||
                 menuBackground.isVisible() || menuViewDetail.isVisible());
@@ -440,8 +440,8 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
             Common.isChatted = false;
             unRegisterBroadCastReceiver();
 
-            if (AzStackClient.getInstance().getChatBackListener() != null) {
-                AzStackClient.getInstance().getChatBackListener().onChatBackClick
+            if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+                ChatSdkClient.getInstance().getChatBackListener().onChatBackClick
                         (ChatGroupActivity.this);
             }
 
@@ -476,8 +476,8 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
             builder.setPositiveButton(getString(R.string.support_success), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
-                    if (AzStackClient.getInstance().getAzStackEndSupportListenner() != null) {
-                        AzStackClient.getInstance().getAzStackEndSupportListenner().endSupported(groupId, 1);
+                    if (ChatSdkClient.getInstance().getChatSdkEndSupportListenner() != null) {
+                        ChatSdkClient.getInstance().getChatSdkEndSupportListenner().endSupported(groupId, 1);
                     }
                     finish();
                 }
@@ -485,8 +485,8 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
             builder.setNegativeButton(getString(R.string.support_fail), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
-                    if (AzStackClient.getInstance().getAzStackEndSupportListenner() != null) {
-                        AzStackClient.getInstance().getAzStackEndSupportListenner().endSupported(groupId, 2);
+                    if (ChatSdkClient.getInstance().getChatSdkEndSupportListenner() != null) {
+                        ChatSdkClient.getInstance().getChatSdkEndSupportListenner().endSupported(groupId, 2);
                     }
                     finish();
                 }
@@ -498,8 +498,8 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
             builder.setPositiveButton(getString(R.string.chatsdk_ok), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
-                    if (AzStackClient.getInstance().getAzStackCallVisitorListenner() != null) {
-                        AzStackClient.getInstance().getAzStackCallVisitorListenner().callVisitor(groupId);
+                    if (ChatSdkClient.getInstance().getChatSdkCallVisitorListenner() != null) {
+                        ChatSdkClient.getInstance().getChatSdkCallVisitorListenner().callVisitor(groupId);
                     }
                     finish();
                 }
@@ -868,8 +868,8 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
         Common.isChatted = false;
         unRegisterBroadCastReceiver();
 
-        if (AzStackClient.getInstance().getChatBackListener() != null) {
-            AzStackClient.getInstance().getChatBackListener().onChatBackClick(ChatGroupActivity
+        if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+            ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(ChatGroupActivity
                     .this);
         }
 
@@ -1479,7 +1479,7 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
                             tvConnect.setText(R.string.chatsdk_waiting_for_network);
                             vConnect.setVisibility(View.VISIBLE);
                         }
-                    } else if (!AzStackClient.getInstance().isAuthenticated()) {
+                    } else if (!ChatSdkClient.getInstance().isAuthenticated()) {
                         if (tvConnect != null && vConnect != null) {
                             tvConnect.setText(R.string.chatsdk_connecting);
                             vConnect.setVisibility(View.VISIBLE);
@@ -1612,7 +1612,7 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
 
                 @Override
                 public void onReceive(Context arg0, Intent data) {
-                    if (Utils.checkNetwork(getBaseContext()) && AzStackClient.getInstance()
+                    if (Utils.checkNetwork(getBaseContext()) && ChatSdkClient.getInstance()
                             .isAuthenticated()) {
                         tvConnect.setText(R.string.chatsdk_connected);
                         vConnect.postDelayed(new Runnable() {
@@ -2229,7 +2229,7 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
 
         // Clear notification
         if (isUpdateNotify) {
-            if (AzStackClient.getInstance().getHomeIntent() != null) {
+            if (ChatSdkClient.getInstance().getHomeIntent() != null) {
                 if (PrefUtils.getBoolean(Constant.PREF_IS_NOTIFICATION_DISPLAY, false))
                     Notification.showSingleNotification(this, null, true, false);
             } else {
@@ -2249,9 +2249,9 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
         Intent intent2 = new Intent(Notify.UPDATE_NOTIFY.getValue());
         LocalBroadcastManager.getInstance(ChatGroupActivity.this).sendBroadcast(intent2);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common
                     .messageDb.getCountMessageUnread());
         }
     }
@@ -2513,9 +2513,9 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
         stickerMap = new HashMap<Integer, List<Sticker>>();
         // Load default sticker
         stickerIcons = new ArrayList<String>();
-//        if (AzStackConfig.CODE_TYPE == 0)
-        stickerIcons.add("drawable://" + R.drawable.azstack_st_07);
-//        else if (AzStackConfig.CODE_TYPE == 1)
+//        if (ChatSdkConfig.CODE_TYPE == 0)
+        stickerIcons.add("drawable://" + R.drawable.chatsdk_st_07);
+//        else if (ChatSdkConfig.CODE_TYPE == 1)
 //            stickerIcons.add("drawable://" + R.drawable.emma_st_03);
 
         int position = 0;
@@ -3359,7 +3359,7 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
     public void onGotoContactInfo(int userId) {
         try {
             AzContact azContact = UserManager.getInstance().getContactUserId(userId);
-            AzStackClient.getInstance().getUserListener().viewUserInfo(azContact.getAzStackUserId
+            ChatSdkClient.getInstance().getUserListener().viewUserInfo(azContact.getChatSdkUserId
                     ());
         } catch (Exception e) {
             e.printStackTrace();
@@ -3554,10 +3554,10 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
                 timeTyping = 0;// cho phep send typing tiep
             } else {
                 etChat.setText("");
-                btnSend.setImageResource(R.drawable.azstack_ic_voice_chat);
+                btnSend.setImageResource(R.drawable.chatsdk_ic_voice_chat);
             }
         } else {
-            btnAttachEmoji.setImageResource(R.drawable.azstack_emoji_disable);
+            btnAttachEmoji.setImageResource(R.drawable.chatsdk_emoji_disable);
         }
     }
 
@@ -3848,7 +3848,7 @@ public class ChatGroupActivity extends CusActionbarActivity implements CallBack,
         @Override
         public boolean onCreateActionMode(ActionMode mode, Menu menu) {
             // inflate contextual menu
-            mode.getMenuInflater().inflate(R.menu.azstack_menu_context_chatgroup, menu);
+            mode.getMenuInflater().inflate(R.menu.chatsdk_menu_context_chatgroup, menu);
             return true;
         }
 

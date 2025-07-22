@@ -23,8 +23,8 @@ public class AzEnterNameDialog extends Dialog {
 	private String oldName = "";
 
 	public AzEnterNameDialog(Context context) {
-		super(context, R.style.AzStack_Theme_Dialog);
-		setContentView(R.layout.azstack_dialog_enter_group_name);
+		super(context, R.style.ChatSdk_Theme_Dialog);
+		setContentView(R.layout.chatsdk_dialog_enter_group_name);
 
 		btnNegative = (TextView) findViewById(R.id.btn_negative);
 		btnPositive = (TextView) findViewById(R.id.btn_positive);

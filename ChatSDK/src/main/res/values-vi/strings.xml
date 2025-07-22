@@ -357,8 +357,8 @@
     <string name="chatsdk_authen_error_over_limit">Số lượng đăng ký đã vượt quá giới hạn cho phép. Vui lòng liên hệ với nhà cung cấp để tăng giới hạn đăng ký.</string>
     <string name="chatsdk_remove_member_successfully">Xóa thành viên thành công</string>
 
-    <!-- AzStackException -->
-    <string name="chatsdk_exception_chatsdkuserid_required">Bắt buộc phải truyền tham số azStackUserId</string>
+    <!-- ChatSdkException -->
+    <string name="chatsdk_exception_chatsdkuserid_required">Bắt buộc phải truyền tham số chatSdkUserId</string>
 
     <!--cloud-->
     <array name="chatsdk_list_chatsdk_userid">

@@ -1,7 +1,7 @@
 package com.chatsdk.network.worker;
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackMessage;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkMessage;
 import com.chatsdk.R;
 import com.chatsdk.business.SendPacketBusiness;
 import com.chatsdk.business.UserManager;
@@ -628,27 +628,27 @@ public class ListMessage extends ProcessorBase {
             }
 
             //cho api registerSyncMessage
-            if (AzStackClient.getInstance().getAzStackSyncMessageListener() != null && conversation != null) {
-                List<AzStackMessage> azStackMessages = new ArrayList<>();
+            if (ChatSdkClient.getInstance().getChatSdkSyncMessageListener() != null && conversation != null) {
+                List<ChatSdkMessage> chatSdkMessages = new ArrayList<>();
                 for (IMMessage imMessage : messages) {
-                    azStackMessages.add(Utils.gen(imMessage));
+                    chatSdkMessages.add(Utils.gen(imMessage));
                 }
-                AzStackClient.getInstance().getAzStackSyncMessageListener().onUpdateMessages(conversation.getId(), azStackMessages);
+                ChatSdkClient.getInstance().getChatSdkSyncMessageListener().onUpdateMessages(conversation.getId(), chatSdkMessages);
             }
 
             int updateLastPage = 0;
             if (done == 1 && readUnread == Constant.MESSAGE_UNREAD) {
                 if (mapPacket == null || mapPacket.size() == 0) {//khong con tin nao thi send
-                    if (AzStackClient.getInstance().getAzStackSyncMessageListener() != null && conversation != null) {
-                        AzStackClient.getInstance().getAzStackSyncMessageListener().onSyncMessagesComplete(conversation.getId());
+                    if (ChatSdkClient.getInstance().getChatSdkSyncMessageListener() != null && conversation != null) {
+                        ChatSdkClient.getInstance().getChatSdkSyncMessageListener().onSyncMessagesComplete(conversation.getId());
                     }
                     updateLastPage = 1;
                 }
             } else {
                 int waitForInfo = packet.optFieldInt("waitForInfo", 0);
                 if (waitForInfo == 1 && (mapPacket == null || mapPacket.size() == 0)) {
-                    if (AzStackClient.getInstance().getAzStackSyncMessageListener() != null && conversation != null) {
-                        AzStackClient.getInstance().getAzStackSyncMessageListener().onSyncMessagesComplete(conversation.getId());
+                    if (ChatSdkClient.getInstance().getChatSdkSyncMessageListener() != null && conversation != null) {
+                        ChatSdkClient.getInstance().getChatSdkSyncMessageListener().onSyncMessagesComplete(conversation.getId());
                     }
                     updateLastPage = 1;
                 }

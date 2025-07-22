@@ -8,7 +8,7 @@ import com.chatsdk.webrtc.libcall.WebRtcCallUtil;
 import org.json.JSONObject;
 
 /**
- * Created by tantn on 3/15/2016.
+ * Created by Zaider
  * {"to": 234, "callId": 2234567,"type":1,"data": {json}, "from": 111}
  */
 public class WebRTCCallData extends ProcessorBase {

@@ -11,7 +11,7 @@ import com.chatsdk.webrtc.libcall.WebRtcCallUtil;
 import org.json.JSONObject;
 
 /**
- * Created by v2tien on 2018-01-14.
+ * Created by Zaider
  */
 
 public class CallOutState extends ProcessorBase {

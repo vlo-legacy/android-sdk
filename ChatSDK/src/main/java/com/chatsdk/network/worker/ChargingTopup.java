@@ -1,7 +1,7 @@
 package com.chatsdk.network.worker;
 
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.network.packet.Packet;
 
 import org.json.JSONException;
@@ -14,7 +14,7 @@ public class ChargingTopup extends ProcessorBase {
         packet.decodeJson();
         try {
             int r = packet.getFieldInt("r");
-            AzStackClient.getInstance().getChargingGetBalanceListener().onCharginTopupComplete(r);
+            ChatSdkClient.getInstance().getChargingGetBalanceListener().onCharginTopupComplete(r);
         } catch (JSONException e) {
             e.printStackTrace();
         }

@@ -104,9 +104,9 @@ public class AnimationUtils {
 
     public static void changeButtonImage(Context context, final ImageButton imvButton, final int rid) {
         imvButton.clearAnimation();
-        final Animation zoomIn = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.azstack_zoom_in);
+        final Animation zoomIn = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.chatsdk_zoom_in);
         zoomIn.setDuration(80);
-        Animation zoomOut = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.azstack_zoom_out);
+        Animation zoomOut = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.chatsdk_zoom_out);
         zoomOut.setDuration(80);
 
         zoomOut.setAnimationListener(new AnimationListener() {
@@ -131,7 +131,7 @@ public class AnimationUtils {
     public static void slideHideButtonAttach(Context context, final View imvButton) {
         imvButton.clearAnimation();
         final Animation slideOutRight = android.view.animation.AnimationUtils.loadAnimation(context,
-                R.anim.azstack_slide_out_right);
+                R.anim.chatsdk_slide_out_right);
         slideOutRight.setDuration(160);
 
         slideOutRight.setAnimationListener(new AnimationListener() {
@@ -157,7 +157,7 @@ public class AnimationUtils {
         imvButton.setVisibility(View.VISIBLE);
         imvButton.clearAnimation();
         final Animation slideOutLeft = android.view.animation.AnimationUtils.loadAnimation(context,
-                R.anim.azstack_slide_out_left);
+                R.anim.chatsdk_slide_out_left);
         slideOutLeft.setDuration(160);
 
         slideOutLeft.setAnimationListener(new AnimationListener() {
@@ -186,12 +186,12 @@ public class AnimationUtils {
      */
     public static void slideViewFromTop(View view, Context context) {
         view.setVisibility(View.VISIBLE);
-        Animation animation = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.azstack_slide_from_top);
+        Animation animation = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.chatsdk_slide_from_top);
         view.startAnimation(animation);
     }
 
     public static void slideViewFromBottom(final View view, Context context) {
-        Animation animation = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.azstack_slide_from_bottom);
+        Animation animation = android.view.animation.AnimationUtils.loadAnimation(context, R.anim.chatsdk_slide_from_bottom);
         animation.setAnimationListener(new AnimationListener() {
             @Override
             public void onAnimationStart(Animation animation) {

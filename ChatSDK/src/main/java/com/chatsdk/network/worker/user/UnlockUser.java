@@ -2,7 +2,7 @@ package com.chatsdk.network.worker.user;
 
 import org.json.JSONException;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
 import com.chatsdk.database.model.AzContact;
@@ -25,10 +25,10 @@ public class UnlockUser extends ProcessorBase {
 						Common.userDb.removeBlock(contact);
 					}
 				}
-				if (contact != null && contact.getAzStackUserId() != null && contact.getAzStackUserId().length() > 0) {
-					if (AzStackClient.getInstance().azStackBlockUserListener != null)
-						AzStackClient.getInstance().azStackBlockUserListener.onBlockReceiver(
-								contact.getAzStackUserId(), false, r);
+				if (contact != null && contact.getChatSdkUserId() != null && contact.getChatSdkUserId().length() > 0) {
+					if (ChatSdkClient.getInstance().chatSdkBlockUserListener != null)
+						ChatSdkClient.getInstance().chatSdkBlockUserListener.onBlockReceiver(
+								contact.getChatSdkUserId(), false, r);
 				}
 			}
 		} catch (JSONException e) {

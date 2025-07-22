@@ -54,7 +54,7 @@ public class FileToHolderNotLast extends BaseHolder {
     public FileToHolderNotLast(Context context, LayoutInflater inflater) {
         this.mContext = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_file_to, null);
+            view = inflater.inflate(R.layout.chatsdk_row_file_to, null);
         }
         if (AzOptions.CODE_TYPE == 1) {
             view = inflater.inflate(R.layout.emma_row_file_to, null);
@@ -136,10 +136,10 @@ public class FileToHolderNotLast extends BaseHolder {
         // kiem tra xem da download chua
         if (message.getIsDownloadFile() == 0) {
             // chua download
-            btnOpen.setImageResource(R.drawable.azstack_ic_download_file);
+            btnOpen.setImageResource(R.drawable.chatsdk_ic_download_file);
         } else if (message.getIsDownloadFile() == 1) {
             // da download
-            btnOpen.setImageResource(R.drawable.azstack_ic_open_file);
+            btnOpen.setImageResource(R.drawable.chatsdk_ic_open_file);
         }
 
         getContent().setOnClickListener(new OnClickListener() {
@@ -203,7 +203,7 @@ public class FileToHolderNotLast extends BaseHolder {
                             Common.messageDb.updateMessageDownloadState(message);
                             vUpload.setVisibility(View.GONE);
                             btnOpen.setVisibility(View.VISIBLE);
-                            btnOpen.setImageResource(R.drawable.azstack_ic_download_file);
+                            btnOpen.setImageResource(R.drawable.chatsdk_ic_download_file);
                             Utils.reportMessage(Common.context,
                                     Common.context.getString(R.string.chatsdk_file_not_found_download_again));
                         }
@@ -241,7 +241,7 @@ public class FileToHolderNotLast extends BaseHolder {
                                     btnOpen.setVisibility(View.VISIBLE);
 
                                     // set message downloaded
-                                    btnOpen.setImageResource(R.drawable.azstack_ic_open_file);
+                                    btnOpen.setImageResource(R.drawable.chatsdk_ic_open_file);
                                     try {
                                         // notify download complete
                                         message.setIsDownloadFile(1);
@@ -321,7 +321,7 @@ public class FileToHolderNotLast extends BaseHolder {
                                 btnOpen.setVisibility(View.VISIBLE);
 
                                 // set message downloaded
-                                btnOpen.setImageResource(R.drawable.azstack_ic_open_file);
+                                btnOpen.setImageResource(R.drawable.chatsdk_ic_open_file);
                                 try {
                                     message.setIsDownloadFile(1);
                                     Common.messageDb.updateMessageDownloadState(message);

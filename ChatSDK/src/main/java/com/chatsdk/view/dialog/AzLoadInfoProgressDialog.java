@@ -11,7 +11,7 @@ import com.chatsdk.R;
 public class AzLoadInfoProgressDialog extends Dialog {
 
     public AzLoadInfoProgressDialog(Context context) {
-        super(context, R.style.AzStack_Theme_Dialog);
-        setContentView(R.layout.azstack_load_info_progress);
+        super(context, R.style.ChatSdk_Theme_Dialog);
+        setContentView(R.layout.chatsdk_load_info_progress);
     }
 }

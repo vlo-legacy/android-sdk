@@ -28,7 +28,7 @@ import android.widget.RelativeLayout.LayoutParams;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.AzUI;
 import com.chatsdk.R;
 import com.chatsdk.adapter.ContactAdapter;
@@ -65,7 +65,7 @@ import java.util.Map;
 public class SelectContactChatGroupActivity extends CusActionbarActivity implements ContactSelectedAdapter.OnSelectedContactClick {
     private BroadcastReceiver inviteChatGroupReceiver;// receiver report invite
     private BroadcastReceiver receiverCreateGroup;
-    private BroadcastReceiver listUserIdByAzStackUserId;
+    private BroadcastReceiver listUserIdByChatSdkUserId;
     private BroadcastReceiver makeGroupNotifyReceiver;
 
     private static final String ACTION_GET_CONTACS = "get_contacts";
@@ -94,7 +94,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_choose_multi_contacts);
+        setContentView(R.layout.chatsdk_activity_choose_multi_contacts);
 
         mode = getIntent().getIntExtra("mode", ContactAdapter.MODE_CHOOSE_MULTI);
 
@@ -146,7 +146,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_send, menu);
+        inflater.inflate(R.menu.chatsdk_menu_send, menu);
         return true;
     }
 
@@ -286,7 +286,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
                                 .show();
                         return;
                     }
-                    AzStackClient.getInstance().startChat(SelectContactChatGroupActivity.this, contact.getAzStackUserId(), contact.getName(),
+                    ChatSdkClient.getInstance().startChat(SelectContactChatGroupActivity.this, contact.getChatSdkUserId(), contact.getName(),
                             contact.getAvatar());
                 }
                 invalidateOptionsMenu();
@@ -355,7 +355,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
                 if (!mapInHeader.containsKey(key)) {
                     AzContact contact = mapSelected.get(key);
                     LayoutInflater inflater = (LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-                    final View child = inflater.inflate(R.layout.azstack_item_suggestion, null);
+                    final View child = inflater.inflate(R.layout.chatsdk_item_suggestion, null);
                     LayoutParams paramsCell = new LayoutParams((int) sizeSuggestion, LayoutParams.MATCH_PARENT);
                     child.setLayoutParams(paramsCell);
                     child.setTag(String.valueOf(contact.getUserId()));
@@ -463,17 +463,17 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
     }
 
     private void doneGetContacts() {
-        AzContact contactAzStack = null;
+        AzContact contactChatSdk = null;
         for (AzContact contact : contacts) {
             if (contact.getUserId() == Constant.SERVICE_ID) {
-                contactAzStack = contact;
+                contactChatSdk = contact;
                 continue;
             } else {
                 mapContacts.put(contact.getUserId(), contact);
             }
         }
-        if (contactAzStack != null)
-            contacts.remove(contactAzStack);
+        if (contactChatSdk != null)
+            contacts.remove(contactChatSdk);
 
         Utils.addContactHeader(contacts);
 
@@ -499,10 +499,10 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
 
         JSONArray jsonArray = new JSONArray();
         for (AzContact contact : rawContacts) {
-            AzContact contact2 = UserManager.getInstance().getContactByAzStackUserId(contact.getAzStackUserId());
+            AzContact contact2 = UserManager.getInstance().getContactByChatSdkUserId(contact.getChatSdkUserId());
             if (contact2 == null) {
                 AppUserManager.getInstance().add(contact);
-                jsonArray.put(contact.getAzStackUserId());
+                jsonArray.put(contact.getChatSdkUserId());
             } else {
                 contact.setUserId(contact2.getUserId());
                 contacts.add(contact);
@@ -511,7 +511,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
 
         Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERNAME);
         packet.setField("purpose", Constant.GET_USER_INFO_TO_LIST_CONTACT);
-        packet.setField("appId", AzStackClient.getAppId());
+        packet.setField("appId", ChatSdkClient.getAppId());
         packet.setField("usernameList", jsonArray);
         PacketSenderThread.getInstance().send(packet);
         return jsonArray.length();
@@ -599,7 +599,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
         LocalBroadcastManager.getInstance(this).registerReceiver(receiverCreateGroup, filter2);
 
         IntentFilter filter3 = new IntentFilter(Notify.LIST_USER_ID_BY_USER_NAME.getValue());
-        listUserIdByAzStackUserId = new BroadcastReceiver() {
+        listUserIdByChatSdkUserId = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
                 List<AzContact> contacts2 = intent.getParcelableArrayListExtra("contacts");
@@ -607,7 +607,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
                 getContacts();
             }
         };
-        LocalBroadcastManager.getInstance(this).registerReceiver(listUserIdByAzStackUserId, filter3);
+        LocalBroadcastManager.getInstance(this).registerReceiver(listUserIdByChatSdkUserId, filter3);
 
         IntentFilter filter4 = new IntentFilter(Notify.MAKE_CHAT_GROUP_NOTIFICATION.getValue());
         makeGroupNotifyReceiver = new BroadcastReceiver() {
@@ -627,7 +627,7 @@ public class SelectContactChatGroupActivity extends CusActionbarActivity impleme
     private void unRegisterBroadcastReceiver() {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(inviteChatGroupReceiver);
         LocalBroadcastManager.getInstance(this).unregisterReceiver(receiverCreateGroup);
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(listUserIdByAzStackUserId);
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(listUserIdByChatSdkUserId);
         LocalBroadcastManager.getInstance(this).unregisterReceiver(makeGroupNotifyReceiver);
     }
 

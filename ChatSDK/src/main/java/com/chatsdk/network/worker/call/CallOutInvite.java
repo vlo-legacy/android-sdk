@@ -38,7 +38,7 @@ public class CallOutInvite extends ProcessorBase {
 				String appUserId = null;
 				AzContact contact = UserManager.getInstance().getContactUserId(userId);
 				if (contact != null) {
-					appUserId = contact.getAzStackUserId();
+					appUserId = contact.getChatSdkUserId();
 				}
 				if (appUserId != null && appUserId.length() > 0) {
 					NotifyService.notifyIncomeCall(userId, callId, relayServer, port, signature);

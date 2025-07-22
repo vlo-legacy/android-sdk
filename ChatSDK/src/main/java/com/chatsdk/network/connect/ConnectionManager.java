@@ -5,7 +5,7 @@ import android.util.DisplayMetrics;
 import android.view.Display;
 import android.view.WindowManager;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.PrefUtils;
@@ -29,11 +29,11 @@ public class ConnectionManager {
     /**
      * IP cua SlaveServer lay dc tu MasterServer
      */
-    public static String slaveAzStackServerIp;
+    public static String slaveChatSdkServerIp;
     /**
      * Port cua SlaveServer lay dc tu MasterServer
      */
-    public static int slaveAzStackServerPort = 0;
+    public static int slaveChatSdkServerPort = 0;
     /**
      * Da dang nhap thanh cong vao Slave Server hay chua
      */
@@ -59,7 +59,7 @@ public class ConnectionManager {
     }
 
     public static void tryConnectToSlaveServer() {
-        if (slaveAzStackServerPort > 0) {
+        if (slaveChatSdkServerPort > 0) {
             SlaveIoHandler slaveIoHandler;
             if (slaveClient != null) {
                 slaveIoHandler = (SlaveIoHandler) slaveClient.getHandler();
@@ -67,7 +67,7 @@ public class ConnectionManager {
                 slaveIoHandler = new SlaveIoHandler();
             }
 
-            slaveClient = new TcpClient(slaveIoHandler, slaveAzStackServerIp, slaveAzStackServerPort, Common.useSsl, Constant.sslAcceptedHostname);
+            slaveClient = new TcpClient(slaveIoHandler, slaveChatSdkServerIp, slaveChatSdkServerPort, Common.useSsl, Constant.sslAcceptedHostname);
             slaveClient.setConnectionType(CONNECTION_TYPE_SLAVE);
             try {
                 slaveClient.start();
@@ -81,8 +81,8 @@ public class ConnectionManager {
     public static void loginToSlaveServer() {
         JSONObject tokenJson = new JSONObject();
         try {
-            tokenJson.put("azStackUserID", AzStackClient.getAzStackUserId());
-            tokenJson.put("userCredentials", AzStackClient.getUserCredentials());
+            tokenJson.put("chatSdkUserID", ChatSdkClient.getChatSdkUserId());
+            tokenJson.put("userCredentials", ChatSdkClient.getUserCredentials());
             tokenJson.put("sdkVersion", Constant.SDK_VERSION);
         } catch (Exception e) {
             e.printStackTrace();
@@ -90,7 +90,7 @@ public class ConnectionManager {
         String tokenStringPlaintext = tokenJson.toString();
         String token;
         try {
-            token = RsaEncypt.encryptBase64(AzStackClient.getPublicKey(), tokenStringPlaintext);
+            token = RsaEncypt.encryptBase64(ChatSdkClient.getPublicKey(), tokenStringPlaintext);
         } catch (Exception ex) {
             ex.printStackTrace();
             System.out.println("Public key incorrect! Please check public key!");
@@ -98,9 +98,9 @@ public class ConnectionManager {
         }
 
         Packet packet = new Packet(ServiceType.AUTHENTICATION_2_STEP);
-        packet.setField("fullname", AzStackClient.getFullName());
+        packet.setField("fullname", ChatSdkClient.getFullName());
         packet.setField("token", token);
-        packet.setField("appId", AzStackClient.getAppId());
+        packet.setField("appId", ChatSdkClient.getAppId());
         packet.setField("platform", 1);
         packet.setField("platformVersion", android.os.Build.VERSION.RELEASE);
         String sessionToken = PrefUtils.getString(Constant.PREF_SESSION_TOKEN, null);

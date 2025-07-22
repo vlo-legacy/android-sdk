@@ -9,7 +9,7 @@ import com.chatsdk.webrtc.libcall.WebRtcCallUtil;
 import org.json.JSONObject;
 
 /**
- * Created by tantn on 3/15/2016.
+ * Created by Zaider
  * WEBRTC_CALL_STATUS_CHANGE | DATA={"callId":123,"reason":0,"from":36206,"to":36204,"status":180}  //to: option
  * trong do:
  * status: //180=do chuong || 200==nghe may || 600=dang ban may || 603=tu choi || 700=ngat cuoc goi (Bye)

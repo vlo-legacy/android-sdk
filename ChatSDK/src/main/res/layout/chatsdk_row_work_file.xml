@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/chatsdk_white"
+              android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/chatsdk_row_menu_size_larger"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/chatsdk_margin_xnormal"
+        android:paddingRight="@dimen/chatsdk_margin_xnormal">
+
+        <ImageView
+            android:id="@+id/im_file"
+            android:layout_width="36dp"
+            android:layout_height="50dp"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="7dp"
+            android:layout_marginRight="25dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/chatsdk_layer_folder"/>
+
+        <ImageView
+            android:id="@+id/im_type_file"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="@dimen/chatsdk_margin_xnormal"
+            android:scaleType="centerInside"
+            android:src="@drawable/chatsdk_layer_folder"
+            android:visibility="gone"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:orientation="vertical">
+
+            <com.chatsdk.view.CusTextViewRegular
+                android:id="@+id/tv_file_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:lines="1"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_content"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <com.chatsdk.view.CusTextViewRegular
+                    android:id="@+id/tv_file_sum"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/chatsdk_margin_normal"
+                    android:layout_weight="1"
+                    android:ellipsize="start"
+                    android:singleLine="true"
+                    android:text="@string/chatsdk_file"
+                    android:textColor="@color/chatsdk_text_time"
+                    android:textSize="@dimen/chatsdk_text_time"/>
+
+                <com.chatsdk.view.CusTextViewRegular
+                    android:id="@+id/tv_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:gravity="center_vertical|right"
+                    android:textColor="@color/chatsdk_text_time"
+                    android:textSize="@dimen/chatsdk_text_sum"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

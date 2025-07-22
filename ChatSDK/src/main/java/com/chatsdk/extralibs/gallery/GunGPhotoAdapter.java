@@ -64,7 +64,7 @@ public class GunGPhotoAdapter extends BaseAdapter {
 		ViewHolder holder;
 		GunGPhoto image = mImages.get(position);
 		if (convertView == null) {
-			convertView = mInflater.inflate(R.layout.azstack_gung_item_photo, null);
+			convertView = mInflater.inflate(R.layout.chatsdk_gung_item_photo, null);
 			holder = new ViewHolder();
 			holder.imvPhoto = (ImageView) convertView.findViewById(R.id.imv_photo);
 			holder.cbSelect = (CheckBox) convertView.findViewById(R.id.cb_select);

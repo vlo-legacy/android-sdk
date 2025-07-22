@@ -25,7 +25,7 @@ public class RegistrationIntentService extends IntentService {
             synchronized (TAG) {
                 InstanceID instanceID = InstanceID.getInstance(this);
                 String token = instanceID.getToken(
-                        AzStackClient.getInstance().getOptions().getGoogleCloudMessagingId(),
+                        ChatSdkClient.getInstance().getOptions().getGoogleCloudMessagingId(),
                         GoogleCloudMessaging.INSTANCE_ID_SCOPE, null);
                 String bundleId = getPackageName();
                 ServerUtilities.register(this, token, bundleId);

@@ -52,21 +52,21 @@ public class ListThemeAdapter extends BaseAdapter {
 
     @Override
     public View getView(final int pos, View convertView, ViewGroup parent) {
-        convertView = mInflater.inflate(R.layout.azstack_theme_item, parent, false);
+        convertView = mInflater.inflate(R.layout.chatsdk_theme_item, parent, false);
         ViewHolder viewHolder = new ViewHolder();
         viewHolder.imvTheme = (ImageView) convertView.findViewById(R.id.imv_theme);
 
         final String theme = themeList.get(pos);
         if (pos == 0)
-            viewHolder.imvTheme.setImageResource(R.drawable.azstack_bg_chat_0_small);
+            viewHolder.imvTheme.setImageResource(R.drawable.chatsdk_bg_chat_0_small);
         else
             LocalImageLoader.getInstance().displayImage(theme, viewHolder.imvTheme, options);
 
         if (index == pos) {
             convertView.findViewById(R.id.v_theme_item).setBackgroundResource(
-                    R.drawable.azstack_shape_background_items_threadlist);
+                    R.drawable.chatsdk_shape_background_items_threadlist);
         } else {
-            convertView.findViewById(R.id.v_theme_item).setBackgroundResource(R.drawable.azstack_shape_background);
+            convertView.findViewById(R.id.v_theme_item).setBackgroundResource(R.drawable.chatsdk_shape_background);
         }
 
         convertView.setOnClickListener(new OnClickListener() {

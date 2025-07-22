@@ -20,7 +20,7 @@ import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.adapter.ChatRoomMemberAdapter;
 import com.chatsdk.business.RoomManager;
@@ -34,7 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by VuVan on 05/04/2016.
+ * Created by Zaider
  */
 public class ChatRoomInfoActivity extends CusActionbarActivity {
 
@@ -57,7 +57,7 @@ public class ChatRoomInfoActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_group_list);
+        setContentView(R.layout.chatsdk_activity_group_list);
 
         Bundle extras = getIntent().getExtras();
         if(RoomManager.getInstance().getCurrentRoom() != null){
@@ -109,7 +109,7 @@ public class ChatRoomInfoActivity extends CusActionbarActivity {
     }
 
     public boolean onCreateOptionsMenu(Menu menu) {
-//        getMenuInflater().inflate(R.menu.azstack_menu_activity_chat_room, menu);
+//        getMenuInflater().inflate(R.menu.chatsdk_menu_activity_chat_room, menu);
 //        mMenu = menu.findItem(R.id.chatsdk_menu_room_member);
 //        mMenu.setVisible(false);
         return true;
@@ -156,7 +156,7 @@ public class ChatRoomInfoActivity extends CusActionbarActivity {
                 // go to contact info
                 try {
                     AzContact user = listRoomContact.get(position);
-                    AzStackClient.getInstance().getUserListener().viewUserInfo(user.getAzStackUserId());
+                    ChatSdkClient.getInstance().getUserListener().viewUserInfo(user.getChatSdkUserId());
                 } catch (Exception e) {
                     e.printStackTrace();
                 }

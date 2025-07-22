@@ -15,7 +15,7 @@ public class AzOkDialog extends Dialog {
 
 	public AzOkDialog(Context context) {
 		super(context, android.R.style.Theme_Translucent_NoTitleBar);
-		setContentView(R.layout.azstack_dialog_ok);
+		setContentView(R.layout.chatsdk_dialog_ok);
 
 		tvContent = (TextView) findViewById(R.id.tv_content);
 		btnOk = findViewById(R.id.btn_ok);

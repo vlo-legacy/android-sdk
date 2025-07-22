@@ -8,7 +8,7 @@ import android.widget.RelativeLayout;
 import com.chatsdk.AzUI;
 
 /**
- * Created by ChatSDK on 10/9/2015.
+ * Created by Zaider
  */
 public class AzActionbarRelativeLayout extends RelativeLayout {
     public AzActionbarRelativeLayout(Context context) {

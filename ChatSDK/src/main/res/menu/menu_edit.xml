@@ -4,7 +4,7 @@
 
     <item
         android:id="@+id/action_edit"
-        android:icon="@drawable/azstack_ic_menu_edit"
+        android:icon="@drawable/chatsdk_ic_menu_edit"
         android:title="@string/chatsdk_edit"
         app:showAsAction="ifRoom" />
 </menu>

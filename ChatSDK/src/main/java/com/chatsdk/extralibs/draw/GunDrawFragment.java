@@ -59,7 +59,7 @@ public class GunDrawFragment extends Fragment implements GunDrawOnColorSelect {
 
 	@Override
 	public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle saveBundle) {
-		View view = inflater.inflate(R.layout.azstack_gun_draw_fragment, null);
+		View view = inflater.inflate(R.layout.chatsdk_gun_draw_fragment, null);
 
 		setContentView(view);
 		setListener();
@@ -112,10 +112,10 @@ public class GunDrawFragment extends Fragment implements GunDrawOnColorSelect {
 
 				penClicked();
 
-				imPolygonPen.setImageResource(R.drawable.azstack_polygon_pen_s);
-				imPolygonLine.setImageResource(R.drawable.azstack_polygon_line);
-				imPolygonSquare.setImageResource(R.drawable.azstack_polygon_square);
-				imPolygonCircle.setImageResource(R.drawable.azstack_polygon_circle);
+				imPolygonPen.setImageResource(R.drawable.chatsdk_polygon_pen_s);
+				imPolygonLine.setImageResource(R.drawable.chatsdk_polygon_line);
+				imPolygonSquare.setImageResource(R.drawable.chatsdk_polygon_square);
+				imPolygonCircle.setImageResource(R.drawable.chatsdk_polygon_circle);
 			}
 		});
 		btnPolygonLine.setOnClickListener(new OnClickListener() {
@@ -131,10 +131,10 @@ public class GunDrawFragment extends Fragment implements GunDrawOnColorSelect {
 
 				penClicked();
 
-				imPolygonPen.setImageResource(R.drawable.azstack_polygon_pen);
-				imPolygonLine.setImageResource(R.drawable.azstack_polygon_line_s);
-				imPolygonSquare.setImageResource(R.drawable.azstack_polygon_square);
-				imPolygonCircle.setImageResource(R.drawable.azstack_polygon_circle);
+				imPolygonPen.setImageResource(R.drawable.chatsdk_polygon_pen);
+				imPolygonLine.setImageResource(R.drawable.chatsdk_polygon_line_s);
+				imPolygonSquare.setImageResource(R.drawable.chatsdk_polygon_square);
+				imPolygonCircle.setImageResource(R.drawable.chatsdk_polygon_circle);
 			}
 		});
 		btnPolygonSquare.setOnClickListener(new OnClickListener() {
@@ -150,10 +150,10 @@ public class GunDrawFragment extends Fragment implements GunDrawOnColorSelect {
 
 				penClicked();
 
-				imPolygonPen.setImageResource(R.drawable.azstack_polygon_pen);
-				imPolygonLine.setImageResource(R.drawable.azstack_polygon_line);
-				imPolygonSquare.setImageResource(R.drawable.azstack_polygon_square_s);
-				imPolygonCircle.setImageResource(R.drawable.azstack_polygon_circle);
+				imPolygonPen.setImageResource(R.drawable.chatsdk_polygon_pen);
+				imPolygonLine.setImageResource(R.drawable.chatsdk_polygon_line);
+				imPolygonSquare.setImageResource(R.drawable.chatsdk_polygon_square_s);
+				imPolygonCircle.setImageResource(R.drawable.chatsdk_polygon_circle);
 			}
 		});
 		btnPolygonCircle.setOnClickListener(new OnClickListener() {
@@ -169,10 +169,10 @@ public class GunDrawFragment extends Fragment implements GunDrawOnColorSelect {
 
 				penClicked();
 
-				imPolygonPen.setImageResource(R.drawable.azstack_polygon_pen);
-				imPolygonLine.setImageResource(R.drawable.azstack_polygon_line);
-				imPolygonSquare.setImageResource(R.drawable.azstack_polygon_square);
-				imPolygonCircle.setImageResource(R.drawable.azstack_polygon_circle_s);
+				imPolygonPen.setImageResource(R.drawable.chatsdk_polygon_pen);
+				imPolygonLine.setImageResource(R.drawable.chatsdk_polygon_line);
+				imPolygonSquare.setImageResource(R.drawable.chatsdk_polygon_square);
+				imPolygonCircle.setImageResource(R.drawable.chatsdk_polygon_circle_s);
 			}
 		});
 		btnBrush.setOnClickListener(new OnClickListener() {
@@ -302,38 +302,38 @@ public class GunDrawFragment extends Fragment implements GunDrawOnColorSelect {
 
 	private void toolSelected(int rid) {
 		if (rid == R.id.v_brush) {
-			btnBrush.setImageResource(R.drawable.azstack_ng_dr_btn_brush_s);
-			btnColor.setImageResource(R.drawable.azstack_ng_dr_btn_color_n);
-			btnPen.setImageResource(R.drawable.azstack_ng_dr_btn_pen_n);
-			btnEraser.setImageResource(R.drawable.azstack_ng_dr_btn_eraser_n);
+			btnBrush.setImageResource(R.drawable.chatsdk_ng_dr_btn_brush_s);
+			btnColor.setImageResource(R.drawable.chatsdk_ng_dr_btn_color_n);
+			btnPen.setImageResource(R.drawable.chatsdk_ng_dr_btn_pen_n);
+			btnEraser.setImageResource(R.drawable.chatsdk_ng_dr_btn_eraser_n);
 			// btnBrush.setBackgroundResource(R.color.app_color);
 			// btnColor.setBackgroundResource(R.color.home_background);
 			// btnPen.setBackgroundResource(R.color.home_background);
 			// btnEraser.setBackgroundResource(R.color.home_background);
 		} else if (rid == R.id.v_color) {
-			btnBrush.setImageResource(R.drawable.azstack_ng_dr_btn_brush_n);
-			btnColor.setImageResource(R.drawable.azstack_ng_dr_btn_color_s);
-			btnPen.setImageResource(R.drawable.azstack_ng_dr_btn_pen_n);
-			btnEraser.setImageResource(R.drawable.azstack_ng_dr_btn_eraser_n);
+			btnBrush.setImageResource(R.drawable.chatsdk_ng_dr_btn_brush_n);
+			btnColor.setImageResource(R.drawable.chatsdk_ng_dr_btn_color_s);
+			btnPen.setImageResource(R.drawable.chatsdk_ng_dr_btn_pen_n);
+			btnEraser.setImageResource(R.drawable.chatsdk_ng_dr_btn_eraser_n);
 			// btnBrush.setBackgroundResource(R.color.home_background);
 			// btnColor.setBackgroundResource(R.color.app_color);
 			// btnPen.setBackgroundResource(R.color.home_background);
 			// btnEraser.setBackgroundResource(R.color.home_background);
 		} else if (rid == R.id.v_pen) {
-			btnBrush.setImageResource(R.drawable.azstack_ng_dr_btn_brush_n);
-			btnColor.setImageResource(R.drawable.azstack_ng_dr_btn_color_n);
-			btnPen.setImageResource(R.drawable.azstack_ng_dr_btn_pen_s);
-			btnEraser.setImageResource(R.drawable.azstack_ng_dr_btn_eraser_n);
+			btnBrush.setImageResource(R.drawable.chatsdk_ng_dr_btn_brush_n);
+			btnColor.setImageResource(R.drawable.chatsdk_ng_dr_btn_color_n);
+			btnPen.setImageResource(R.drawable.chatsdk_ng_dr_btn_pen_s);
+			btnEraser.setImageResource(R.drawable.chatsdk_ng_dr_btn_eraser_n);
 			// btnBrush.setBackgroundResource(R.color.home_background);
 			// btnColor.setBackgroundResource(R.color.home_background);
 			// btnPen.setBackgroundResource(R.color.app_color);
 			// btnEraser.setBackgroundResource(R.color.home_background);
 			actionSelect = 0;
 		} else if (rid == R.id.v_eraser) {
-			btnBrush.setImageResource(R.drawable.azstack_ng_dr_btn_brush_n);
-			btnColor.setImageResource(R.drawable.azstack_ng_dr_btn_color_n);
-			btnPen.setImageResource(R.drawable.azstack_ng_dr_btn_pen_n);
-			btnEraser.setImageResource(R.drawable.azstack_ng_dr_btn_eraser_s);
+			btnBrush.setImageResource(R.drawable.chatsdk_ng_dr_btn_brush_n);
+			btnColor.setImageResource(R.drawable.chatsdk_ng_dr_btn_color_n);
+			btnPen.setImageResource(R.drawable.chatsdk_ng_dr_btn_pen_n);
+			btnEraser.setImageResource(R.drawable.chatsdk_ng_dr_btn_eraser_s);
 			// btnBrush.setBackgroundResource(R.color.home_background);
 			// btnColor.setBackgroundResource(R.color.home_background);
 			// btnPen.setBackgroundResource(R.color.home_background);

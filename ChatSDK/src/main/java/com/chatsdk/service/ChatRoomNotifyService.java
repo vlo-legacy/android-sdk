@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by VuVan on 07/04/2016.
+ * Created by Zaider
  */
 public class ChatRoomNotifyService {
 

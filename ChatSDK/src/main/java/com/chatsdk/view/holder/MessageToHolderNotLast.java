@@ -28,7 +28,7 @@ public class MessageToHolderNotLast extends BaseHolder {
     public MessageToHolderNotLast(Context context, LayoutInflater inflater) {
         this.context = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_message_to_new, null);
+            view = inflater.inflate(R.layout.chatsdk_row_message_to_new, null);
             tvMessage = (TextView) view.findViewById(R.id.tv_message);
         }
         if (AzOptions.CODE_TYPE == 1) {
