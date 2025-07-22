@@ -16,9 +16,9 @@ import com.chatsdk.sample.ui.theme.ChatSDKTheme
 class ChatWithActivity : ComponentActivity() {
 
     private val lstUsers = listOf(
-        User("ios_user1", "User 1"),
-        User("hi", "User 2"),
-        User("chatsdk_test3", "User 3"),
+        User("user1", "User 1"),
+        User("user2", "User 2"),
+        User("user3", "User 3"),
         User("user4", "User 4")
     )
 

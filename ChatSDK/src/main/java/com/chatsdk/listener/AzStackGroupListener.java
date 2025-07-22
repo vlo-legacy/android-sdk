@@ -1,7 +1,7 @@
 package com.chatsdk.listener;
 
 /**
- * Created by luannguyen on 12/10/2015.
+ * Created by Zaider
  */
 public interface AzStackGroupListener {
 

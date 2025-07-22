@@ -24,6 +24,7 @@ import com.chatsdk.universalimageloader.core.assist.ViewScaleType;
 import com.chatsdk.universalimageloader.utils.L;
 
 import java.lang.reflect.Field;
+import java.lang.NoSuchFieldException;
 
 /**
  * Wrapper for Android {@link android.widget.ImageView ImageView}. Keeps weak reference of ImageView to prevent memory
@@ -125,12 +126,16 @@ public class ImageViewAware extends ViewAware {
 	private static int getImageViewFieldValue(Object object, String fieldName) {
 		int value = 0;
 		try {
+			// Try to get the field using reflection, but handle the case where it doesn't exist
 			Field field = ImageView.class.getDeclaredField(fieldName);
 			field.setAccessible(true);
 			int fieldValue = (Integer) field.get(object);
 			if (fieldValue > 0 && fieldValue < Integer.MAX_VALUE) {
 				value = fieldValue;
 			}
+		} catch (NoSuchFieldException e) {
+			// Field doesn't exist in this Android version, ignore silently
+			// This is expected for mMaxWidth and mMaxHeight in newer Android versions
 		} catch (Exception e) {
 			L.e(e);
 		}

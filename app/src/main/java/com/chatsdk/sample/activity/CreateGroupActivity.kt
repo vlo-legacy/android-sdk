@@ -18,7 +18,7 @@ import com.chatsdk.sample.ui.screens.CreateGroupScreen
 import com.chatsdk.sample.ui.theme.ChatSDKTheme
 
 /**
- * Created by luannguyen on 12/10/2015.
+ * Created by Zaider
  */
 class CreateGroupActivity : ComponentActivity() {
 

@@ -9,7 +9,7 @@ import com.google.android.gms.gcm.GoogleCloudMessaging;
 import com.google.android.gms.iid.InstanceID;
 
 /**
- * Created by Luan Nguyen on 7/6/2015.
+ * Created by Zaider
  */
 public class RegistrationIntentService extends IntentService {
 

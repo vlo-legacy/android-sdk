@@ -4,7 +4,7 @@ import android.content.Context;
 import android.media.AudioManager;
 
 /**
- * Created by luannb
+ * Created by Zaider
  */
 public class AZStackAudioManager {
 

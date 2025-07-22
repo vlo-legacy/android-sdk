@@ -6,7 +6,7 @@ import android.content.Context;
 import com.chatsdk.R;
 
 /**
- * Created by luannguyen on 12/8/2015.
+ * Created by Zaider
  */
 public class AzLoadInfoProgressDialog extends Dialog {
 

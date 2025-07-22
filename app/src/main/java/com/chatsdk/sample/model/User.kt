@@ -1,7 +1,7 @@
 package com.chatsdk.sample.model
 
 /**
- * Created by luannguyen on 11/5/2015.
+ * Created by Zaider
  */
 data class User(
     var userId: String = "",

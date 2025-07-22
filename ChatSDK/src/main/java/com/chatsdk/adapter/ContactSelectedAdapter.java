@@ -14,7 +14,7 @@ import com.chatsdk.database.model.AzContact;
 import java.util.List;
 
 /**
- * Created by luannguyen on 11/23/2015.
+ * Created by Zaider
  */
 public class ContactSelectedAdapter extends BaseAdapter {
 

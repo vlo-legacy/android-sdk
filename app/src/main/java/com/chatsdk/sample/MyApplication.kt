@@ -4,7 +4,7 @@ import androidx.multidex.MultiDexApplication
 import com.chatsdk.sample.common.Config
 
 /**
- * Created by luannguyen on 10/9/2015.
+ * Created by Zaider
  */
 class MyApplication : MultiDexApplication() {
 
