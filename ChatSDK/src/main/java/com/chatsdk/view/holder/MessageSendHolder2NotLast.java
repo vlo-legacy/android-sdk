@@ -30,7 +30,7 @@ public class MessageSendHolder2NotLast extends BaseHolder {
     public MessageSendHolder2NotLast(Context context, LayoutInflater inflater) {
         this.context = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_message_send_2_not_last, null);
+            view = inflater.inflate(R.layout.chatsdk_row_message_send_2_not_last, null);
             tvMessage = (TextView) view.findViewById(R.id.tv_message);
         }
         if (AzOptions.CODE_TYPE == 1) {
@@ -87,27 +87,27 @@ public class MessageSendHolder2NotLast extends BaseHolder {
         btnResend.setVisibility(View.GONE);
         switch (state) {
             case Constant.MESSAGE_SENDING: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sending);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sending);
             }
             break;
             case Constant.MESSAGE_SENT: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sent);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sent);
             }
             break;
             case Constant.MESSAGE_DELIVERED: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_delivered);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_delivered);
             }
             break;
             case Constant.MESSAGE_BLOCK: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_block);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_block);
             }
             break;
             case Constant.MESSAGE_SCHEDULE: {
-                imvStatusSend.setImageResource(R.drawable.azstack_msg_alarm);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_msg_alarm);
             }
             break;
             case Constant.MESSAGE_SEND_ERROR: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_error);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_error);
                 btnResend.setVisibility(View.VISIBLE);
             }
             break;
@@ -137,7 +137,7 @@ public class MessageSendHolder2NotLast extends BaseHolder {
                 return R.drawable.emma_message_block;
             }
             case Constant.MESSAGE_SCHEDULE: {
-                return R.drawable.azstack_msg_alarm;
+                return R.drawable.chatsdk_msg_alarm;
             }
             case Constant.MESSAGE_SEND_ERROR: {
                 btnResend.setVisibility(View.VISIBLE);

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/chatsdk_app_background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:isScrollContainer="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/v_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                layout="@layout/chatsdk_header_view_group_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <com.chatsdk.view.ExpandableHeightListView
+                android:id="@+id/lv_member"
+                style="@style/ChatSdk_CustomListView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/chatsdk_margin_normal"
+                android:layout_marginRight="@dimen/chatsdk_margin_normal"
+                android:layout_marginTop="@dimen/chatsdk_margin_normal"
+                android:background="@drawable/chatsdk_panel"
+                android:cacheColorHint="@color/chatsdk_transparent"
+                android:descendantFocusability="afterDescendants"
+                android:divider="@null"
+                android:fadingEdge="none"
+                android:focusable="false"/>
+
+            <TextView
+                android:id="@+id/btn_leave_group"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chatsdk_button_height"
+                android:layout_gravity="center_horizontal"
+                android:layout_margin="@dimen/chatsdk_margin_normal"
+                android:layout_weight="1"
+                android:background="@drawable/chatsdk_orange_selector"
+                android:gravity="center"
+                android:text="@string/chatsdk_leave_group_menu"
+                android:textAllCaps="true"
+                android:textColor="@color/chatsdk_white"
+                android:textSize="@dimen/chatsdk_text_button"
+                android:textStyle="bold"/>
+        </LinearLayout>
+    </ScrollView>
+
+</RelativeLayout>

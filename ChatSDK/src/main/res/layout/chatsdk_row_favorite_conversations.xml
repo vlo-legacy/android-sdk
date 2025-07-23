@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/chatsdk_btn_white_selector"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/v_title"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@color/chatsdk_white">
+
+        <ImageView
+            android:id="@+id/im_add_new"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="10dp"
+            android:src="@drawable/ic_add_team" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="10dp"
+            android:layout_toLeftOf="@id/im_add_new"
+            android:textColor="@color/chatsdk_text_help"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCountRequest"
+            android:layout_width="20sp"
+            android:layout_height="20sp"
+            android:layout_marginRight="10dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="@color/chatsdk_answer_pressed"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/v_content"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:visibility="visible">
+
+        <FrameLayout
+            android:id="@+id/v_avatar"
+            android:layout_width="wrap_content"
+
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="10dp">
+
+            <com.chatsdk.view.CircleImageView
+                android:id="@+id/im_avatar"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/chatsdk_desc"
+                android:src="@drawable/chatsdk_ic_male" />
+
+            <ImageView
+                android:id="@+id/imvStatus"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_gravity="top"
+                android:src="@drawable/chatsdk_shap_status_online"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_icon_channel"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="#"
+                android:textColor="@color/chatsdk_text_sum"
+                android:textSize="20sp"
+                android:textStyle="normal"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <com.chatsdk.view.CusTextViewRegular
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@+id/v_avatar"
+            android:ellipsize="end"
+            android:lines="1"
+            android:scrollHorizontally="true"
+            android:text=""
+            android:textColor="@color/chatsdk_text_name_row"
+            android:textSize="15sp"
+            android:textStyle="normal" />
+
+        <TextView
+            android:id="@+id/tvCountMsg"
+            android:layout_width="20sp"
+            android:layout_height="20sp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="@dimen/chatsdk_margin_small"
+            android:background="@drawable/chatsdk_shap_status_online"
+            android:gravity="center"
+            android:text=""
+            android:textColor="@color/chatsdk_white"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </RelativeLayout>
+
+    <View
+        android:id="@+id/v_dilivery"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@drawable/emma_dilivery" />
+</LinearLayout>

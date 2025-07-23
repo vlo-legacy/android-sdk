@@ -5,13 +5,13 @@
     <item
         android:id="@+id/action_edit_task"
         android:title="@string/chatsdk_task"
-        android:icon="@drawable/azstack_ic_edit"
+        android:icon="@drawable/chatsdk_ic_edit"
         app:showAsAction="always"/>
     <item
         android:id="@+id/action_done_task"
         android:title="@string/chatsdk_task"
         android:visible="false"
-        android:icon="@drawable/azstack_ic_ok"
+        android:icon="@drawable/chatsdk_ic_ok"
         app:showAsAction="always"/>
 
 </menu>

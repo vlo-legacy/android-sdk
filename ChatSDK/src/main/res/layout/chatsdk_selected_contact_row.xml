@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="55dp"
+    android:layout_height="60dp"
+    android:minWidth="55dp">
+
+    <com.chatsdk.view.CircleImageView
+        android:id="@+id/im_avatar"
+        android:layout_width="@dimen/chatsdk_avatar_size"
+        android:layout_height="@dimen/chatsdk_avatar_size"
+        android:layout_centerVertical="true"
+        android:contentDescription="@string/chatsdk_desc"
+        android:src="@drawable/chatsdk_avatar_default" />
+
+    <com.chatsdk.view.CircleImageView
+        android:id="@+id/im_overlay"
+        android:layout_width="@dimen/chatsdk_avatar_size"
+        android:layout_height="@dimen/chatsdk_avatar_size"
+        android:layout_centerVertical="true"
+        android:contentDescription="@string/chatsdk_desc"
+        android:src="@drawable/chatsdk_ic_overlay"
+        android:visibility="gone" />
+
+</RelativeLayout>

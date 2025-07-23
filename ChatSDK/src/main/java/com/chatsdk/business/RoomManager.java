@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Created by VuVan on 12/04/2016.
+ * Created by Zaider
  */
 public class RoomManager {
     private RoomManager() {

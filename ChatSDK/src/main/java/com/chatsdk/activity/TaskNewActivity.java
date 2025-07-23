@@ -25,7 +25,7 @@ import java.util.Calendar;
 import java.util.List;
 
 /**
- * Created by tantn on 4/22/2016.
+ * Created by Zaider
  */
 public class TaskNewActivity extends CusActionbarActivity{
     private static final int REQUEST_ADD_NEW_FILE = 1;
@@ -53,7 +53,7 @@ public class TaskNewActivity extends CusActionbarActivity{
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_task_new);
+        setContentView(R.layout.chatsdk_activity_task_new);
         getSupportActionBar().hide();
         calendarFrom = Calendar.getInstance();
         calendarTo = Calendar.getInstance();

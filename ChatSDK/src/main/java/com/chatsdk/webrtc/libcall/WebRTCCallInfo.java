@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by tantn on 3/12/2016.
+ * Created by Zaider
  */
 public class WebRTCCallInfo {
     public int from;

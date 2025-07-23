@@ -11,7 +11,7 @@ import com.chatsdk.webrtc.libcall.WebRtcCallUtil;
 import vn.onchat.voip.CallUtil;
 
 /**
- * Created by tantn on 1/8/2016.
+ * Created by Zaider
  */
 public class PhoneStateChangeListener extends PhoneStateListener {
     public static boolean wasRinging;

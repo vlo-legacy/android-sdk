@@ -11,7 +11,7 @@ import org.json.JSONArray;
 
 import android.util.Log;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.SendPacketBusiness;
 import com.chatsdk.database.model.ObjectMessage;
 import com.chatsdk.network.connect.PacketSenderThread;
@@ -41,26 +41,26 @@ public class WaitForUserInfoPacket {
     }
 
     public static void addQueueMessage(ObjectMessage message) {
-        List<ObjectMessage> messages = queueMessages.get(message.azStackUserId);
+        List<ObjectMessage> messages = queueMessages.get(message.chatSdkUserId);
         if (messages == null) {
             messages = new ArrayList<>();
             messages.add(message);
-            queueMessages.put(message.azStackUserId, messages);
+            queueMessages.put(message.chatSdkUserId, messages);
 
             //send
             if (message.groupId == 0)
-                SendPacketBusiness.getListUserIdByAzStackUserId(message.azStackUserId, Constant.GET_USER_INFO_FOR_SEND_MESSAGE);
+                SendPacketBusiness.getListUserIdByChatSdkUserId(message.chatSdkUserId, Constant.GET_USER_INFO_FOR_SEND_MESSAGE);
             else//lay thong tin group
                 SendPacketBusiness.getGroupInfoFromServer(message.groupId);
         } else {
             messages.add(message);
-            queueMessages.put(message.azStackUserId, messages);
+            queueMessages.put(message.chatSdkUserId, messages);
         }
         messages.add(message);
     }
 
-    public static void removeAndSendQueueMessage(String azStackUserId, int chatType) {
-        List<ObjectMessage> messages = queueMessages.get(azStackUserId);
+    public static void removeAndSendQueueMessage(String chatSdkUserId, int chatType) {
+        List<ObjectMessage> messages = queueMessages.get(chatSdkUserId);
         if (messages != null) {
             for (ObjectMessage objectMessage : messages) {
                 Utils.sendObjectMessage(objectMessage, chatType);
@@ -99,7 +99,7 @@ public class WaitForUserInfoPacket {
                 if (jsonArray.length() == 50) {//send
                     Packet packet2 = new Packet(ServiceType.LIST_USERINFO_BY_USERID);
                     packet2.setField("purpose", Constant.GET_USER_INFO_HAVE_MSG);
-                    packet2.setField("appId", AzStackClient.getAppId());
+                    packet2.setField("appId", ChatSdkClient.getAppId());
                     packet2.setField("userIdList", jsonArray);
                     PacketSenderThread.getInstance().send(packet2);
                     Utils.log("WaitForUserInfoPacket putConversationPacket: jsonArray=" + jsonArray.toString());
@@ -112,7 +112,7 @@ public class WaitForUserInfoPacket {
         if (jsonArray.length() > 0) {
             Packet packet2 = new Packet(ServiceType.LIST_USERINFO_BY_USERID);
             packet2.setField("purpose", Constant.GET_USER_INFO_HAVE_MSG);
-            packet2.setField("appId", AzStackClient.getAppId());
+            packet2.setField("appId", ChatSdkClient.getAppId());
             packet2.setField("userIdList", jsonArray);
             PacketSenderThread.getInstance().send(packet2);
             Utils.log("WaitForUserInfoPacket putConversationPacket: jsonArray=" + jsonArray.toString());
@@ -136,7 +136,7 @@ public class WaitForUserInfoPacket {
             // get user info from ChatSDK user id
             Packet packet2 = new Packet(ServiceType.LIST_USERINFO_BY_USERID);
             packet2.setField("purpose", Constant.GET_USER_INFO_HAVE_MSG);
-            packet2.setField("appId", AzStackClient.getAppId());
+            packet2.setField("appId", ChatSdkClient.getAppId());
             JSONArray jsonArray = new JSONArray();
             jsonArray.put(userId);
             packet2.setField("userIdList", jsonArray);

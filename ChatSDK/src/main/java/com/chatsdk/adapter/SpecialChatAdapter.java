@@ -59,7 +59,7 @@ public class SpecialChatAdapter extends BaseAdapter {
         final SpecialChat specialChat = data.get(position);
         holder = new ConversationHolder();
         if (convertView == null) {
-            convertView = inflater.inflate(R.layout.azstack_row_favorite_conversations, null);
+            convertView = inflater.inflate(R.layout.chatsdk_row_favorite_conversations, null);
             holder.tvName = (TextView) convertView.findViewById(R.id.tv_name);
             holder.tvCountMsg = (TextView) convertView.findViewById(R.id.tvCountMsg);
             holder.tvCountRequest = (TextView) convertView.findViewById(R.id.tvCountRequest);
@@ -158,7 +158,7 @@ public class SpecialChatAdapter extends BaseAdapter {
             case SpecialChat.SPECIAL_TYPE_LIVE_SUPPORT:
                 holder.tvCountRequest.setVisibility(View.GONE);
                 holder.imvAvatar.setVisibility(convertView.VISIBLE);
-                holder.imvAvatar.setImageResource(R.drawable.azstack_avatar_default);
+                holder.imvAvatar.setImageResource(R.drawable.chatsdk_avatar_default);
                 holder.imvStatus.setVisibility(convertView.VISIBLE);
                 holder.iconChannel.setVisibility(convertView.GONE);
                 name = data.get(position).conversation.getName();

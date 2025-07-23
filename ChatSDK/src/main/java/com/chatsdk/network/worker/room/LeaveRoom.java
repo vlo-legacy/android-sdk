@@ -22,7 +22,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /**
- * Created by VuVan on 08/04/2016.
+ * Created by Zaider
  */
 public class LeaveRoom extends ProcessorBase {
     @Override

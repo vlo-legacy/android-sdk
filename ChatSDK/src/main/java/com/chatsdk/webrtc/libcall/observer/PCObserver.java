@@ -15,7 +15,7 @@ import org.webrtc.PeerConnection;
 import org.webrtc.RtpReceiver;
 
 /**
- * Created by daungochuy on 1/25/16.
+ * Created by Zaider
  */
 public class PCObserver implements PeerConnection.Observer {
     private WebRtcCallListener webRtcCallListener;

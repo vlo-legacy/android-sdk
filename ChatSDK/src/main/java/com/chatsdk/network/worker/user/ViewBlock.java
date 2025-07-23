@@ -2,7 +2,7 @@ package com.chatsdk.network.worker.user;
 
 import org.json.JSONException;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
 import com.chatsdk.database.model.AzContact;
@@ -31,10 +31,10 @@ public class ViewBlock extends ProcessorBase {
 					contact.setBlockType(blockType);
 				Common.userDb.insertOrUpdateBlock(contact);
 			}
-			if (contact != null && contact.getAzStackUserId() != null && contact.getAzStackUserId().length() > 0) {
-				if (AzStackClient.getInstance().azStackBlockTypeListener != null)
-					AzStackClient.getInstance().azStackBlockTypeListener.onBlockTypeReceiver(
-							contact.getAzStackUserId(), blockType);
+			if (contact != null && contact.getChatSdkUserId() != null && contact.getChatSdkUserId().length() > 0) {
+				if (ChatSdkClient.getInstance().chatSdkBlockTypeListener != null)
+					ChatSdkClient.getInstance().chatSdkBlockTypeListener.onBlockTypeReceiver(
+							contact.getChatSdkUserId(), blockType);
 			}
 		} catch (JSONException e) {
 			e.printStackTrace();

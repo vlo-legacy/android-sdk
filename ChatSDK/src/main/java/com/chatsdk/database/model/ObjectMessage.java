@@ -1,12 +1,12 @@
 package com.chatsdk.database.model;
 
-import com.chatsdk.AzStackMessage;
+import com.chatsdk.ChatSdkMessage;
 
 /**
- * Created by tantn on 3/27/2016.
+ * Created by Zaider
  */
 public class ObjectMessage {
-    public String azStackUserId;
+    public String chatSdkUserId;
     public int groupId;
-    public AzStackMessage message;
+    public ChatSdkMessage message;
 }

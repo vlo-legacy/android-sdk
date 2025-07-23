@@ -51,7 +51,7 @@ public class GunDrawGirdViewColorAdapter extends BaseAdapter {
 	public View getView(final int pos, View convertView, ViewGroup container) {
 		LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
-		View view = inflater.inflate(R.layout.azstack_gun_draw_color_item, null);
+		View view = inflater.inflate(R.layout.chatsdk_gun_draw_color_item, null);
 		ImageView imvColor = (ImageView) view.findViewById(R.id.im_color);
 		imvColor.setBackgroundColor(listColor.get(pos));
 		LayoutParams pr = (LayoutParams) imvColor.getLayoutParams();

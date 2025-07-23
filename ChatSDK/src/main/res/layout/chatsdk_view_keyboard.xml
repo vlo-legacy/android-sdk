@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f5f5f5"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/chatsdk_dilivery_color" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/chatsdk_gray_light">
+
+        <ImageButton
+            android:id="@+id/keyboard_backspace"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignParentRight="true"
+            android:background="@drawable/chatsdk_btn_transparent_selector"
+            android:src="@drawable/chatsdk_keyboard_backspace" />
+
+        <com.chatsdk.view.CusEditTextLight
+            android:id="@+id/keyboard_et_phone"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_toLeftOf="@id/keyboard_backspace"
+            android:background="@color/chatsdk_transparent"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:inputType="numberDecimal"
+            android:lines="1"
+            android:paddingLeft="30dp"
+            android:textColor="@color/chatsdk_text_color"
+            android:textCursorDrawable="@null"
+            android:textSize="24sp" />
+    </RelativeLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_1"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_2"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="ABC"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_3"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="DEF"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_4"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="4"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="GHI"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_5"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="5"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="JKL"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_6"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="6"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="MNO"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_7"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="7"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="PQRS"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_8"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="8"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="TUV"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_9"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="9"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text="WXYZ"
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:orientation="horizontal">
+
+        <com.chatsdk.view.CusTextViewLight
+            android:id="@+id/keyboard_num_plus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="@color/chatsdk_text_sum"
+            android:textSize="24sp" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/keyboard_num_0"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/chatsdk_keyboard_num_selector"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:id="@+id/tv_keyboard_num_0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="#b0b4bb"
+                    android:textSize="24sp" />
+
+                <com.chatsdk.view.CusTextViewLight
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-5dp"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="@color/chatsdk_text_sum"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <com.chatsdk.view.CusTextViewLight
+            android:id="@+id/keyboard_num_thang"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="#"
+            android:textColor="@color/chatsdk_text_sum"
+            android:textSize="24sp"
+            android:visibility="invisible" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/keyboard_call"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="10dp"
+        android:src="@drawable/chatsdk_keyboard_call" />
+
+</LinearLayout>

@@ -12,7 +12,7 @@ public class ReadUnReadHolder extends BaseHolder {
     private TextView tvMessage;
 
     public ReadUnReadHolder(Context context, LayoutInflater inflater) {
-        view = inflater.inflate(R.layout.azstack_row_read_unread, null);
+        view = inflater.inflate(R.layout.chatsdk_row_read_unread, null);
         tvMessage = (TextView) view.findViewById(R.id.tv_message);
         view.setTag(this);
     }

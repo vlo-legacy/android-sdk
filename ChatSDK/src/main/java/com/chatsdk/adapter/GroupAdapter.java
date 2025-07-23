@@ -69,7 +69,7 @@ public class GroupAdapter extends BaseAdapter {
         final ViewHolder holder = new ViewHolder();
 
         final Group group = groups.get(position);
-        convertView = inflater.inflate(R.layout.azstack_item_group, null);
+        convertView = inflater.inflate(R.layout.chatsdk_item_group, null);
         holder.tvName = (TextView) convertView.findViewById(R.id.contactName);
         holder.tvNumMember = (TextView) convertView.findViewById(R.id.tv_num_member);
         holder.tvIconChannel = (TextView) convertView.findViewById(R.id.tv_icon_channel);

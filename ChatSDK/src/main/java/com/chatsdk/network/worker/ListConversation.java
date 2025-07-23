@@ -1,8 +1,8 @@
 package com.chatsdk.network.worker;
 
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackConversation;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkConversation;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -230,13 +230,13 @@ public class ListConversation extends ProcessorBase {
 
             if (conversations.size() > 0 || arrayListConversation.length() == 0) {
                 NotifyService.notifyGetListConversationComplete(done, conversations);
-                if (AzStackClient.getInstance().getAzStackSyncConversationListener() != null) {
-                    List<AzStackConversation> azStackConversations = new ArrayList<>();
+                if (ChatSdkClient.getInstance().getChatSdkSyncConversationListener() != null) {
+                    List<ChatSdkConversation> chatSdkConversations = new ArrayList<>();
                     for (Conversation conversation : conversations) {
-                        AzStackConversation azStackConversation = Utils.gen(conversation);
-                        azStackConversations.add(azStackConversation);
+                        ChatSdkConversation chatSdkConversation = Utils.gen(conversation);
+                        chatSdkConversations.add(chatSdkConversation);
                     }
-                    AzStackClient.getInstance().getAzStackSyncConversationListener().onUpdateConversations(azStackConversations);
+                    ChatSdkClient.getInstance().getChatSdkSyncConversationListener().onUpdateConversations(chatSdkConversations);
                 }
             }
 
@@ -254,12 +254,12 @@ public class ListConversation extends ProcessorBase {
                 Common.appStatus = Constant.APP_STATUS_UPDATING_COMPLETE;
                 NotifyService.notifyAppStatus();
 
-                if (AzStackClient.getInstance().getAppStatusListener() != null) {
-                    AzStackClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_UPDATING_COMPLETE, "Updating list chat complete");
+                if (ChatSdkClient.getInstance().getAppStatusListener() != null) {
+                    ChatSdkClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_UPDATING_COMPLETE, "Updating list chat complete");
                 }
 
-                if (AzStackClient.getInstance().getCountNotifyListener() != null) {
-                    AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+                if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
+                    ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
                 }
             }
         } catch (JSONException e) {

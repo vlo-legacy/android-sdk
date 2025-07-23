@@ -15,7 +15,7 @@ import com.chatsdk.database.model.AzContact;
 import java.util.List;
 
 /**
- * Created by VuVan on 05/04/2016.
+ * Created by Zaider
  */
 public class ChatRoomMemberAdapter extends BaseAdapter {
 
@@ -60,7 +60,7 @@ public class ChatRoomMemberAdapter extends BaseAdapter {
         final ViewHolder holder = new ViewHolder();
         final AzContact contact = listMemberRoom.get(position);
 
-        convertView = inflater.inflate(R.layout.azstack_row_contact, null);
+        convertView = inflater.inflate(R.layout.chatsdk_row_contact, null);
         holder.tvName = (TextView) convertView.findViewById(R.id.contactName);
         holder.tvStatus = (TextView) convertView.findViewById(R.id.tv_mind);
         holder.tvHeader = (TextView) convertView.findViewById(R.id.tv_header);

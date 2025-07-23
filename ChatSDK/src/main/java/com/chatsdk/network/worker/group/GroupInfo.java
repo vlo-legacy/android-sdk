@@ -2,7 +2,7 @@ package com.chatsdk.network.worker.group;
 
 import android.util.Log;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -85,11 +85,11 @@ public class GroupInfo extends ProcessorBase {
 
             int memberOfGroup = Group.IS_LEAVE;
             if (jsonMember != null) {
-                List<String> arrayAzStackUserId = new ArrayList<>();
+                List<String> arrayChatSdkUserId = new ArrayList<>();
                 for (int i = 0; i < jsonMember.length(); i++) {
                     JSONObject obMember = jsonMember.getJSONObject(i);
                     int userId = obMember.optInt("userId");
-                    String azStackUserId = obMember.optString("username", "");
+                    String chatSdkUserId = obMember.optString("username", "");
                     String fullname = obMember.optString("fullname", "");
                     String avatar = obMember.optString("avatar90", "");
                     long lastVisitDate = obMember.optLong("lastVisitDate") * 1000L;
@@ -98,10 +98,10 @@ public class GroupInfo extends ProcessorBase {
 
                     // check xem userId nay co chua
                     AzContact contact = Common.userDb.getContactByUserId(userId);
-                    if (contact == null || contact.getAzStackUserId() == null) {//can get name, avatar tu app3
+                    if (contact == null || contact.getChatSdkUserId() == null) {//can get name, avatar tu app3
                         contact = new AzContact();
                         contact.setUserId(userId);
-                        contact.setAzStackUserId(azStackUserId);
+                        contact.setChatSdkUserId(chatSdkUserId);
                         contact.setName(fullname);
                         contact.setAvatar(avatar);
                         contact.setStatus(status);
@@ -109,7 +109,7 @@ public class GroupInfo extends ProcessorBase {
                         contact.setLastVisitDate(lastVisitDate);
                         Common.userDb.insertContact(contact);
                         UserManager.getInstance().addContactNeedGetInfo(contact);
-                        arrayAzStackUserId.add(azStackUserId);
+                        arrayChatSdkUserId.add(chatSdkUserId);
                     } else {
                         contact.setStatus(status);
                         if (tag != null && tag.equals("azcare-live-support-group"))
@@ -124,11 +124,11 @@ public class GroupInfo extends ProcessorBase {
                     }
                 }
 
-                if (arrayAzStackUserId.size() > 0 && AzStackClient.getInstance().getUserListener() != null) {
+                if (arrayChatSdkUserId.size() > 0 && ChatSdkClient.getInstance().getUserListener() != null) {
                     int purpose = Constant.GET_USER_INFO_FOR_GROUP + groupId;
                     if (WaitForUserInfoPacket.getQueueId(purpose) == null) {
                         WaitForUserInfoPacket.putQueueId(purpose, packet);
-                        AzStackClient.getInstance().getUserListener().getUserInfo(arrayAzStackUserId, purpose);
+                        ChatSdkClient.getInstance().getUserListener().getUserInfo(arrayChatSdkUserId, purpose);
                     }
                     return;
                 }

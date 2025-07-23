@@ -15,7 +15,7 @@ import com.chatsdk.database.model.AzRoom;
 import java.util.List;
 
 /**
- * Created by VuVan on 05/04/2016.
+ * Created by Zaider
  */
 public class ChatRoomAdapter extends BaseAdapter {
 
@@ -62,7 +62,7 @@ public class ChatRoomAdapter extends BaseAdapter {
 
         final ViewHolder holder = new ViewHolder();
         final AzRoom room = listRoom.get(position);
-        convertView = inflater.inflate(R.layout.azstack_item_group, null);
+        convertView = inflater.inflate(R.layout.chatsdk_item_group, null);
         holder.tvName = (TextView) convertView.findViewById(R.id.contactName);
         holder.tvNumMember = (TextView) convertView.findViewById(R.id.tv_num_member);
         holder.imAvatar = (ImageView) convertView.findViewById(R.id.im_avatar);

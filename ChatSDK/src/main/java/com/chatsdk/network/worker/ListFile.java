@@ -3,7 +3,7 @@ package com.chatsdk.network.worker;
 
 import android.util.Log;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -468,8 +468,8 @@ public class ListFile extends ProcessorBase {
 
             NotifyService.notifyGetFileComplete(messages);
 
-            if (done == 1 && AzStackClient.getInstance().getAppStatusListener() != null) {
-                AzStackClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_LOAD_FILES_COMPLETE, "Updating list chat and list file complete");
+            if (done == 1 && ChatSdkClient.getInstance().getAppStatusListener() != null) {
+                ChatSdkClient.getInstance().getAppStatusListener().onAppStatus(Constant.APP_STATUS_LOAD_FILES_COMPLETE, "Updating list chat and list file complete");
             }
         } catch (JSONException e) {
             e.printStackTrace();

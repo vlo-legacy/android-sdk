@@ -3,7 +3,7 @@ package com.chatsdk.business;
 import android.graphics.BitmapFactory;
 import android.util.Log;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
@@ -444,20 +444,20 @@ public class SendPacketBusiness {
         PacketSenderThread.getInstance().send(packet);
     }
 
-    public static void getListUserIdByAzStackUserId(String azStackUserId, int purpose) {
+    public static void getListUserIdByChatSdkUserId(String chatSdkUserId, int purpose) {
         Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERNAME);
         packet.setField("purpose", purpose);
-        packet.setField("appId", AzStackClient.getAppId());
+        packet.setField("appId", ChatSdkClient.getAppId());
         JSONArray jsonArray = new JSONArray();
-        jsonArray.put(azStackUserId);
+        jsonArray.put(chatSdkUserId);
         packet.setField("usernameList", jsonArray);
         PacketSenderThread.getInstance().send(packet);
     }
 
-    public static void getListUserIdByAzStackUserId(JSONArray jsonArray, int purpose) {
+    public static void getListUserIdByChatSdkUserId(JSONArray jsonArray, int purpose) {
         Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERNAME);
         packet.setField("purpose", purpose);
-        packet.setField("appId", AzStackClient.getAppId());
+        packet.setField("appId", ChatSdkClient.getAppId());
         packet.setField("usernameList", jsonArray);
         PacketSenderThread.getInstance().send(packet);
     }
@@ -465,7 +465,7 @@ public class SendPacketBusiness {
     public static void getListUserInfoByUserId(int userId, int purpose) {
         Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERID);
         packet.setField("purpose", purpose);
-        packet.setField("appId", AzStackClient.getAppId());
+        packet.setField("appId", ChatSdkClient.getAppId());
         JSONArray jsonArray = new JSONArray();
         jsonArray.put(userId);
         packet.setField("userIdList", jsonArray);
@@ -625,8 +625,8 @@ public class SendPacketBusiness {
 
     //{"to": 234, "callId": 2234567,"status":200,"reason":2}   //reason: option
     public static void webRTCCallStatusChange(int to, int callId, int status) {
-        if (AzStackClient.getInstance().getAzStackCallListener() != null) {
-            AzStackClient.getInstance().getAzStackCallListener().onChangeStatus(callId, status);
+        if (ChatSdkClient.getInstance().getChatSdkCallListener() != null) {
+            ChatSdkClient.getInstance().getChatSdkCallListener().onChangeStatus(callId, status);
         }
         Packet packet = new Packet(ServiceType.WEBRTC_CALL_STATUS_CHANGE);
         packet.setField("to", to);

@@ -16,7 +16,7 @@ import com.chatsdk.webrtc.libcall.WebRtcCallUtil;
 import org.json.JSONObject;
 
 /**
- * Created by tantn on 3/15/2016.
+ * Created by Zaider
  * {"from": 778, "callId": 2234567,"sdp":{sdp json}} //khi la nguoi nghe, nhan ban tin ve
  */
 public class WebRTCCallInvite extends ProcessorBase {
@@ -35,7 +35,7 @@ public class WebRTCCallInvite extends ProcessorBase {
                 String azStacUserId = null;
                 AzContact contact = UserManager.getInstance().getContactUserId(from);
                 if (contact != null) {
-                    azStacUserId = contact.getAzStackUserId();
+                    azStacUserId = contact.getChatSdkUserId();
                 }
                 if (azStacUserId != null && azStacUserId.length() > 0) {
                     WebRtcCallUtil.webRTCCallInfo = new WebRTCCallInfo();
@@ -52,7 +52,7 @@ public class WebRTCCallInvite extends ProcessorBase {
                     intent.putExtra("callId", callId);
                     intent.putExtra("name", contact.getName());
                     intent.putExtra("avatar", contact.getAvatar());
-                    intent.putExtra("azStackUserId", contact.getAzStackUserId());
+                    intent.putExtra("chatSdkUserId", contact.getChatSdkUserId());
                     intent.putExtra("mediaType", packet.optFieldInt("mediaType", 1));
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     Common.context.startActivity(intent);

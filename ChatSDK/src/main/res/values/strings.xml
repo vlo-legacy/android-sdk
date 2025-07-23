@@ -361,8 +361,8 @@
 
     <string name="call_gsm">Call GSM</string>
 
-    <!-- AzStackException -->
-    <string name="chatsdk_exception_chatsdkuserid_required">azStackUserId parameter is required</string>
+    <!-- ChatSdkException -->
+    <string name="chatsdk_exception_chatsdkuserid_required">chatSdkUserId parameter is required</string>
     <string name="chatsdk_live_support_title">Live Support</string>
     <string name="chatsdk_end_support">End support</string>
 

@@ -5,7 +5,7 @@ import java.util.Date;
 
 import org.json.JSONException;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -101,9 +101,9 @@ public class ReceiveFileUrl extends ProcessorBase {
                         forwardId, forwardName, width, height, thumbVideo);
                 Utils.sendFileReport(msgId, fromUserId);
 
-                if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+                if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
                     //get list message
-                    AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+                    ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
                 }
             } else {
                 WaitForUserInfoPacket.put(fromUserId, packet);
@@ -192,9 +192,9 @@ public class ReceiveFileUrl extends ProcessorBase {
         //ban broad cast update list file
         NotifyService.notifyAddNewFile(imMessage);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
         }
     }
 }

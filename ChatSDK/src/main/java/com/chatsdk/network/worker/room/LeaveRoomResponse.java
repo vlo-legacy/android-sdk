@@ -7,7 +7,7 @@ import com.chatsdk.service.ChatRoomNotifyService;
 import org.json.JSONException;
 
 /**
- * Created by VuVan on 08/04/2016.
+ * Created by Zaider
  */
 public class LeaveRoomResponse extends ProcessorBase {
     @Override

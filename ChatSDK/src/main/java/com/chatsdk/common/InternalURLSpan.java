@@ -7,7 +7,7 @@ import android.view.View;
 import android.webkit.URLUtil;
 
 /**
- * Created by luannguyen on 6/14/2016.
+ * Created by Zaider
  */
 public class InternalURLSpan extends ClickableSpan {
 

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="3dp">
+
+    <!--<RelativeLayout-->
+    <!--android:layout_width="fill_parent"-->
+    <!--android:paddingTop="3dp"-->
+    <!--android:layout_height="wrap_content" >-->
+
+    <RelativeLayout
+        android:id="@+id/v_avatar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="3dp"
+        android:layout_marginRight="3dp">
+
+        <CheckBox
+            android:id="@+id/cb_select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:button="@drawable/chatsdk_radiobutton"
+            android:clickable="false"
+            android:enabled="false"
+            android:focusable="false"
+            android:visibility="gone" />
+
+        <com.chatsdk.view.CircleImageView
+            android:id="@+id/imv_avatar"
+            android:layout_width="@dimen/chatsdk_avatar_chat_size"
+            android:layout_height="@dimen/chatsdk_avatar_chat_size"
+            android:layout_centerInParent="true"
+            android:src="@drawable/chatsdk_avatar_contact_large" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/v_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/chatsdk_bg_bubble_chat_to_2"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingBottom="3dp"
+        android:paddingLeft="15dp"
+        android:paddingRight="5dp"
+        android:paddingTop="1dp">
+
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/chatsdk_dark"
+            android:textSize="@dimen/chatsdk_text_chat_name"
+            android:textStyle="normal"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/v_file"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_name"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/v_pr_upload"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical">
+
+                <com.chatsdk.view.circleprogress.DonutProgressTo xmlns:app="http://schemas.android.com/apk/res-auto"
+                    android:id="@+id/pr_upload"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    app:chatsdk_circle_finished_color="@color/chatsdk_app_color"
+                    app:chatsdk_circle_progress="5"
+                    app:chatsdk_donut_progress="100" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:src="@drawable/chatsdk_ic_x_blue" />
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/im_open_file"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="5dp"
+                android:src="@drawable/chatsdk_ic_download_file" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingBottom="5dp"
+                android:paddingLeft="5dp"
+                android:paddingTop="5dp">
+
+                <TextView
+                    android:id="@+id/tv_message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:textColor="@color/chatsdk_text_chat_to"
+                    android:textColorLink="@color/chatsdk_text_chat_to"
+                    android:textSize="@dimen/chatsdk_text_chat_content" />
+
+                <TextView
+                    android:id="@+id/tv_type_file"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/chatsdk_text_chat_time"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/v_file"
+            android:layout_toRightOf="@id/v_file"
+            android:paddingRight="3dp"
+            android:textColor="@color/chatsdk_text_chat_time"
+            android:textSize="@dimen/chatsdk_text_chat_time"
+            android:textStyle="normal" />
+    </RelativeLayout>
+    <!--</RelativeLayout>-->
+
+</LinearLayout>

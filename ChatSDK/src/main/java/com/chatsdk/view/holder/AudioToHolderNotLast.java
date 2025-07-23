@@ -34,7 +34,7 @@ public class AudioToHolderNotLast extends BaseHolder {
     public AudioToHolderNotLast(Context context, LayoutInflater inflater) {
         this.context = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_audio_to, null);
+            view = inflater.inflate(R.layout.chatsdk_row_audio_to, null);
         } else if (AzOptions.CODE_TYPE == 1) {
             view = inflater.inflate(R.layout.emma_row_audio_to, null);
             imvBroadcast = (ImageView) view.findViewById(R.id.imv_broadcast);
@@ -82,9 +82,9 @@ public class AudioToHolderNotLast extends BaseHolder {
             AudioUtils.textviewT = tvTimeAudio;
             AudioUtils.pbAudioT = prAudio;
             if (!AudioUtils.isLoadedAudio)
-                imvPlay.setImageResource(R.drawable.azstack_ic_loading);
+                imvPlay.setImageResource(R.drawable.chatsdk_ic_loading);
             else
-                imvPlay.setImageResource(R.drawable.azstack_ic_stop_black);
+                imvPlay.setImageResource(R.drawable.chatsdk_ic_stop_black);
             prAudio.setProgress((int) AudioUtils.percentAudio * 100);
             int temp = (int) ((1 - AudioUtils.percentAudio) * imMessage.getDuration() * 1000);
             AudioUtils.textviewT.setText(Utils.getCallTime(temp));

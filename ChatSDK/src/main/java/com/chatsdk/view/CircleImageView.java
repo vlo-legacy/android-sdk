@@ -64,10 +64,10 @@ public class CircleImageView extends ImageView {
 		super(context, attrs, defStyle);
 		super.setScaleType(SCALE_TYPE);
 
-		TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.AzStack_CircleImageView, defStyle, 0);
+		TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.ChatSdk_CircleImageView, defStyle, 0);
 
-		mBorderWidth = a.getDimensionPixelSize(R.styleable.AzStack_CircleImageView_chatsdk_border_width, DEFAULT_BORDER_WIDTH);
-		mBorderColor = a.getColor(R.styleable.AzStack_CircleImageView_chatsdk_border_color, DEFAULT_BORDER_COLOR);
+		mBorderWidth = a.getDimensionPixelSize(R.styleable.ChatSdk_CircleImageView_chatsdk_border_width, DEFAULT_BORDER_WIDTH);
+		mBorderColor = a.getColor(R.styleable.ChatSdk_CircleImageView_chatsdk_border_color, DEFAULT_BORDER_COLOR);
 
 		a.recycle();
 

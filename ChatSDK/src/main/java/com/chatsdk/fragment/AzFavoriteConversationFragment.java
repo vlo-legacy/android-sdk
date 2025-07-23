@@ -15,7 +15,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.activity.ChatActivity;
 import com.chatsdk.activity.ChatBroadcastActivity;
@@ -71,7 +71,7 @@ public class AzFavoriteConversationFragment extends MFragment implements CallBac
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_fragment_conversation, null);
+        View view = inflater.inflate(R.layout.chatsdk_fragment_conversation, null);
 
         lvConversations = (ListView) view.findViewById(R.id.lv_chat);
         tvNoResult = (TextView) view.findViewById(R.id.tv_no_conversations);
@@ -140,9 +140,9 @@ public class AzFavoriteConversationFragment extends MFragment implements CallBac
                        startActivity(intent);
                    } else if (specialChat.type == SpecialChat.SPECIAL_TYPE_TITLE) {
                        if (specialChat.typeTitle == SpecialChat.SPECIAL_TYPE_BROADCAST) {//add broadcast
-                           AzStackClient.getInstance().createBroadcastWithPageUser(getActivity());
+                           ChatSdkClient.getInstance().createBroadcastWithPageUser(getActivity());
                        } else if (specialChat.typeTitle == SpecialChat.SPECIAL_TYPE_PUBLIC_CHAT) {//add public chat
-//                                                               AzStackClient.getInstance().createPublicChatWithPageUser(getActivity());
+//                                                               ChatSdkClient.getInstance().createPublicChatWithPageUser(getActivity());
                            startActivity(new Intent(getActivity(), PublicGroupListActivity.class));
                        }
                    }

@@ -46,7 +46,7 @@ public class UserInfo extends ProcessorBase {
 //				int relType = Constant.REL_TYPE_USER;
 
 				AzContact contact = UserManager.getInstance().getContactUserId(userId);
-				if (contact != null && contact.getAzStackUserId() != null && contact.getAzStackUserId().length() > 0) {
+				if (contact != null && contact.getChatSdkUserId() != null && contact.getChatSdkUserId().length() > 0) {
 					UserManager.getInstance().addContact(contact);
 					contact.setStatus(status);
 					contact.setLastVisitDate(lastVisitDate * 1000L);

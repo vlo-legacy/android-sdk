@@ -57,8 +57,8 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.chatsdk.AzStackChatMenuFlag;
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkChatMenuFlag;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.AzUI;
 import com.chatsdk.R;
 import com.chatsdk.adapter.EmoticonsPagerAdapter;
@@ -252,7 +252,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
     @SuppressLint("ClickableViewAccessibility")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_chat);
+        setContentView(R.layout.chatsdk_activity_chat);
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -312,17 +312,17 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
         MenuItem menuViewDetail = menu.findItem(R.id.chatsdk_menu_info);
 
         videoCallItem.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_VIDEO_CALL_PRIVATE_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_VIDEO_CALL_PRIVATE_CHAT));
         callItem.setVisible(!Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_HIDE_CALL_PRIVATE_CHAT));
+                ChatSdkChatMenuFlag.FLAG_HIDE_CALL_PRIVATE_CHAT));
         menuBackground.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_CHANGE_BACKGROUND_PRIVATE_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_CHANGE_BACKGROUND_PRIVATE_CHAT));
         menuFavorite.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_FAVORITE_PRIVATE_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_FAVORITE_PRIVATE_CHAT));
         menuMuteNotification.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_ON_OFF_NOTIFICATION_PRIVATE_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_ON_OFF_NOTIFICATION_PRIVATE_CHAT));
         menuViewDetail.setVisible(Utils.contains(AzUI.getInstance(this).getChatMenuFlags(),
-                AzStackChatMenuFlag.FLAG_SHOW_VIEW_INFO_PRIVATE_CHAT));
+                ChatSdkChatMenuFlag.FLAG_SHOW_VIEW_INFO_PRIVATE_CHAT));
         menuMoreItem.setVisible(menuFavorite.isVisible() || menuMuteNotification.isVisible() ||
                 menuBackground.isVisible() || menuViewDetail.isVisible());
 
@@ -360,7 +360,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_activity_chat, menu);
+        inflater.inflate(R.menu.chatsdk_menu_activity_chat, menu);
         return super.onCreateOptionsMenu(menu);
     }
 
@@ -402,8 +402,8 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
             Common.isChatted = false;
             unRegisterBroadCastReceiver();
 
-            if (AzStackClient.getInstance().getChatBackListener() != null) {
-                AzStackClient.getInstance().getChatBackListener().onChatBackClick(ChatActivity
+            if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+                ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(ChatActivity
                         .this);
             }
 
@@ -421,7 +421,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
                 if (lstPermissions.size() == 0) {
                     Utils.hideKeyboard(ChatActivity.this);
                     keyboardController.hideCusKeyboardController();
-                    AzStackClient.getInstance().startCall(this, appUserId, fullname, avatar);
+                    ChatSdkClient.getInstance().startCall(this, appUserId, fullname, avatar);
                 } else {
                     String[] permissions = new String[lstPermissions.size()];
                     for (int i = 0; i < lstPermissions.size(); i++) {
@@ -432,7 +432,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
             } else {
                 Utils.hideKeyboard(ChatActivity.this);
                 keyboardController.hideCusKeyboardController();
-                AzStackClient.getInstance().startCall(this, appUserId, fullname, avatar);
+                ChatSdkClient.getInstance().startCall(this, appUserId, fullname, avatar);
             }
         } else if (menuItemId == R.id.chatsdk_menu_videocall) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -452,7 +452,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
                 if (lstPermissions.size() == 0) {
                     Utils.hideKeyboard(ChatActivity.this);
                     keyboardController.hideCusKeyboardController();
-                    AzStackClient.getInstance().startVideoCall(this, appUserId, fullname, avatar);
+                    ChatSdkClient.getInstance().startVideoCall(this, appUserId, fullname, avatar);
                 } else {
                     String[] permissions = new String[lstPermissions.size()];
                     for (int i = 0; i < lstPermissions.size(); i++) {
@@ -464,10 +464,10 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
             } else {
                 Utils.hideKeyboard(ChatActivity.this);
                 keyboardController.hideCusKeyboardController();
-                AzStackClient.getInstance().startVideoCall(this, appUserId, fullname, avatar);
+                ChatSdkClient.getInstance().startVideoCall(this, appUserId, fullname, avatar);
             }
         } else if (menuItemId == R.id.chatsdk_menu_info) {
-            AzStackClient.getInstance().getUserListener().viewUserInfo(appUserId);
+            ChatSdkClient.getInstance().getUserListener().viewUserInfo(appUserId);
         } else if (menuItemId == R.id.chatsdk_menu_favorite) {
             try {
                 Conversation conversation = Common.messageDb.getConversationByUserId(userId,
@@ -553,14 +553,14 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
                 if (isGranted) {
                     Utils.hideKeyboard(ChatActivity.this);
                     keyboardController.hideCusKeyboardController();
-                    AzStackClient.getInstance().startCall(this, appUserId, fullname, avatar);
+                    ChatSdkClient.getInstance().startCall(this, appUserId, fullname, avatar);
                 }
                 break;
             case REQUEST_PERMISSION_VIDEO_CALL:
                 if (isGranted) {
                     Utils.hideKeyboard(ChatActivity.this);
                     keyboardController.hideCusKeyboardController();
-                    AzStackClient.getInstance().startVideoCall(this, appUserId, fullname, avatar);
+                    ChatSdkClient.getInstance().startVideoCall(this, appUserId, fullname, avatar);
                 }
                 break;
             case REQUEST_PERMISSION_VIDEO:
@@ -887,8 +887,8 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
         Common.isChatted = false;
         unRegisterBroadCastReceiver();
 
-        if (AzStackClient.getInstance().getChatBackListener() != null) {
-            AzStackClient.getInstance().getChatBackListener().onChatBackClick(ChatActivity.this);
+        if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+            ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(ChatActivity.this);
         }
 
         finish();
@@ -1503,8 +1503,8 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
                     AzContact contact = data.getParcelableExtra(Constant.CONTACT);
                     int purpose = data.getIntExtra(Constant.PURPOSE, -1);
                     if (contact != null && (contact.getUserId() == userId
-                            || (appUserId != null && contact.getAzStackUserId() != null &&
-                            appUserId.equals(contact.getAzStackUserId())))
+                            || (appUserId != null && contact.getChatSdkUserId() != null &&
+                            appUserId.equals(contact.getChatSdkUserId())))
                             && purpose == Constant.GET_USER_INFO_TO_CHAT) {
                         try {
                             if (progressDialog != null) {
@@ -1631,7 +1631,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
                             tvConnect.setText(R.string.chatsdk_waiting_for_network);
                             vConnect.setVisibility(View.VISIBLE);
                         }
-                    } else if (!AzStackClient.getInstance().isAuthenticated()) {
+                    } else if (!ChatSdkClient.getInstance().isAuthenticated()) {
                         if (tvConnect != null && vConnect != null) {
                             tvConnect.setText(R.string.chatsdk_connecting);
                             vConnect.setVisibility(View.VISIBLE);
@@ -1706,7 +1706,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
 
                 @Override
                 public void onReceive(Context arg0, Intent data) {
-                    if (Utils.checkNetwork(getBaseContext()) && AzStackClient.getInstance()
+                    if (Utils.checkNetwork(getBaseContext()) && ChatSdkClient.getInstance()
                             .isAuthenticated()) {
                         tvConnect.setText(R.string.chatsdk_connected);
                         vConnect.postDelayed(new Runnable() {
@@ -2263,7 +2263,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
 
         // Clear notification
         if (isUpdateNotify) {
-            if (AzStackClient.getInstance().getHomeIntent() != null) {
+            if (ChatSdkClient.getInstance().getHomeIntent() != null) {
                 if (PrefUtils.getBoolean(Constant.PREF_IS_NOTIFICATION_DISPLAY, false)) {
                     Notification.showSingleNotification(this, null, true, false);
                 }
@@ -2287,9 +2287,9 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
         Intent intent2 = new Intent(Notify.UPDATE_NOTIFY.getValue());
         LocalBroadcastManager.getInstance(ChatActivity.this).sendBroadcast(intent2);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common
                     .messageDb.getCountMessageUnread());
         }
     }
@@ -2390,7 +2390,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
         if (contact == null || contact.getName().length() == 0)
             contact.setName(fullname);
         userId = contact.getUserId();
-        appUserId = contact.getAzStackUserId();
+        appUserId = contact.getChatSdkUserId();
         fullname = contact.getName();
 
         avatar = contact.getAvatar();
@@ -2441,7 +2441,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
     private void doGetUserInfo() {
         mContact = UserManager.getInstance().getContactUserId(userId);
         if (mContact == null && appUserId != null && appUserId.length() > 0) {
-            mContact = UserManager.getInstance().getContactByAzStackUserId(appUserId);
+            mContact = UserManager.getInstance().getContactByChatSdkUserId(appUserId);
         }
     }
 
@@ -2481,7 +2481,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
             }
             mContact = new AzContact();
             if (appUserId != null) {
-                mContact.setAzStackUserId(appUserId);
+                mContact.setChatSdkUserId(appUserId);
                 AppUserManager.getInstance().add(mContact);
             } else if (userId > 0) {
                 mContact.setUserId(userId);
@@ -2491,7 +2491,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
             mContact.setName(fullname);
             mContact.setAvatar(avatar);
             if (appUserId != null && appUserId.length() > 0) {
-                SendPacketBusiness.getListUserIdByAzStackUserId(appUserId, Constant
+                SendPacketBusiness.getListUserIdByChatSdkUserId(appUserId, Constant
                         .GET_USER_INFO_TO_CHAT);
             } else if (userId > 0) {
                 SendPacketBusiness.getListUserInfoByUserId(userId, Constant
@@ -2556,9 +2556,9 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
         stickerMap = new HashMap<Integer, List<Sticker>>();
         // Load default sticker
         stickerIcons = new ArrayList<String>();
-//        if (AzStackConfig.CODE_TYPE == 0)
-        stickerIcons.add("drawable://" + R.drawable.azstack_st_07);
-//        else if (AzStackConfig.CODE_TYPE == 1)
+//        if (ChatSdkConfig.CODE_TYPE == 0)
+        stickerIcons.add("drawable://" + R.drawable.chatsdk_st_07);
+//        else if (ChatSdkConfig.CODE_TYPE == 1)
 //            stickerIcons.add("drawable://" + R.drawable.emma_st_03);
 
         int position = 0;
@@ -3262,7 +3262,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
     public void onGotoContactInfo(int userId) {
         try {
             AzContact azContact = UserManager.getInstance().getContactUserId(userId);
-            AzStackClient.getInstance().getUserListener().viewUserInfo(azContact.getAzStackUserId
+            ChatSdkClient.getInstance().getUserListener().viewUserInfo(azContact.getChatSdkUserId
                     ());
         } catch (Exception e) {
             e.printStackTrace();
@@ -3377,10 +3377,10 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
                 timeTyping = 0;// cho phep send typing tiep
             } else {
                 etChat.setText("");
-                btnSend.setImageResource(R.drawable.azstack_ic_voice_chat);
+                btnSend.setImageResource(R.drawable.chatsdk_ic_voice_chat);
             }
         } else {
-            btnAttachEmoji.setImageResource(R.drawable.azstack_emoji_disable);
+            btnAttachEmoji.setImageResource(R.drawable.chatsdk_emoji_disable);
         }
     }
 
@@ -3740,7 +3740,7 @@ public class ChatActivity extends CusActionbarActivity implements CallBack, OnMe
         @Override
         public boolean onCreateActionMode(ActionMode mode, Menu menu) {
             // inflate contextual menu
-            mode.getMenuInflater().inflate(R.menu.azstack_menu_context_chat, menu);
+            mode.getMenuInflater().inflate(R.menu.chatsdk_menu_context_chat, menu);
             return true;
         }
 

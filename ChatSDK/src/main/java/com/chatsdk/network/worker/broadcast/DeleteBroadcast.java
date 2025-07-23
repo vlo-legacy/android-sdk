@@ -7,7 +7,7 @@ import com.chatsdk.service.NotifyService;
 import org.json.JSONException;
 
 /**
- * Created by VuVan on 09/05/2016.
+ * Created by Zaider
  */
 public class DeleteBroadcast extends ProcessorBase {
     @Override

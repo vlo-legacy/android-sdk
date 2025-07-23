@@ -502,7 +502,7 @@ public class UserHandler extends SQLiteOpenHelper {
     public void insertContact(AzContact contact) {
         ContentValues values = new ContentValues();
         values.put(ContactConstant.USER_ID, contact.getUserId());
-        values.put(ContactConstant.APP_USER_ID, contact.getAzStackUserId());
+        values.put(ContactConstant.APP_USER_ID, contact.getChatSdkUserId());
         values.put(ContactConstant.NAME, contact.getName());
         values.put(ContactConstant.NAME_ASCII, contact.getName());
         values.put(ContactConstant.AVATAR, contact.getAvatar());
@@ -510,7 +510,7 @@ public class UserHandler extends SQLiteOpenHelper {
         writeDatabase.insert(ContactConstant.TABLE_NAME, null, values);
     }
 
-    public AzContact getContactByAzStackUserId(String appUserId) {
+    public AzContact getContactByChatSdkUserId(String appUserId) {
         if (appUserId == null)
             return null;
         String selection = ContactConstant.APP_USER_ID + " = ?";
@@ -522,7 +522,7 @@ public class UserHandler extends SQLiteOpenHelper {
                 AzContact contact = new AzContact();
                 contact.setId(cursor.getInt(0));
                 contact.setUserId(cursor.getInt(1));
-                contact.setAzStackUserId(cursor.getString(2));
+                contact.setChatSdkUserId(cursor.getString(2));
                 contact.setName(cursor.getString(3));
                 contact.setNameAscii(cursor.getString(4));
                 contact.setAvatar(cursor.getString(5));
@@ -549,7 +549,7 @@ public class UserHandler extends SQLiteOpenHelper {
                 contact = new AzContact();
                 contact.setId(cursor.getInt(0));
                 contact.setUserId(cursor.getInt(1));
-                contact.setAzStackUserId(cursor.getString(2));
+                contact.setChatSdkUserId(cursor.getString(2));
                 contact.setName(cursor.getString(3));
                 contact.setNameAscii(cursor.getString(4));
                 contact.setAvatar(cursor.getString(5));
@@ -569,7 +569,7 @@ public class UserHandler extends SQLiteOpenHelper {
         String[] selectionArgs = {String.valueOf(userId)};
         ContentValues values = new ContentValues();
         values.put(ContactConstant.USER_ID, contact.getUserId());
-        values.put(ContactConstant.APP_USER_ID, contact.getAzStackUserId());
+        values.put(ContactConstant.APP_USER_ID, contact.getChatSdkUserId());
         values.put(ContactConstant.NAME, contact.getName());
         values.put(ContactConstant.NAME_ASCII, contact.getName());
         values.put(ContactConstant.AVATAR, contact.getAvatar());

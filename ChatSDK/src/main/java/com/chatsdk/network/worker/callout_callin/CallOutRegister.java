@@ -9,7 +9,7 @@ import com.chatsdk.network.worker.ProcessorBase;
 import com.chatsdk.service.NotifyService;
 
 /**
- * Created by v2tien on 2018-01-14.
+ * Created by Zaider
  */
 
 public class CallOutRegister extends ProcessorBase {

@@ -7,7 +7,7 @@ import com.chatsdk.common.Constant;
 import com.chatsdk.common.PrefUtils;
 
 /**
- * Created by tantn on 10/9/2015.
+ * Created by Zaider
  */
 public class AzUI {
     private static final int COLOR_TEXT_DEFAUL = 0xff303030;
@@ -25,7 +25,7 @@ public class AzUI {
     private int bubbleToColor;
     private int chatInfoIcon;
     private int chatCallIcon;
-    private int[] chatMenuFlags = {AzStackChatMenuFlag.FLAG_SHOW_VIDEO_CALL_PRIVATE_CHAT};
+    private int[] chatMenuFlags = {ChatSdkChatMenuFlag.FLAG_SHOW_VIDEO_CALL_PRIVATE_CHAT};
 
     private static AzUI azUI;
 
@@ -142,13 +142,13 @@ public class AzUI {
         }
         colorHeader = PrefUtils.getInt("azui_color_header", COLOR_HEADER_DEFAUL);
         iconColor = PrefUtils.getInt("azui_icon_color", 0xffffffff);
-        notificationIcon = PrefUtils.getInt("azui_notification_icon", R.drawable.azstack_notify_icon);
+        notificationIcon = PrefUtils.getInt("azui_notification_icon", R.drawable.chatsdk_notify_icon);
         textChatSize = PrefUtils.getInt("azui_text_chat_size", 16);
         textChatSendColor = PrefUtils.getInt("azui_text_chat_send_color", COLOR_TEXT_DEFAUL);
         textChatToColor = PrefUtils.getInt("azui_text_chat_to_color", COLOR_TEXT_DEFAUL);
         bubbleSentColor = PrefUtils.getInt("azui_bubble_sent_color", COLOR_BUBBLE_SENT_DEFAULT);
         bubbleToColor = PrefUtils.getInt("azui_bubble_to_color", COLOR_BUBBLE_TO_DEFAULT);
-        chatInfoIcon = PrefUtils.getInt("azui_chat_info_icon", R.drawable.azstack_ic_menu_info);
-        chatCallIcon = PrefUtils.getInt("azui_chat_call_icon", R.drawable.azstack_ic_menu_call_white);
+        chatInfoIcon = PrefUtils.getInt("azui_chat_info_icon", R.drawable.chatsdk_ic_menu_info);
+        chatCallIcon = PrefUtils.getInt("azui_chat_call_icon", R.drawable.chatsdk_ic_menu_call_white);
     }
 }

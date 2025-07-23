@@ -25,7 +25,7 @@ public class CallOutSendHolder extends BaseHolder {
     public CallOutSendHolder(Context context, LayoutInflater inflater) {
         this.context = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_call_send, null);
+            view = inflater.inflate(R.layout.chatsdk_row_call_send, null);
         } else if (AzOptions.CODE_TYPE == 1) {
             view = inflater.inflate(R.layout.emma_row_call_send, null);
         }
@@ -49,9 +49,9 @@ public class CallOutSendHolder extends BaseHolder {
         tvMessage.setText("[" + context.getString(R.string.chatsdk_call_out) + "] " + message.getText());
 
         if (message.getState() == Constant.MESSAGE_CALL_MISSED) {
-            imCall.setImageResource(R.drawable.azstack_ic_call_miss);
+            imCall.setImageResource(R.drawable.chatsdk_ic_call_miss);
         } else {
-            imCall.setImageResource(R.drawable.azstack_ic_callout);
+            imCall.setImageResource(R.drawable.chatsdk_ic_callout);
         }
     }
 

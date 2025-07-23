@@ -22,8 +22,8 @@ public class AzMessageDialog extends Dialog {
 
 	public AzMessageDialog(Context context, int type, int position, String title, int state,
 			MessageDialogListener listener, boolean isChatGroup) {
-		super(context, R.style.AzStack_Theme_Dialog);
-		setContentView(R.layout.azstack_message_dialog);
+		super(context, R.style.ChatSdk_Theme_Dialog);
+		setContentView(R.layout.chatsdk_message_dialog);
 		this.getWindow().getAttributes().windowAnimations = android.R.style.Animation_Dialog;
 
 		setCanceledOnTouchOutside(true);

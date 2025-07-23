@@ -24,7 +24,7 @@
             android:layout_width="@dimen/emma_avatar_chat_size"
             android:layout_height="@dimen/emma_avatar_chat_size"
             android:layout_gravity="center"
-            android:src="@drawable/azstack_avatar_default"/>
+            android:src="@drawable/chatsdk_avatar_default"/>
     </FrameLayout>
 
     <LinearLayout
@@ -117,7 +117,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
-                                android:src="@drawable/azstack_ic_x"/>
+                                android:src="@drawable/chatsdk_ic_x"/>
                         </FrameLayout>
 
                         <ImageView
@@ -125,7 +125,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginLeft="5dp"
-                            android:src="@drawable/azstack_ic_open_file"/>
+                            android:src="@drawable/chatsdk_ic_open_file"/>
                     </FrameLayout>
 
 

@@ -50,7 +50,7 @@ public class StickerDetailActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_sticker_detail);
+        setContentView(R.layout.chatsdk_activity_sticker_detail);
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {

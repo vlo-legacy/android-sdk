@@ -36,7 +36,7 @@ public class StickerListActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_list_sticker);
+        setContentView(R.layout.chatsdk_activity_list_sticker);
 
         getSupportActionBar().setTitle(R.string.chatsdk_sticker_detail_title);
 

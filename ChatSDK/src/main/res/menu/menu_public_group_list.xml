@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
     <item
         android:id="@+id/chatsdk_action_search"
-        android:icon="@drawable/azstack_ic_search_dark"
+        android:icon="@drawable/chatsdk_ic_search_dark"
         android:title="@string/chatsdk_search"
         android:visible="true"
         app:showAsAction="always" />

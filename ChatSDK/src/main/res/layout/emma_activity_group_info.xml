@@ -50,7 +50,7 @@
                                 android:layout_width="@dimen/chatsdk_avatar_friend_info_size"
                                 android:layout_height="@dimen/chatsdk_avatar_friend_info_size"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/azstack_avatar_default" />
+                                android:src="@drawable/chatsdk_avatar_default" />
                         </FrameLayout>
 
                         <RelativeLayout
@@ -66,7 +66,7 @@
                                 android:layout_alignParentRight="true"
                                 android:layout_marginRight="10dp"
                                 android:background="@color/chatsdk_transparent"
-                                android:src="@drawable/azstack_ic_edit"
+                                android:src="@drawable/chatsdk_ic_edit"
                                 android:visibility="visible" />
 
                             <LinearLayout
@@ -145,7 +145,7 @@
 
             <com.chatsdk.view.ExpandableHeightListView
                 android:id="@+id/lv_member"
-                style="@style/AzStack_CustomListView"
+                style="@style/ChatSdk_CustomListView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:cacheColorHint="@color/chatsdk_transparent"

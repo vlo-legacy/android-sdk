@@ -13,7 +13,7 @@ import org.webrtc.PeerConnectionFactory;
 import org.webrtc.SessionDescription;
 
 /**
- * Created by daungochuy on 1/26/16.
+ * Created by Zaider
  */
 public class PeerConnectionManager {
     private static PeerConnectionManager ourInstance = new PeerConnectionManager();

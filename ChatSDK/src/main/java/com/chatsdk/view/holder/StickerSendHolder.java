@@ -39,7 +39,7 @@ public class StickerSendHolder extends BaseHolder {
     @SuppressLint("InflateParams")
     public StickerSendHolder(Context context, LayoutInflater inflater) {
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_sticker_send, null);
+            view = inflater.inflate(R.layout.chatsdk_row_sticker_send, null);
         } else if (AzOptions.CODE_TYPE == 1) {
             view = inflater.inflate(R.layout.emma_row_sticker_send, null);
             imvBroadcast = (ImageView) view.findViewById(R.id.imv_broadcast);
@@ -153,25 +153,25 @@ public class StickerSendHolder extends BaseHolder {
 
         switch (message.getState()) {
             case Constant.MESSAGE_SENDING: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sending);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sending);
             }
             break;
             case Constant.MESSAGE_SENT: {
                 if (message.getChatType() == Constant.CHAT_TYPE_BROADCAST || message.getChatType() == Constant.CHAT_TYPE_ROOM)
                     imvStatusSend.setVisibility(View.GONE);
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sent);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sent);
             }
             break;
             case Constant.MESSAGE_DELIVERED: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_delivered);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_delivered);
             }
             break;
             case Constant.MESSAGE_BLOCK: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_block);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_block);
             }
             break;
             case Constant.MESSAGE_SEND_ERROR: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_error);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_error);
                 btnResend.setVisibility(View.VISIBLE);
             }
             break;

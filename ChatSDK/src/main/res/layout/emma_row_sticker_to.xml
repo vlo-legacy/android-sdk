@@ -19,7 +19,7 @@
             android:layout_width="@dimen/emma_avatar_chat_size"
             android:layout_height="@dimen/emma_avatar_chat_size"
             android:layout_gravity="center"
-            android:src="@drawable/azstack_avatar_default"/>
+            android:src="@drawable/chatsdk_avatar_default"/>
     </FrameLayout>
 
     <LinearLayout

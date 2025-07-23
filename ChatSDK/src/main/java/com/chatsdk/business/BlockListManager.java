@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 
 import org.json.JSONArray;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.Utils;
 import com.chatsdk.network.connect.PacketSenderThread;
@@ -34,8 +34,8 @@ public class BlockListManager {
 
     private Map<Integer, String> blocks = new HashMap<Integer, String>();
 
-    public void addBlock(int userId, String azStackUserId) {
-        blocks.put(userId, azStackUserId);
+    public void addBlock(int userId, String chatSdkUserId) {
+        blocks.put(userId, chatSdkUserId);
     }
 
     public String getBlock(int userId) {
@@ -44,7 +44,7 @@ public class BlockListManager {
 
     @SuppressWarnings("rawtypes")
     public void checkGetListBlockComplete() {
-        List<String> azStackUserIds = new ArrayList<String>();
+        List<String> chatSdkUserIds = new ArrayList<String>();
         List<Integer> useIds = new ArrayList<Integer>();
         Iterator it = blocks.entrySet().iterator();
         while (it.hasNext()) {
@@ -52,7 +52,7 @@ public class BlockListManager {
             if (entry.getValue() == null) {
                 useIds.add((Integer) entry.getKey());
             } else {
-                azStackUserIds.add((String) entry.getValue());
+                chatSdkUserIds.add((String) entry.getValue());
             }
         }
 
@@ -60,7 +60,7 @@ public class BlockListManager {
             // get list userinfo by userid
             Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERID);
             packet.setField("purpose", Constant.GET_USER_INFO_BLOCK_LIST);
-            packet.setField("appId", AzStackClient.getAppId());
+            packet.setField("appId", ChatSdkClient.getAppId());
             JSONArray jsonArray = new JSONArray();
             for (Integer userId : useIds) {
                 jsonArray.put(userId);
@@ -70,8 +70,8 @@ public class BlockListManager {
             Utils.log("BlockListManager checkGetListBlockComplete: jsonArray=" + jsonArray.toString());
         } else {
             blocks.clear();
-            if (AzStackClient.getInstance().azStackBlockListListener != null) {
-                AzStackClient.getInstance().azStackBlockListListener.onListBlockReceiver(azStackUserIds);
+            if (ChatSdkClient.getInstance().chatSdkBlockListListener != null) {
+                ChatSdkClient.getInstance().chatSdkBlockListListener.onListBlockReceiver(chatSdkUserIds);
             }
         }
     }

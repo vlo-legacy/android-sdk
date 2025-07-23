@@ -28,7 +28,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.AppUserManager;
 import com.chatsdk.business.SendPacketBusiness;
@@ -109,12 +109,12 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_free_call);
+        setContentView(R.layout.chatsdk_activity_free_call);
         // Keep screen active
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         getSupportActionBar().hide();
-        AzStackClient.getInstance().clearAllNotification();
+        ChatSdkClient.getInstance().clearAllNotification();
 
         Common.isCalling = true;
 
@@ -149,7 +149,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
         vBlack = findViewById(R.id.v_black);
         vBlack.setOnClickListener(oneClickListener);
 
-        busyPlayer = MediaPlayer.create(this, R.raw.azstack_call_busy);
+        busyPlayer = MediaPlayer.create(this, R.raw.chatsdk_call_busy);
         busyPlayer.setVolume(1.0f, 1.0f);
         busyPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
         busyPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
@@ -164,9 +164,9 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
 
         if (avatar != null) {
             DisplayImageOptions options;
-            options = new DisplayImageOptions.Builder().showImageOnLoading(R.drawable.azstack_avatar_contact_large)
-                    .showImageForEmptyUri(R.drawable.azstack_avatar_contact_large)
-                    .showImageOnFail(R.drawable.azstack_avatar_contact_large).cacheInMemory(true).cacheOnDisk(true)
+            options = new DisplayImageOptions.Builder().showImageOnLoading(R.drawable.chatsdk_avatar_contact_large)
+                    .showImageForEmptyUri(R.drawable.chatsdk_avatar_contact_large)
+                    .showImageOnFail(R.drawable.chatsdk_avatar_contact_large).cacheInMemory(true).cacheOnDisk(true)
                     .build();
             try {
                 ImageLoader.getInstance().displayImage(avatar, imAvatar, options);
@@ -183,12 +183,12 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
 
         mContact = UserManager.getInstance().getContactUserId(mUserId);
         if (mContact == null) {
-            mContact = UserManager.getInstance().getContactByAzStackUserId(appUserId);
+            mContact = UserManager.getInstance().getContactByChatSdkUserId(appUserId);
         }
 
         if (mContact != null) {
             mUserId = mContact.getUserId();
-            appUserId = mContact.getAzStackUserId();
+            appUserId = mContact.getChatSdkUserId();
         }
 
         if (mUserId > 0 && appUserId != null) {
@@ -218,7 +218,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
             if (mContact == null) {
                 mContact = new AzContact();
                 if (appUserId != null) {
-                    mContact.setAzStackUserId(appUserId);
+                    mContact.setChatSdkUserId(appUserId);
                     AppUserManager.getInstance().add(mContact);
                 } else if (mUserId > 0) {
                     mContact.setUserId(mUserId);
@@ -231,7 +231,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
             if (appUserId != null) {
                 Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERNAME);
                 packet.setField("purpose", Constant.GET_USER_INFO_TO_CALL);
-                packet.setField("appId", AzStackClient.getAppId());
+                packet.setField("appId", ChatSdkClient.getAppId());
                 JSONArray jsonArray = new JSONArray();
                 jsonArray.put(appUserId);
                 packet.setField("usernameList", jsonArray);
@@ -239,7 +239,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
             } else if (mUserId > 0) {
                 Packet packet = new Packet(ServiceType.LIST_USERINFO_BY_USERID);
                 packet.setField("purpose", Constant.GET_USER_INFO_TO_CALL);
-                packet.setField("appId", AzStackClient.getAppId());
+                packet.setField("appId", ChatSdkClient.getAppId());
                 JSONArray jsonArray = new JSONArray();
                 jsonArray.put(mUserId);
                 packet.setField("userIdList", jsonArray);
@@ -355,21 +355,21 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                 isMute = !isMute;
                 if (isMute) {
                     audioManager.setMicrophoneMute(true);
-                    btnMute.setBackgroundResource(R.drawable.azstack_mute_selected);
+                    btnMute.setBackgroundResource(R.drawable.chatsdk_mute_selected);
                 } else {
                     audioManager.setMicrophoneMute(false);
-                    btnMute.setBackgroundResource(R.drawable.azstack_mute);
+                    btnMute.setBackgroundResource(R.drawable.chatsdk_mute);
                 }
             } else if (v.getId() == R.id.btn_speaker) {
                 isSpeaker = !isSpeaker;
                 if (isSpeaker) {
                     audioManager.setSpeakerphoneOn(true);
 //                    audioManager.setStreamVolume(AudioManager.STREAM_VOICE_CALL, audioManager.getStreamMaxVolume(AudioManager.STREAM_VOICE_CALL), 0);
-                    btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker_selected);
+                    btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker_selected);
                 } else {
                     audioManager.setSpeakerphoneOn(false);
 //                    audioManager.setStreamVolume(AudioManager.STREAM_VOICE_CALL, audioManager.getStreamMaxVolume(AudioManager.STREAM_VOICE_CALL), 0);
-                    btnSpeaker.setBackgroundResource(R.drawable.azstack_ic_speaker);
+                    btnSpeaker.setBackgroundResource(R.drawable.chatsdk_ic_speaker);
                 }
             } else if (v.getId() == R.id.btn_end) {
                 // Update ui
@@ -381,7 +381,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
 
                     @Override
                     public void run() {
-                        btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                        btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                     }
                 }, 500);
 
@@ -550,7 +550,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                                                  }
                                                  tvStatus.setText(text);
                                                  btnEndcall.setEnabled(false);
-                                                 btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                                 btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                                  vBlack.setVisibility(View.VISIBLE);
                                                  vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -611,7 +611,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                                                  // Time out
                                                  tvStatus.setText(R.string.chatsdk_call_time_out);
                                                  btnEndcall.setEnabled(false);
-                                                 btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                                 btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                                  vBlack.setVisibility(View.VISIBLE);
                                                  vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
                                                  handler.postDelayed(new Runnable() {
@@ -629,7 +629,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                                              case 600:
                                                  tvStatus.setText(R.string.chatsdk_call_busy);
                                                  btnEndcall.setEnabled(false);
-                                                 btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                                 btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                                  vBlack.setVisibility(View.VISIBLE);
                                                  vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -659,7 +659,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                                              case 603:
                                                  tvStatus.setText(R.string.chatsdk_reject);
                                                  btnEndcall.setEnabled(false);
-                                                 btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                                 btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                                  vBlack.setVisibility(View.VISIBLE);
                                                  vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -689,7 +689,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                                              case 700: {
                                                  tvStatus.setText(R.string.chatsdk_call_ended);
                                                  btnEndcall.setEnabled(false);
-                                                 btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                                 btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                                  vBlack.setVisibility(View.VISIBLE);
                                                  vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -735,7 +735,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                                              case 702: {//co cuoc goi tu gsm
                                                  tvStatus.setText(R.string.chatsdk_call_in_other);
                                                  btnEndcall.setEnabled(false);
-                                                 btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                                 btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                                  vBlack.setVisibility(View.VISIBLE);
                                                  vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);
 
@@ -786,7 +786,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
 
                                                      @Override
                                                      public void run() {
-                                                         btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                                         btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                                      }
                                                  }, 500);
 
@@ -878,7 +878,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                         if (callId == id && rbt == 0) {
                             if (noRingtonePlayer == null) {
                                 noRingtonePlayer = MediaPlayer
-                                        .create(FreeCallActivity.this, R.raw.azstack_call_ringing);
+                                        .create(FreeCallActivity.this, R.raw.chatsdk_call_ringing);
                                 noRingtonePlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                                 noRingtonePlayer.setVolume(1.0f, 1.0f);
                                 noRingtonePlayer.setLooping(true);
@@ -901,12 +901,12 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
 
                     @Override
                     public void onDoneReceiveUserInfo(final int result, final int userId,
-                                                      final String azStackUserId) {
+                                                      final String chatSdkUserId) {
                         handler.post(new Runnable() {
 
                             @Override
                             public void run() {
-                                if (appUserId != null && azStackUserId != null && appUserId.equals(azStackUserId)) {
+                                if (appUserId != null && chatSdkUserId != null && appUserId.equals(chatSdkUserId)) {
                                     dismissProgressDialog();
                                     if (result == 0) {
                                         AzContact contact = UserManager.getInstance().getContactUserId(userId);
@@ -996,7 +996,7 @@ public class FreeCallActivity extends CusActionbarActivity implements SensorEven
                             @Override
                             public void run() {
                                 btnEndcall.setEnabled(false);
-                                btnEndcall.setBackgroundResource(R.drawable.azstack_btn_endcall_pressed);
+                                btnEndcall.setBackgroundResource(R.drawable.chatsdk_btn_endcall_pressed);
                                 tvStatus.setText(R.string.chatsdk_call_time_out);
                                 vBlack.setVisibility(View.VISIBLE);
                                 vBlack.setBackgroundResource(R.color.chatsdk_ab_bg_black);

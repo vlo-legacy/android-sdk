@@ -1,10 +1,10 @@
 package com.chatsdk.network.connect;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.NetworkCommon;
 import com.chatsdk.common.Utils;
-import com.chatsdk.exception.AzStackException;
+import com.chatsdk.exception.ChatSdkException;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.network.packet.ServiceType;
 import com.chatsdk.service.NotifyService;
@@ -64,21 +64,21 @@ public class MasterIoHandler extends HandlerBase {
                 int slavePort = packet.getFieldInt("port");
                 String slaveIp = packet.getFieldString("ip");
 //                String nonce = packet.getFieldString("nonce");
-                ConnectionManager.slaveAzStackServerIp = slaveIp;
-                ConnectionManager.slaveAzStackServerPort = slavePort;
+                ConnectionManager.slaveChatSdkServerIp = slaveIp;
+                ConnectionManager.slaveChatSdkServerPort = slavePort;
                 if (Common.useSsl) {
-                    ConnectionManager.slaveAzStackServerPort += 1;//ssl
+                    ConnectionManager.slaveChatSdkServerPort += 1;//ssl
                 }
 
-                AzStackClient.getInstance().answerAuthenticationChallenge();
+                ChatSdkClient.getInstance().answerAuthenticationChallenge();
 
                 //notify connect
                 NotifyService.notifyConnected();
             } catch (JSONException e) {
 //                System.out.println("MasterServer tra ve loi");
 
-                AzStackClient.getInstance().getConnectListener()
-                        .onConnectionError(AzStackClient.getInstance(), new AzStackException());
+                ChatSdkClient.getInstance().getConnectListener()
+                        .onConnectionError(ChatSdkClient.getInstance(), new ChatSdkException());
             }
 
             if (countDownLatch != null) {
@@ -91,9 +91,9 @@ public class MasterIoHandler extends HandlerBase {
     protected void onConnected(TcpClient tcpClient) {
         // Reset delay connec time
         currentDelayReconnect = 200;
-        AzStackClient.getInstance().setConnected(true);
-        if (!AzStackClient.getInstance().isAuthenticated()) {
-            AzStackClient.getInstance().authenticate();
+        ChatSdkClient.getInstance().setConnected(true);
+        if (!ChatSdkClient.getInstance().isAuthenticated()) {
+            ChatSdkClient.getInstance().authenticate();
         }
     }
 
@@ -101,17 +101,17 @@ public class MasterIoHandler extends HandlerBase {
     protected void onDisconnected(TcpClient tcpClient) {
 //        System.out.println("---------------------------Disconnected master server: "
 //                + ConnectionManager.currentMasterServerIndex);
-        if (ConnectionManager.slaveAzStackServerPort == 0) {
-            if (retry < NetworkCommon.listMasterAzStackServer.size()) {
+        if (ConnectionManager.slaveChatSdkServerPort == 0) {
+            if (retry < NetworkCommon.listMasterChatSdkServer.size()) {
                 // Neu chua lay dc SlaveServer Addr, va chua qua' so lan thu lai
                 retry++;
                 // thu ket noi den MasterServer khac
                 ConnectionManager.currentMasterServerIndex++;
-                if (ConnectionManager.currentMasterServerIndex >= NetworkCommon.listMasterAzStackServer.size()) {
+                if (ConnectionManager.currentMasterServerIndex >= NetworkCommon.listMasterChatSdkServer.size()) {
                     ConnectionManager.currentMasterServerIndex = 0;
                 }
                 ConnectionManager.tryConnectToMasterServer(
-                        NetworkCommon.listMasterAzStackServer.get(ConnectionManager.currentMasterServerIndex), this);
+                        NetworkCommon.listMasterChatSdkServer.get(ConnectionManager.currentMasterServerIndex), this);
             } else {
                 // Neu qua so lan thu ma ko lay dc slave addr
 //                System.out.println("khong den noi dc den master server nao: " + new Date());
@@ -134,9 +134,9 @@ public class MasterIoHandler extends HandlerBase {
                     // Connect to master server
                     Random randomGenerator = new Random();
                     ConnectionManager.currentMasterServerIndex = randomGenerator
-                            .nextInt(NetworkCommon.listMasterAzStackServer.size());
+                            .nextInt(NetworkCommon.listMasterChatSdkServer.size());
                     ConnectionManager
-                            .tryConnectToMasterServer(NetworkCommon.listMasterAzStackServer
+                            .tryConnectToMasterServer(NetworkCommon.listMasterChatSdkServer
                                     .get(ConnectionManager.currentMasterServerIndex), this);
                 }
             }

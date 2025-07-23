@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/chatsdk_white"
+    android:orientation="vertical" >
+
+    <com.chatsdk.view.ClearableEditText
+        android:id="@+id/et_search"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginLeft="@dimen/chatsdk_margin_normal"
+        android:layout_marginRight="@dimen/chatsdk_margin_normal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/chatsdk_bg_edittext"
+        android:hint="@string/chatsdk_search"
+        android:textColor="@color/chatsdk_black"
+        android:textCursorDrawable="@null" />
+
+</LinearLayout>

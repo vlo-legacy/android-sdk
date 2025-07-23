@@ -64,7 +64,7 @@ public class GroupMemberAdapter extends BaseAdapter {
         ViewHolder holder = new ViewHolder();
         AzContact user = users.get(position);
         if (AzOptions.CODE_TYPE == 0)
-            convertView = inflater.inflate(R.layout.azstack_row_group_member, null);
+            convertView = inflater.inflate(R.layout.chatsdk_row_group_member, null);
         else if (AzOptions.CODE_TYPE == 1)
             convertView = inflater.inflate(R.layout.emma_row_group_member, null);
         holder.tvName = (TextView) convertView.findViewById(R.id.contactName);

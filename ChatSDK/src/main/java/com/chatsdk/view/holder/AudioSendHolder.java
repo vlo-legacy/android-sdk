@@ -47,7 +47,7 @@ public class AudioSendHolder extends BaseHolder {
     public AudioSendHolder(Context context, LayoutInflater inflater) {
         this.context = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_audio_sent, null);
+            view = inflater.inflate(R.layout.chatsdk_row_audio_sent, null);
         } else if (AzOptions.CODE_TYPE == 1) {
             view = inflater.inflate(R.layout.emma_row_audio_sent, null);
             imvBroadcast = (ImageView) view.findViewById(R.id.imv_broadcast);
@@ -130,7 +130,7 @@ public class AudioSendHolder extends BaseHolder {
             AudioUtils.imPlayT = imvPlay;
             AudioUtils.textviewT = tvTimeAudio;
             AudioUtils.pbAudioT = prAudio;
-            AudioUtils.imPlayT.setImageResource(R.drawable.azstack_ic_stop_black);
+            AudioUtils.imPlayT.setImageResource(R.drawable.chatsdk_ic_stop_black);
             AudioUtils.pbAudioT.setProgress((int) AudioUtils.percentAudio * 100);
             int temp = (int) ((1 - AudioUtils.percentAudio) * message.getDuration() * 1000);
             AudioUtils.textviewT.setText(Utils.getCallTime(temp));
@@ -178,25 +178,25 @@ public class AudioSendHolder extends BaseHolder {
         btnResend.setVisibility(View.GONE);
         switch (message.getState()) {
             case Constant.MESSAGE_SENDING: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sending);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sending);
             }
             break;
             case Constant.MESSAGE_SENT: {
                 if (message.getChatType() == Constant.CHAT_TYPE_BROADCAST || message.getChatType() == Constant.CHAT_TYPE_ROOM)
                     imvStatusSend.setVisibility(View.GONE);
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sent);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sent);
             }
             break;
             case Constant.MESSAGE_DELIVERED: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_delivered);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_delivered);
             }
             break;
             case Constant.MESSAGE_BLOCK: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_block);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_block);
             }
             break;
             case Constant.MESSAGE_SEND_ERROR: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_error);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_error);
                 btnResend.setVisibility(View.VISIBLE);
             }
             break;

@@ -49,7 +49,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.adapter.EmoticonsPagerAdapter;
 import com.chatsdk.adapter.MessageAdapter;
@@ -183,7 +183,7 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.i("ChatGroupActivity", "ChatGroupActivity:onCreate");
-        setContentView(R.layout.azstack_activity_chat);
+        setContentView(R.layout.chatsdk_activity_chat);
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -224,7 +224,7 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.azstack_menu_activity_chat_room, menu);
+        inflater.inflate(R.menu.chatsdk_menu_activity_chat_room, menu);
         return super.onCreateOptionsMenu(menu);
     }
 
@@ -513,8 +513,8 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
         Common.isChatted = false;
         unRegisterBroadCastReceiver();
 
-        if (AzStackClient.getInstance().getChatBackListener() != null) {
-            AzStackClient.getInstance().getChatBackListener().onChatBackClick(ChatRoomActivity.this);
+        if (ChatSdkClient.getInstance().getChatBackListener() != null) {
+            ChatSdkClient.getInstance().getChatBackListener().onChatBackClick(ChatRoomActivity.this);
         }
 
         finish();
@@ -1250,7 +1250,7 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
                             tvConnect.setText(R.string.chatsdk_waiting_for_network);
                             vConnect.setVisibility(View.VISIBLE);
                         }
-                    } else if (!AzStackClient.getInstance().isAuthenticated()) {
+                    } else if (!ChatSdkClient.getInstance().isAuthenticated()) {
                         if (tvConnect != null && vConnect != null) {
                             tvConnect.setText(R.string.chatsdk_connecting);
                             vConnect.setVisibility(View.VISIBLE);
@@ -1311,7 +1311,7 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
 
                 @Override
                 public void onReceive(Context arg0, Intent data) {
-                    if (Utils.checkNetwork(getBaseContext()) && AzStackClient.getInstance().isAuthenticated()) {
+                    if (Utils.checkNetwork(getBaseContext()) && ChatSdkClient.getInstance().isAuthenticated()) {
                         tvConnect.setText(R.string.chatsdk_connected);
                         vConnect.postDelayed(new Runnable() {
                             @Override
@@ -1440,7 +1440,7 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
     private void doLoadSticker() {
         stickerMap = new HashMap<Integer, List<Sticker>>();
         stickerIcons = new ArrayList<String>();
-        stickerIcons.add("drawable://" + R.drawable.azstack_st_07);
+        stickerIcons.add("drawable://" + R.drawable.chatsdk_st_07);
 
         int position = 0;
         List<Sticker> stickers = new ArrayList<Sticker>();
@@ -1718,7 +1718,7 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
     public void onGotoContactInfo(int userId) {
         try {
             AzContact azContact = UserManager.getInstance().getContactUserId(userId);
-            AzStackClient.getInstance().getUserListener().viewUserInfo(azContact.getAzStackUserId());
+            ChatSdkClient.getInstance().getUserListener().viewUserInfo(azContact.getChatSdkUserId());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -1800,10 +1800,10 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
                 sendText(message);
             } else {
                 etChat.setText("");
-                btnSend.setImageResource(R.drawable.azstack_ic_voice_chat);
+                btnSend.setImageResource(R.drawable.chatsdk_ic_voice_chat);
             }
         } else {
-            btnAttachEmoji.setImageResource(R.drawable.azstack_emoji_disable);
+            btnAttachEmoji.setImageResource(R.drawable.chatsdk_emoji_disable);
         }
     }
 
@@ -2114,7 +2114,7 @@ public class ChatRoomActivity extends CusActionbarActivity implements CallBack, 
         @Override
         public boolean onCreateActionMode(ActionMode mode, Menu menu) {
             // inflate contextual menu
-            mode.getMenuInflater().inflate(R.menu.azstack_menu_context_chatgroup, menu);
+            mode.getMenuInflater().inflate(R.menu.chatsdk_menu_context_chatgroup, menu);
             return true;
         }
 

@@ -29,7 +29,7 @@ public class GunDrawActivity extends FragmentActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_gun_draw_activity);
+        setContentView(R.layout.chatsdk_gun_draw_activity);
 
         initActionbar();
         initComponentView();

@@ -1,8 +1,8 @@
 package com.chatsdk.network.worker.message;
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackConversation;
-import com.chatsdk.AzStackMessage;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkConversation;
+import com.chatsdk.ChatSdkMessage;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
@@ -58,7 +58,7 @@ public class HaveMessageFromMe extends ProcessorBase {
 
         // Neu user chua co trong map thi lay thong tin
         AzContact fromUser = UserManager.getInstance().getContactUserId(fromUserId);
-        if (fromUser != null && fromUser.getAzStackUserId() != null) {
+        if (fromUser != null && fromUser.getChatSdkUserId() != null) {
             // Hien thi tin nhan len giao dien
             haveMsg(msg, msgId, fromUserId, new Date(time), Constant.TYPE_MESSAGE_SENT);
         } else {
@@ -127,13 +127,13 @@ public class HaveMessageFromMe extends ProcessorBase {
 
         // Notify new messages
         NotifyService.notifyHaveMessageFromMe(imMessage);
-        if (AzStackClient.getInstance().getAzStackMessageListener() != null) {
-            AzStackMessage azStackMessage = Utils.gen(imMessage);
-            AzStackClient.getInstance().getAzStackMessageListener().onAddMessage(azStackMessage);
+        if (ChatSdkClient.getInstance().getChatSdkMessageListener() != null) {
+            ChatSdkMessage chatSdkMessage = Utils.gen(imMessage);
+            ChatSdkClient.getInstance().getChatSdkMessageListener().onAddMessage(chatSdkMessage);
         }
-        if (AzStackClient.getInstance().getAzStackConversationListener() != null) {
-            AzStackConversation azStackConversation = Utils.gen(conversation);
-            AzStackClient.getInstance().getAzStackConversationListener().onUpdateConversation(azStackConversation);
+        if (ChatSdkClient.getInstance().getChatSdkConversationListener() != null) {
+            ChatSdkConversation chatSdkConversation = Utils.gen(conversation);
+            ChatSdkClient.getInstance().getChatSdkConversationListener().onUpdateConversation(chatSdkConversation);
         }
     }
 }

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
  
-     <style name="AzStack_CustomWindowTitleBackground">
+     <style name="ChatSdk_CustomWindowTitleBackground">
         <item name="android:background">#00FFFF</item>
     </style>
  
-    <style name="AzStack_CustomTheme" parent="android:Theme">
+    <style name="ChatSdk_CustomTheme" parent="android:Theme">
         <item name="android:windowTitleSize">50dip</item>
-        <item name="android:windowTitleBackgroundStyle">@style/AzStack_CustomWindowTitleBackground</item>
+        <item name="android:windowTitleBackgroundStyle">@style/ChatSdk_CustomWindowTitleBackground</item>
     </style>
  
 </resources>

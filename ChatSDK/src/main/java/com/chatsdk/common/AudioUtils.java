@@ -47,7 +47,7 @@ public class AudioUtils {
         textviewT.setText(message.getText());
         pbAudioT.setProgress(0);
         percentAudio = 0.0f;
-        imPlayT.setImageResource(R.drawable.azstack_ic_stop);
+        imPlayT.setImageResource(R.drawable.chatsdk_ic_stop);
         // Display playing time
         final long startTime = System.currentTimeMillis();
         final Handler handler = new Handler();
@@ -81,7 +81,7 @@ public class AudioUtils {
                         } else {
                             pbAudioT.setProgress(0);
                             textviewT.setText(message.getText());
-                            imPlayT.setImageResource(R.drawable.azstack_ic_play_black2);
+                            imPlayT.setImageResource(R.drawable.chatsdk_ic_play_black2);
                         }
                     }
                 });
@@ -93,7 +93,7 @@ public class AudioUtils {
 
             @Override
             public void onCompletion(MediaPlayer mp) {
-                imPlayT.setImageResource(R.drawable.azstack_ic_play_black);
+                imPlayT.setImageResource(R.drawable.chatsdk_ic_play_black);
                 Common.mPlayer.stop();
                 Common.mPlayer.release();
                 Common.mPlayer = null;
@@ -189,7 +189,7 @@ public class AudioUtils {
             public void run() {
                 pbAudioT.setProgress(0);
                 tvTimeT.setText(message.getText());
-                imPlayT.setImageResource(R.drawable.azstack_ic_loading);
+                imPlayT.setImageResource(R.drawable.chatsdk_ic_loading);
             }
         });
 
@@ -202,7 +202,7 @@ public class AudioUtils {
                 isLoadedAudio = true;
                 Common.mPlayer.start();
                 imMessageT.setPlayed(true);
-                imPlayT.setImageResource(R.drawable.azstack_ic_stop_black);
+                imPlayT.setImageResource(R.drawable.chatsdk_ic_stop_black);
                 final long startTime = System.currentTimeMillis();
                 TimerTask timerTask = new TimerTask() {
 
@@ -235,7 +235,7 @@ public class AudioUtils {
                                 } else {
                                     pbAudioT.setProgress(0);
                                     tvTimeT.setText(message.getText());
-                                    imPlayT.setImageResource(R.drawable.azstack_ic_play_black2);
+                                    imPlayT.setImageResource(R.drawable.chatsdk_ic_play_black2);
                                 }
                             }
                         });
@@ -251,7 +251,7 @@ public class AudioUtils {
 
             @Override
             public void onCompletion(MediaPlayer mp) {
-                imPlayT.setImageResource(R.drawable.azstack_ic_play_black2);
+                imPlayT.setImageResource(R.drawable.chatsdk_ic_play_black2);
                 if (timer != null) {
                     timer.cancel();
                 }
@@ -275,7 +275,7 @@ public class AudioUtils {
 
                     @Override
                     public void run() {
-                        imPlayT.setImageResource(R.drawable.azstack_ic_play_black2);
+                        imPlayT.setImageResource(R.drawable.chatsdk_ic_play_black2);
                         if (timer != null) {
                             timer.cancel();
                         }
@@ -301,7 +301,7 @@ public class AudioUtils {
 
                 @Override
                 public void run() {
-                    imPlayT.setImageResource(R.drawable.azstack_ic_play_black2);
+                    imPlayT.setImageResource(R.drawable.chatsdk_ic_play_black2);
                     if (timer != null) {
                         timer.cancel();
                     }
@@ -336,9 +336,9 @@ public class AudioUtils {
         }
         message.setPlayed(false);
         if (message.getToUserId() != Common.userId) {
-            imPlay.setImageResource(R.drawable.azstack_ic_play_black);
+            imPlay.setImageResource(R.drawable.chatsdk_ic_play_black);
         } else {
-            imPlay.setImageResource(R.drawable.azstack_ic_play_black2);
+            imPlay.setImageResource(R.drawable.chatsdk_ic_play_black2);
         }
         tvTime.setText(message.getText());
         pbAudio.setProgress(0);
@@ -361,7 +361,7 @@ public class AudioUtils {
         }
         messageT.setPlayed(false);
         if (imPlayT != null) {
-            imPlayT.setImageResource(R.drawable.azstack_ic_play_black);
+            imPlayT.setImageResource(R.drawable.chatsdk_ic_play_black);
             textviewT.setText(messageT.getText());
             pbAudioT.setProgress(0);
         }

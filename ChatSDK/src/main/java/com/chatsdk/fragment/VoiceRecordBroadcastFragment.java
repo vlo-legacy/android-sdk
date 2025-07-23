@@ -97,7 +97,7 @@ public class VoiceRecordBroadcastFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_fragment_send_voice, null);
+        View view = inflater.inflate(R.layout.chatsdk_fragment_send_voice, null);
 
         btnControl = (ImageView) view.findViewById(R.id.im_control);
         btnPlay = (ImageView) view.findViewById(R.id.im_play);
@@ -150,7 +150,7 @@ public class VoiceRecordBroadcastFragment extends Fragment {
             clickControl();
         else if (controlState == 3) {
             controlState = 2;
-            btnPlay.setImageResource(R.drawable.azstack_play_icon);
+            btnPlay.setImageResource(R.drawable.chatsdk_play_icon);
             tvTime.setText(Utils.getCallTime(duration));
             if (timer != null) {
                 timer.cancel();
@@ -172,8 +172,8 @@ public class VoiceRecordBroadcastFragment extends Fragment {
     private void initData() {
         btnDone.setVisibility(View.GONE);
         btnCancel.setVisibility(View.GONE);
-        btnControl.setImageResource(R.drawable.azstack_record);
-        btnPlay.setImageResource(R.drawable.azstack_ic_recording);
+        btnControl.setImageResource(R.drawable.chatsdk_record);
+        btnPlay.setImageResource(R.drawable.chatsdk_ic_recording);
         tvTime.setText("00:00");
         controlState = 0;
         duration = 0;
@@ -184,8 +184,8 @@ public class VoiceRecordBroadcastFragment extends Fragment {
 
     private void doRecord() {
         controlState = 1;
-        btnPlay.setImageResource(R.drawable.azstack_ic_recording);
-        btnControl.setImageResource(R.drawable.azstack_stop_record);
+        btnPlay.setImageResource(R.drawable.chatsdk_ic_recording);
+        btnControl.setImageResource(R.drawable.chatsdk_stop_record);
         fileName = System.currentTimeMillis() + ".aac";
         file = new File(Utils.getAppSubDirectory(getActivity(), Constant.AUDIO), fileName);
         filePath = file.getPath();
@@ -282,8 +282,8 @@ public class VoiceRecordBroadcastFragment extends Fragment {
     }
 
     private void cancelVoice() {
-        btnControl.setImageResource(R.drawable.azstack_record);
-        btnPlay.setImageResource(R.drawable.azstack_ic_recording);
+        btnControl.setImageResource(R.drawable.chatsdk_record);
+        btnPlay.setImageResource(R.drawable.chatsdk_ic_recording);
         tvTime.setText("00:00");
         btnCancel.setVisibility(View.GONE);
         btnDone.setVisibility(View.GONE);
@@ -318,8 +318,8 @@ public class VoiceRecordBroadcastFragment extends Fragment {
             stopRecording();
             btnDone.setVisibility(View.VISIBLE);
             btnCancel.setVisibility(View.VISIBLE);
-            btnControl.setImageResource(R.drawable.azstack_record);
-            btnPlay.setImageResource(R.drawable.azstack_play_icon);
+            btnControl.setImageResource(R.drawable.chatsdk_record);
+            btnPlay.setImageResource(R.drawable.chatsdk_play_icon);
         } else {
             AzDialog dialog = new AzDialog(getActivity());
             dialog.setContent(getString(R.string.chatsdk_cancel_voice));
@@ -342,7 +342,7 @@ public class VoiceRecordBroadcastFragment extends Fragment {
                 timer.cancel();
                 timer.purge();
             }
-            btnPlay.setImageResource(R.drawable.azstack_play_icon);
+            btnPlay.setImageResource(R.drawable.chatsdk_play_icon);
             tvTime.setText(Utils.getCallTime(duration));
             try {
                 if (Common.mPlayer != null) {
@@ -354,7 +354,7 @@ public class VoiceRecordBroadcastFragment extends Fragment {
                 ex.printStackTrace();
             }
             controlState = 3;
-            btnPlay.setImageResource(R.drawable.azstack_stop_icon);
+            btnPlay.setImageResource(R.drawable.chatsdk_stop_icon);
             final long startTime = System.currentTimeMillis();
             timer = new Timer();
             playTask = new TimerTask() {
@@ -393,7 +393,7 @@ public class VoiceRecordBroadcastFragment extends Fragment {
                 public void onCompletion(MediaPlayer mp) {
                     controlState = 2;
                     timer.cancel();
-                    btnPlay.setImageResource(R.drawable.azstack_play_icon);
+                    btnPlay.setImageResource(R.drawable.chatsdk_play_icon);
                     tvTime.setText(Utils.getCallTime(duration));
                     Common.mPlayer.release();
                     Common.mPlayer = null;
@@ -401,7 +401,7 @@ public class VoiceRecordBroadcastFragment extends Fragment {
             });
         } else if (controlState == 3) {
             controlState = 2;
-            btnPlay.setImageResource(R.drawable.azstack_play_icon);
+            btnPlay.setImageResource(R.drawable.chatsdk_play_icon);
             tvTime.setText(Utils.getCallTime(duration));
             if (timer != null) {
                 timer.cancel();
@@ -418,7 +418,7 @@ public class VoiceRecordBroadcastFragment extends Fragment {
             }
         } else if (controlState == 4) {
             controlState = 3;
-            btnPlay.setImageResource(R.drawable.azstack_stop_icon);
+            btnPlay.setImageResource(R.drawable.chatsdk_stop_icon);
             final long startTime = System.currentTimeMillis();
             timer = new Timer();
             playTask = new TimerTask() {

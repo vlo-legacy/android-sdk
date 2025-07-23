@@ -20,7 +20,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /**
- * Created by VuVan on 13/04/2016.
+ * Created by Zaider
  */
 public class JoinRoom extends ProcessorBase {
     @Override

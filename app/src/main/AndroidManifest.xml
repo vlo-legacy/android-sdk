@@ -100,42 +100,42 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light"
+            android:theme="@style/ChatSdkTheme.Light"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name="com.chatsdk.activity.ChatGroupActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light"
+            android:theme="@style/ChatSdkTheme.Light"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name="com.chatsdk.activity.CallFromActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:launchMode="singleInstance"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.CallToActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:launchMode="singleInstance"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.CallOutSentActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.CallOutWRTCActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.CallInWRTCActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.ViewPagerPhotoActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
@@ -150,34 +150,34 @@
             android:name="com.chatsdk.activity.ConversationActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.GroupListActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.GroupInfoActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.SendLocationActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.ShowLocationActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.ForwardActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.FileExplorerActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light"
+            android:theme="@style/ChatSdkTheme.Light"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name="com.chatsdk.activity.GunDrawActivity"
@@ -186,43 +186,43 @@
         <activity
             android:name="com.chatsdk.activity.GunGGalleryActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.GunGDirectoryActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.SelectContactPageActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.StickerDetailActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.StickerListActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.PublicGroupListActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.RecentDetailActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <activity
             android:name="com.chatsdk.activity.RecentActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
 
         <activity
             android:name="com.chatsdk.activity.TestCallInActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AzStackTheme.Light" />
+            android:theme="@style/ChatSdkTheme.Light" />
         <!-- ChatSDK activities-->
 
         <!-- [START gcm_receiver] -->
@@ -248,7 +248,7 @@
             </intent-filter>
         </service>
         <service
-            android:name="com.chatsdk.AzStackInstanceIDListenerService"
+            android:name="com.chatsdk.ChatSdkInstanceIDListenerService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.android.gms.iid.InstanceID" />

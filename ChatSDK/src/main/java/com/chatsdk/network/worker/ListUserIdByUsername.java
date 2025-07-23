@@ -1,6 +1,6 @@
 package com.chatsdk.network.worker;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.AppUserManager;
 import com.chatsdk.business.SendPacketBusiness;
 import com.chatsdk.business.UserManager;
@@ -8,7 +8,7 @@ import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.GroupUtils;
 import com.chatsdk.database.model.AzContact;
-import com.chatsdk.listener.AzStackGroupListener;
+import com.chatsdk.listener.ChatSdkGroupListener;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.service.NotifyService;
 
@@ -37,11 +37,11 @@ public class ListUserIdByUsername extends ProcessorBase {
                 JSONObject jsonObject = jsonArray.getJSONObject(i);
                 final int result = jsonObject.optInt("r", 0);
                 final int userId = jsonObject.optInt("userId", 0);
-                final String azStackUserId = jsonObject.getString("username");
+                final String chatSdkUserId = jsonObject.getString("username");
 
                 if (result == 0) {
                     if (purpose == Constant.GET_USER_INFO_TO_LIST_CONTACT) {
-                        AzContact contactDb = AppUserManager.getInstance().get(azStackUserId);
+                        AzContact contactDb = AppUserManager.getInstance().get(chatSdkUserId);
                         if (contactDb != null) {
                             contactDb.setUserId(userId);
                             contacts.add(contactDb);
@@ -51,18 +51,18 @@ public class ListUserIdByUsername extends ProcessorBase {
                         if (contactDb == null) {
                             contactDb = new AzContact();
                             contactDb.setUserId(userId);
-                            contactDb.setAzStackUserId(azStackUserId);
+                            contactDb.setChatSdkUserId(chatSdkUserId);
                             Common.userDb.insertContact(contactDb);
                         } else {
-                            contactDb.setAzStackUserId(azStackUserId);
+                            contactDb.setChatSdkUserId(chatSdkUserId);
                             Common.userDb.updateContact(contactDb);
                         }
                         UserManager.getInstance().addContact(contactDb);
 
-                        List<String> azStackUserIds = new ArrayList<>();
-                        azStackUserIds.add(azStackUserId);
+                        List<String> chatSdkUserIds = new ArrayList<>();
+                        chatSdkUserIds.add(chatSdkUserId);
                         UserManager.getInstance().addContactNeedGetInfo(contactDb);
-                        AzStackClient.getInstance().getUserListener().getUserInfo(azStackUserIds, purpose);
+                        ChatSdkClient.getInstance().getUserListener().getUserInfo(chatSdkUserIds, purpose);
                     }
                 }
 
@@ -84,7 +84,7 @@ public class ListUserIdByUsername extends ProcessorBase {
                         if (GroupUtils.lstUserIds.size() >= 2) {
                             SendPacketBusiness.sendMakeChatGroup(GroupUtils.groupName, GroupUtils.lstUserIds);
                         } else {
-                            AzStackGroupListener groupListener = AzStackClient.getInstance().getGroupListener();
+                            ChatSdkGroupListener groupListener = ChatSdkClient.getInstance().getGroupListener();
                             if (groupListener != null) {
                                 groupListener.onCreateOrAddUsersToGroupError(Constant.CREATE_GROUP_USERID_NOT_ENOUGH);
                             }
@@ -96,7 +96,7 @@ public class ListUserIdByUsername extends ProcessorBase {
                     if (GroupUtils.lstUserIds.size() >= 1) {
                         SendPacketBusiness.sendInviteChatGroup(GroupUtils.groupId, GroupUtils.lstUserIds);
                     } else {
-                        AzStackGroupListener groupListener = AzStackClient.getInstance().getGroupListener();
+                        ChatSdkGroupListener groupListener = ChatSdkClient.getInstance().getGroupListener();
                         if (groupListener != null) {
                             groupListener.onCreateOrAddUsersToGroupError(Constant.INVITE_GROUP_NO_USERID);
                         }

@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.DateTimeUtils;
@@ -88,8 +88,8 @@ public class ReportMessageSent extends ProcessorBase {
             }
             NotifyService.notifyMessageSent(r, msgId, fromUserId, state, imMessage);
 
-            if (AzStackClient.getInstance().getAzStackReportSentMessageListener() != null && conversation != null)
-                AzStackClient.getInstance().getAzStackReportSentMessageListener().onUpdateState(msgId, conversation.getId(), Constant.MESSAGE_SENT);
+            if (ChatSdkClient.getInstance().getChatSdkReportSentMessageListener() != null && conversation != null)
+                ChatSdkClient.getInstance().getChatSdkReportSentMessageListener().onUpdateState(msgId, conversation.getId(), Constant.MESSAGE_SENT);
         }
     }
 }

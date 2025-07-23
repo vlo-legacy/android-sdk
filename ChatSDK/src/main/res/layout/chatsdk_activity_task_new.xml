@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/chatsdk_white"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/chatsdk_margin_xnormal">
+
+        <com.chatsdk.view.CusTextViewRegular
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/chatsdk_title"
+            android:textColor="@color/chatsdk_text_help" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/chatsdk_title_sum"
+            android:textColor="@color/chatsdk_text_color"
+            android:textSize="@dimen/chatsdk_text_content" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chatsdk_dilivery_size"
+            android:layout_marginTop="@dimen/chatsdk_margin_normal"
+            android:visibility="gone"
+            android:background="@drawable/emma_dilivery" />
+
+        <com.chatsdk.view.CusTextViewRegular
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/chatsdk_margin_xnormal"
+            android:text="@string/chatsdk_assign"
+            android:textColor="@color/chatsdk_text_help" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_assign"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/chatsdk_assign_sum"
+            android:textColor="@color/chatsdk_text_color"
+            android:textSize="@dimen/chatsdk_text_content" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chatsdk_dilivery_size"
+            android:layout_marginTop="@dimen/chatsdk_margin_normal"
+            android:visibility="gone"
+            android:background="@drawable/emma_dilivery" />
+
+        <com.chatsdk.view.CusTextViewRegular
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/chatsdk_margin_xnormal"
+            android:text="@string/chatsdk_schedule"
+            android:textColor="@color/chatsdk_text_help" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <RelativeLayout
+                android:id="@+id/btn_schedule_from"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/im_add_schedule_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/chatsdk_task_add_schedule" />
+
+                <com.chatsdk.view.CusTextViewRegular
+                    android:id="@+id/tv_from_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@id/im_add_schedule_1"
+                    android:hint="@string/chatsdk_schedule_from"
+                    android:textColor="@color/chatsdk_text_color"
+                    android:textSize="@dimen/chatsdk_text_content" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/btn_schedule_to"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/im_add_schedule_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/chatsdk_task_add_schedule" />
+
+                <com.chatsdk.view.CusTextViewRegular
+                    android:id="@+id/tv_to_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@id/im_add_schedule_2"
+                    android:hint="@string/chatsdk_schedule_to"
+                    android:textColor="@color/chatsdk_text_color"
+                    android:textSize="@dimen/chatsdk_text_content" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chatsdk_dilivery_size"
+            android:layout_marginTop="@dimen/chatsdk_margin_normal"
+            android:visibility="gone"
+            android:background="@drawable/emma_dilivery" />
+
+        <com.chatsdk.view.CusTextViewRegular
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/chatsdk_margin_xnormal"
+            android:text="@string/chatsdk_description"
+            android:textColor="@color/chatsdk_text_help" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/et_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/chatsdk_description_sum"
+            android:textColor="@color/chatsdk_text_color"
+            android:textSize="@dimen/chatsdk_text_content" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chatsdk_dilivery_size"
+            android:layout_marginTop="@dimen/chatsdk_margin_normal"
+            android:visibility="gone"
+            android:background="@drawable/emma_dilivery" />
+
+        <com.chatsdk.view.CusTextViewRegular
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/chatsdk_margin_xnormal"
+            android:text="@string/chatsdk_attach_file"
+            android:textColor="@color/chatsdk_text_help" />
+
+        <com.chatsdk.view.ExpandableHeightGridView
+            android:id="@+id/gv_attach"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/chatsdk_margin_normal"
+            android:numColumns="2" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical|right"
+            android:layout_marginTop="@dimen/chatsdk_margin_larger"
+            android:orientation="horizontal">
+            <com.chatsdk.view.CusTextViewRegular
+                android:id="@+id/tv_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                android:layout_marginRight="@dimen/chatsdk_margin_xnormal"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_content"
+                android:text="@string/chatsdk_cancel"/>
+            <com.chatsdk.view.CusTextViewRegular
+                android:id="@+id/tv_ok"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                android:layout_marginLeft="@dimen/chatsdk_margin_xnormal"
+                android:textColor="@color/chatsdk_text_color"
+                android:textSize="@dimen/chatsdk_text_content"
+                android:text="@string/chatsdk_ok"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

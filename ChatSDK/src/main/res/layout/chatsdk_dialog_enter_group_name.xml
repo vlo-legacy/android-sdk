@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    android:id="@+id/v_form"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/v_dialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/chatsdk_background_popupmenu"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/chatsdk_transparent"/>
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/chatsdk_margin_normal"
+            android:layout_marginRight="@dimen/chatsdk_margin_normal"
+            android:layout_marginTop="@dimen/chatsdk_margin_normal"
+            android:text="@string/chatsdk_create_group"
+            android:textColor="@color/chatsdk_text_color"
+            android:textSize="@dimen/chatsdk_text_content"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/et_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/chatsdk_margin_normal"
+            android:layout_marginRight="@dimen/chatsdk_margin_normal"
+            android:background="@color/chatsdk_transparent"
+            android:gravity="bottom"
+            android:hint="@string/chatsdk_enter_group_name"
+            android:inputType="textCapSentences"
+            android:lines="1"
+            android:maxLength="32"
+            android:minHeight="@dimen/chatsdk_row_dialog_size"
+            android:textColor="@color/chatsdk_text_color"
+            android:textSize="@dimen/chatsdk_text_content"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginTop="3dp"
+            android:background="@color/chatsdk_app_color"/>
+
+        <TextView
+            android:id="@+id/tv_help"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/chatsdk_margin_normal"
+            android:layout_marginRight="@dimen/chatsdk_margin_normal"
+            android:layout_marginTop="@dimen/chatsdk_margin_normal"
+            android:gravity="left"
+            android:text="@string/chatsdk_help_name"
+            android:textColor="@color/chatsdk_text_sum"
+            android:textSize="@dimen/chatsdk_text_sum"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chatsdk_row_dialog_size"
+            android:gravity="center_vertical|right"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_negative"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/chatsdk_btn_transparent_selector"
+                android:gravity="center"
+                android:padding="5dp"
+                android:textAllCaps="true"
+                android:textColor="@color/chatsdk_text_button_dialog"
+                android:textSize="@dimen/chatsdk_text_content"/>
+
+            <TextView
+                android:id="@+id/btn_positive"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginRight="30dp"
+                android:background="@drawable/chatsdk_btn_transparent_selector"
+                android:gravity="center"
+                android:textAllCaps="true"
+                android:textColor="@color/chatsdk_text_button_dialog"
+                android:textSize="@dimen/chatsdk_text_content"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

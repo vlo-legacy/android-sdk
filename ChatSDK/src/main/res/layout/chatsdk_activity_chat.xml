@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <!--android:background="@drawable/chatsdk_bg_chat"-->
+    <com.chatsdk.view.chat.CusRelativeLayout
+        android:id="@+id/root_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/im_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <com.chatsdk.view.CusListView
+            android:id="@+id/lv_message"
+            style="@style/ChatSdk_CustomListView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentTop="true"
+            android:background="@color/chatsdk_transparent"
+            android:cacheColorHint="@color/chatsdk_transparent"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:fadeScrollbars="false"
+            android:fadingEdge="none"
+            android:fastScrollEnabled="false"
+            android:listSelector="@color/chatsdk_transparent"
+            android:paddingBottom="60dp"
+            android:paddingTop="10dp"
+            android:scrollbarStyle="insideOverlay"
+            android:scrollingCache="false"
+            android:smoothScrollbar="true"
+            android:transcriptMode="alwaysScroll" />
+
+        <com.chatsdk.view.CusTextViewRegular
+            android:id="@+id/tv_no_messages"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="@string/chatsdk_no_chat_here"
+            android:textColor="@color/chatsdk_text_help"
+            android:textSize="@dimen/chatsdk_text_larger2"
+            android:textStyle="normal"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/v_connect"
+            layout="@layout/chatsdk_no_connection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/v_new_msg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentRight="true"
+            android:layout_marginBottom="100dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/chatsdk_chat_new_msg"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="5dp"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/chatsdk_new_msg"
+                android:textColor="#ffffff"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:src="@drawable/chatsdk_chat_ic_newmessage" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/v_fade"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#88000000"
+            android:visibility="gone" />
+
+        <com.chatsdk.view.chat.CusKeyboardWidget xmlns:my="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/drawer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            my:chatsdk_animateOnClick="true"
+            my:chatsdk_content="@+id/content"
+            my:chatsdk_direction="bottomToTop"
+            my:chatsdk_handle="@+id/handle">
+
+            <include
+                android:id="@id/content"
+                layout="@layout/chatsdk_view_chat_more"
+                android:background="#fff0f2f4" />
+
+            <include
+                android:id="@id/handle"
+                layout="@layout/chatsdk_view_chat_bar" />
+        </com.chatsdk.view.chat.CusKeyboardWidget>
+
+        <View
+            android:id="@+id/v_dim_chat_voice"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#88000000"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/v_loading"
+            layout="@layout/chatsdk_loading_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible" />
+
+
+    </com.chatsdk.view.chat.CusRelativeLayout>
+
+</LinearLayout>

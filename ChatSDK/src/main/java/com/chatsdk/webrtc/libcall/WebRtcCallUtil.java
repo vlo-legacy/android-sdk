@@ -36,7 +36,7 @@ import org.webrtc.VideoTrack;
 import java.util.LinkedList;
 
 /**
- * Created by daungochuy on 2/23/16.
+ * Created by Zaider
  */
 public class WebRtcCallUtil {
     public static WebRTCCallInfo webRTCCallInfo;

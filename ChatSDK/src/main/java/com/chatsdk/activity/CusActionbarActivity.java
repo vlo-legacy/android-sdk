@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.WindowManager;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.AzUI;
 import com.chatsdk.R;
 import com.chatsdk.common.CallBack;
@@ -37,8 +37,8 @@ public class CusActionbarActivity extends AppCompatActivity implements OnClickLi
         }
 
         //check connect chatsdkclient
-        if (AzStackClient.getInstance() != null)
-            AzStackClient.getInstance().connectIfDiconnect();
+        if (ChatSdkClient.getInstance() != null)
+            ChatSdkClient.getInstance().connectIfDiconnect();
     }
 
     @Override
@@ -91,7 +91,7 @@ public class CusActionbarActivity extends AppCompatActivity implements OnClickLi
     protected void showProgressDialog(String str) {
         try {
             progressDialogFragment = ProgressDialogFragment.newInstance(null, str);
-            progressDialogFragment.show(getSupportFragmentManager(), AzStackClient.getInstance().getAppName());
+            progressDialogFragment.show(getSupportFragmentManager(), ChatSdkClient.getInstance().getAppName());
         } catch (Exception e) {
             e.printStackTrace();
         }

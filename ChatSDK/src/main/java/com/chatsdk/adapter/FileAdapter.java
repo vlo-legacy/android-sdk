@@ -52,7 +52,7 @@ public class FileAdapter extends BaseAdapter {
 	@Override
 	public View getView(int position, View convertView, ViewGroup viewGroup) {
 		ViewHolder holder;
-		convertView = mInflater.inflate(R.layout.azstack_row_cusfile, null);
+		convertView = mInflater.inflate(R.layout.chatsdk_row_cusfile, null);
 		holder = new ViewHolder();
 		holder.tvFileName = (TextView) convertView.findViewById(R.id.tv_file_name);
 		holder.tvFileSum = (TextView) convertView.findViewById(R.id.tv_file_sum);
@@ -73,15 +73,15 @@ public class FileAdapter extends BaseAdapter {
 
 		switch (cusFile.getType()) {
 		case CusFile.TYPE_BACK: {
-			holder.imFileType.setImageResource(R.drawable.azstack_type_back);
+			holder.imFileType.setImageResource(R.drawable.chatsdk_type_back);
 		}
 			break;
 		case CusFile.TYPE_DIRECTORY: {
-			holder.imFileType.setImageResource(R.drawable.azstack_type_folder);
+			holder.imFileType.setImageResource(R.drawable.chatsdk_type_folder);
 		}
 			break;
 		case CusFile.TYPE_DOCUMENT: {
-			holder.imFileType.setImageResource(R.drawable.azstack_type_document);
+			holder.imFileType.setImageResource(R.drawable.chatsdk_type_document);
 		}
 			break;
 		case CusFile.TYPE_IMAGE: {
@@ -92,19 +92,19 @@ public class FileAdapter extends BaseAdapter {
 		}
 			break;
 		case CusFile.TYPE_VIDEO: {
-			holder.imFileType.setImageResource(R.drawable.azstack_type_image);
+			holder.imFileType.setImageResource(R.drawable.chatsdk_type_image);
 		}
 			break;
 		case CusFile.TYPE_MEDIA: {
-			holder.imFileType.setImageResource(R.drawable.azstack_type_audio);
+			holder.imFileType.setImageResource(R.drawable.chatsdk_type_audio);
 		}
 			break;
 		case CusFile.TYPE_ZIP: {
-			holder.imFileType.setImageResource(R.drawable.azstack_type_zip);
+			holder.imFileType.setImageResource(R.drawable.chatsdk_type_zip);
 		}
 			break;
 		default: {
-			holder.imFileType.setImageResource(R.drawable.azstack_type_other);
+			holder.imFileType.setImageResource(R.drawable.chatsdk_type_other);
 		}
 			break;
 		}

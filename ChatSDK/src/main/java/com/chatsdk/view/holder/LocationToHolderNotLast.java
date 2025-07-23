@@ -29,7 +29,7 @@ public class LocationToHolderNotLast extends BaseHolder {
     public LocationToHolderNotLast(Context context, LayoutInflater inflater) {
         mContext = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_location_to, null);
+            view = inflater.inflate(R.layout.chatsdk_row_location_to, null);
         } else if (AzOptions.CODE_TYPE == 1) {
             view = inflater.inflate(R.layout.emma_row_location_to, null);
             imvBroadcast = (ImageView) view.findViewById(R.id.imv_broadcast);

@@ -54,10 +54,10 @@ import android.widget.RelativeLayout.LayoutParams;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackContact;
-import com.chatsdk.AzStackConversation;
-import com.chatsdk.AzStackMessage;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkContact;
+import com.chatsdk.ChatSdkConversation;
+import com.chatsdk.ChatSdkMessage;
 import com.chatsdk.R;
 import com.chatsdk.activity.CallFromActivity;
 import com.chatsdk.activity.ChatActivity;
@@ -83,7 +83,7 @@ import com.chatsdk.database.model.ObjectMessage;
 import com.chatsdk.extralibs.gallery.GunGBitmapMemCacheManager;
 import com.chatsdk.extralibs.gallery.GunGBitmapWorkerTask;
 import com.chatsdk.extralibs.gallery.GunGPhoto;
-import com.chatsdk.listener.AzStackUserListener;
+import com.chatsdk.listener.ChatSdkUserListener;
 import com.chatsdk.network.connect.ConnectionManager;
 import com.chatsdk.network.connect.PacketSenderThread;
 import com.chatsdk.network.connect.SlaveIoHandler;
@@ -131,7 +131,7 @@ import java.util.regex.Pattern;
 
 public class Utils {
     public static void log(String msg) {
-        Log.e("AZSTACK", msg);
+        Log.e("CHATSDK", msg);
     }
 
     public static boolean contains(int[] arr, int item) {
@@ -870,7 +870,7 @@ public class Utils {
         if (Environment.getExternalStorageState().equals(android.os.Environment.MEDIA_MOUNTED)) {
             String appName = context.getApplicationInfo().loadLabel(context.getPackageManager()).toString();
             if (appName == null || appName.isEmpty()) {
-                appName = AzStackClient.getInstance().getAppName();
+                appName = ChatSdkClient.getInstance().getAppName();
             }
             picDir = new File(Environment.getExternalStorageDirectory(), appName);
             if (!picDir.exists()) {
@@ -1041,18 +1041,22 @@ public class Utils {
     public static void reportMessage(Context context, String message) {
         Toast toast = Toast.makeText(context, message, Toast.LENGTH_LONG);
         toast.setGravity(Gravity.CENTER, 0, 0);
-        TextView v = (TextView) toast.getView().findViewById(android.R.id.message);
-        if (v != null)
-            v.setGravity(Gravity.CENTER);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            TextView v = (TextView) toast.getView().findViewById(android.R.id.message);
+            if (v != null)
+                v.setGravity(Gravity.CENTER);
+        }
         toast.show();
     }
 
     public static void reportMessage(Context context, String message, int time) {
         Toast toast = Toast.makeText(context, message, time);
         toast.setGravity(Gravity.CENTER, 0, 0);
-        TextView v = (TextView) toast.getView().findViewById(android.R.id.message);
-        if (v != null)
-            v.setGravity(Gravity.CENTER);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            TextView v = (TextView) toast.getView().findViewById(android.R.id.message);
+            if (v != null)
+                v.setGravity(Gravity.CENTER);
+        }
         toast.show();
     }
 
@@ -1124,7 +1128,7 @@ public class Utils {
 
     public static Intent getCallIntent(Context context, String chatsdkUserId, String fullname, String avatar) {
         Intent intent = new Intent(context, CallFromActivity.class);
-        intent.putExtra("azStackUserId", chatsdkUserId);
+        intent.putExtra("chatSdkUserId", chatsdkUserId);
         intent.putExtra("name", fullname);
         intent.putExtra("avatar", avatar);
         intent.putExtra("mediaType", 1);
@@ -1142,7 +1146,7 @@ public class Utils {
         // get user info from ChatSDK user id
         Packet packet2 = new Packet(ServiceType.LIST_USERINFO_BY_USERID);
         packet2.setField("purpose", Constant.GET_USER_INFO_HAVE_MSG);
-        packet2.setField("appId", AzStackClient.getAppId());
+        packet2.setField("appId", ChatSdkClient.getAppId());
         JSONArray jsonArray = new JSONArray();
         jsonArray.put(userId);
         packet2.setField("userIdList", jsonArray);
@@ -1158,7 +1162,7 @@ public class Utils {
      * @return
      */
     public static boolean isStickerExists(int catId) {
-        File file = new File(new File(new File(Environment.getExternalStorageDirectory(), AzStackClient.getInstance().getAppName()),
+        File file = new File(new File(new File(Environment.getExternalStorageDirectory(), ChatSdkClient.getInstance().getAppName()),
                 Constant.STICKER), String.valueOf(catId));
         if (file.exists()) {
             return true;
@@ -1774,15 +1778,15 @@ public class Utils {
     // public static void displayAvatar(ImageView imAvatar, String avatar) {
     // DisplayImageOptions options = new
     // DisplayImageOptions.Builder().cacheInMemory(true).cacheOnDisk(true)
-    // .showImageOnLoading(R.drawable.azstack_avatar_default)
-    // .showImageForEmptyUri(R.drawable.azstack_avatar_default)
-    // .showImageOnFail(R.drawable.azstack_avatar_default).resetViewBeforeLoading(false).build();
+    // .showImageOnLoading(R.drawable.chatsdk_avatar_default)
+    // .showImageForEmptyUri(R.drawable.chatsdk_avatar_default)
+    // .showImageOnFail(R.drawable.chatsdk_avatar_default).resetViewBeforeLoading(false).build();
     // Common.imageLoader.displayImage(avatar, imAvatar, options);
     // }
     public static void displayPhotoChat(Context context, String photo, ImageView avatar) {
         DisplayImageOptions options = new DisplayImageOptions.Builder().cacheInMemory(true).cacheOnDisk(true)
-                .resetViewBeforeLoading(true).showImageOnLoading(R.drawable.azstack_photo_loading).showImageForEmptyUri(R.drawable.azstack_photo_loading)
-                .showImageOnFail(R.drawable.azstack_photo_loading).resetViewBeforeLoading(true).build();
+                .resetViewBeforeLoading(true).showImageOnLoading(R.drawable.chatsdk_photo_loading).showImageForEmptyUri(R.drawable.chatsdk_photo_loading)
+                .showImageOnFail(R.drawable.chatsdk_photo_loading).resetViewBeforeLoading(true).build();
         ImageLoader.getInstance().displayImage(photo, avatar, options);
     }
 
@@ -1928,8 +1932,8 @@ public class Utils {
 
     public static void displaySmallImageExplorer(Context context, String path, ImageView avatar) {
         DisplayImageOptions options = new DisplayImageOptions.Builder().cacheInMemory(true).cacheOnDisk(true)
-                .showImageOnLoading(R.drawable.azstack_ic_file_jpg).showImageForEmptyUri(R.drawable.azstack_ic_file_jpg)
-                .showImageOnFail(R.drawable.azstack_ic_file_jpg).resetViewBeforeLoading(true).build();
+                .showImageOnLoading(R.drawable.chatsdk_ic_file_jpg).showImageForEmptyUri(R.drawable.chatsdk_ic_file_jpg)
+                .showImageOnFail(R.drawable.chatsdk_ic_file_jpg).resetViewBeforeLoading(true).build();
         ImageLoader.getInstance().displayImage(path, avatar, options);
     }
 
@@ -2280,20 +2284,20 @@ public class Utils {
 
     public static List<AzContact> getListContactFromApp() {
         List<AzContact> contacts = new ArrayList<AzContact>();
-        AzStackClient azStackClient = AzStackClient.getInstance();
-        if (azStackClient != null) {
-            AzStackUserListener userListener = azStackClient.getUserListener();
+        ChatSdkClient chatSdkClient = ChatSdkClient.getInstance();
+        if (chatSdkClient != null) {
+            ChatSdkUserListener userListener = chatSdkClient.getUserListener();
             if (userListener != null) {
-                JSONArray jsonRawContacts = AzStackClient.getInstance().getUserListener().getListFriend();
+                JSONArray jsonRawContacts = ChatSdkClient.getInstance().getUserListener().getListFriend();
                 try {
                     for (int i = 0; i < jsonRawContacts.length(); i++) {
                         JSONObject jsonObject = jsonRawContacts.getJSONObject(i);
                         String name = jsonObject.getString("name");
-                        String azStackUserId = jsonObject.getString("azStackUserId");
+                        String chatSdkUserId = jsonObject.getString("chatSdkUserId");
                         String avatar = jsonObject.optString("avatar");
                         long lastVisitDate = jsonObject.optLong("lastVisitDate");
                         AzContact azContact = new AzContact();
-                        azContact.setAzStackUserId(azStackUserId);
+                        azContact.setChatSdkUserId(chatSdkUserId);
                         azContact.setName(name);
                         azContact.setAvatar(avatar);
                         azContact.setLastVisitDate(lastVisitDate);
@@ -2392,88 +2396,88 @@ public class Utils {
                 slaveIoHandler.setNeedReconnect(false);
             }
             ConnectionManager.slaveClient.disconnect();
-            AzStackClient.getInstance().getConnectListener().onConnectionDisconnected(AzStackClient.getInstance());
+            ChatSdkClient.getInstance().getConnectListener().onConnectionDisconnected(ChatSdkClient.getInstance());
         }
 
-        AzStackClient.getInstance().setConnected(false);
-        AzStackClient.getInstance().setAuthenticated(false);
-        ConnectionManager.slaveAzStackServerPort = 0;
-        ConnectionManager.slaveAzStackServerIp = null;
+        ChatSdkClient.getInstance().setConnected(false);
+        ChatSdkClient.getInstance().setAuthenticated(false);
+        ConnectionManager.slaveChatSdkServerPort = 0;
+        ConnectionManager.slaveChatSdkServerIp = null;
         PacketSenderThread.getInstance().clearAll();
 
         clearData(Common.context);
     }
 
-    public static AzStackConversation gen(Conversation conversation) {
-        AzStackConversation azStackConversation = new AzStackConversation();
-        azStackConversation.setLastMessageState(conversation.getState());
-        azStackConversation.setId(conversation.getId());
-        azStackConversation.setGroupId(conversation.getUserId());
-        azStackConversation.setName(conversation.getName());
-        azStackConversation.setText(conversation.getText());
-        azStackConversation.setModified(conversation.getModified());
-        azStackConversation.setTotalUnreadMessage(conversation.getTotalUnread());
-        azStackConversation.setLastMessageState(conversation.getState());
-        azStackConversation.setLastMessageType(conversation.getType());
-        return azStackConversation;
+    public static ChatSdkConversation gen(Conversation conversation) {
+        ChatSdkConversation chatSdkConversation = new ChatSdkConversation();
+        chatSdkConversation.setLastMessageState(conversation.getState());
+        chatSdkConversation.setId(conversation.getId());
+        chatSdkConversation.setGroupId(conversation.getUserId());
+        chatSdkConversation.setName(conversation.getName());
+        chatSdkConversation.setText(conversation.getText());
+        chatSdkConversation.setModified(conversation.getModified());
+        chatSdkConversation.setTotalUnreadMessage(conversation.getTotalUnread());
+        chatSdkConversation.setLastMessageState(conversation.getState());
+        chatSdkConversation.setLastMessageType(conversation.getType());
+        return chatSdkConversation;
     }
 
-    public static AzStackMessage gen(IMMessage imMessage) {
-        AzStackMessage azStackMessage = new AzStackMessage();
-        azStackMessage.setText(imMessage.getText());
-        azStackMessage.setState(imMessage.getState());
-        azStackMessage.setId(imMessage.getMsgId());
-        azStackMessage.setRead(imMessage.getIsRead());
-        azStackMessage.setCreated(imMessage.getCreated());
-        azStackMessage.setConversationId(imMessage.getConversationId());
-        azStackMessage.setType(imMessage.getType());
-        azStackMessage.setStickerCatId(imMessage.getStickerCategory());
-        azStackMessage.setStickerName(imMessage.getStickerName());
-        azStackMessage.setFileUrl(imMessage.getFileUrl());
-        azStackMessage.setFilePath(imMessage.getPath());
-        azStackMessage.setFileSize(imMessage.getFileSize());
-        azStackMessage.setAudioDuration(imMessage.getDuration());
-        azStackMessage.setLocationLat(imMessage.getLatitude());
-        azStackMessage.setLocationLng(imMessage.getLongitude());
-        return azStackMessage;
+    public static ChatSdkMessage gen(IMMessage imMessage) {
+        ChatSdkMessage chatSdkMessage = new ChatSdkMessage();
+        chatSdkMessage.setText(imMessage.getText());
+        chatSdkMessage.setState(imMessage.getState());
+        chatSdkMessage.setId(imMessage.getMsgId());
+        chatSdkMessage.setRead(imMessage.getIsRead());
+        chatSdkMessage.setCreated(imMessage.getCreated());
+        chatSdkMessage.setConversationId(imMessage.getConversationId());
+        chatSdkMessage.setType(imMessage.getType());
+        chatSdkMessage.setStickerCatId(imMessage.getStickerCategory());
+        chatSdkMessage.setStickerName(imMessage.getStickerName());
+        chatSdkMessage.setFileUrl(imMessage.getFileUrl());
+        chatSdkMessage.setFilePath(imMessage.getPath());
+        chatSdkMessage.setFileSize(imMessage.getFileSize());
+        chatSdkMessage.setAudioDuration(imMessage.getDuration());
+        chatSdkMessage.setLocationLat(imMessage.getLatitude());
+        chatSdkMessage.setLocationLng(imMessage.getLongitude());
+        return chatSdkMessage;
     }
 
-    public static AzStackContact gen(AzContact azContact) {
-        AzStackContact azStackContact = new AzStackContact();
-        azStackContact.setAzStackUserId(azContact.getAzStackUserId());
-        azStackContact.setUserId(azContact.getUserId());
-        azStackContact.setName(azContact.getName());
-        azStackContact.setAvatar(azContact.getAvatar());
-        return azStackContact;
+    public static ChatSdkContact gen(AzContact azContact) {
+        ChatSdkContact chatSdkContact = new ChatSdkContact();
+        chatSdkContact.setChatSdkUserId(azContact.getChatSdkUserId());
+        chatSdkContact.setUserId(azContact.getUserId());
+        chatSdkContact.setName(azContact.getName());
+        chatSdkContact.setAvatar(azContact.getAvatar());
+        return chatSdkContact;
     }
 
     public static void sendObjectMessage(ObjectMessage objectMessage, int chatType) {
         int type = objectMessage.message.getType();
         if (type == Constant.TYPE_MESSAGE_SENT || type == Constant.TYPE_MESSAGE_SENT_L || type == Constant.TYPE_MESSAGE_INCOME || type == Constant.TYPE_MESSAGE_INCOME_L) {
             if (chatType == Constant.CHAT_TYPE_PRIVATE)
-                AzStackClient.getInstance().sendTextToUser(objectMessage.azStackUserId, objectMessage.message.getText(), objectMessage.message.getCreated());
+                ChatSdkClient.getInstance().sendTextToUser(objectMessage.chatSdkUserId, objectMessage.message.getText(), objectMessage.message.getCreated());
             else
-                AzStackClient.getInstance().sendTextToGroup(objectMessage.groupId, objectMessage.message.getText(), objectMessage.message.getCreated());
+                ChatSdkClient.getInstance().sendTextToGroup(objectMessage.groupId, objectMessage.message.getText(), objectMessage.message.getCreated());
         } else if (type == Constant.TYPE_STICKER_SENT || type == Constant.TYPE_STICKER_INCOME) {
             if (chatType == Constant.CHAT_TYPE_PRIVATE)
-                AzStackClient.getInstance().sendStickerToUser(objectMessage.azStackUserId, objectMessage.message.getStickerCatId(), objectMessage.message.getStickerName());
+                ChatSdkClient.getInstance().sendStickerToUser(objectMessage.chatSdkUserId, objectMessage.message.getStickerCatId(), objectMessage.message.getStickerName());
             else
-                AzStackClient.getInstance().sendStickerToGroup(objectMessage.groupId, objectMessage.message.getStickerCatId(), objectMessage.message.getStickerName());
+                ChatSdkClient.getInstance().sendStickerToGroup(objectMessage.groupId, objectMessage.message.getStickerCatId(), objectMessage.message.getStickerName());
         } else if (type == Constant.TYPE_PICTURE_INCOME || type == Constant.TYPE_PICTURE_SENT || type == Constant.TYPE_PICTURE_URL || type == Constant.TYPE_FILE_SENT || type == Constant.TYPE_FILE_INCOME) {
             if (chatType == Constant.CHAT_TYPE_PRIVATE)
-                AzStackClient.getInstance().sendFileToUser(objectMessage.azStackUserId, objectMessage.message.getText(), objectMessage.message.getFilePath());
+                ChatSdkClient.getInstance().sendFileToUser(objectMessage.chatSdkUserId, objectMessage.message.getText(), objectMessage.message.getFilePath());
             else
-                AzStackClient.getInstance().sendFileToGroup(objectMessage.groupId, objectMessage.message.getText(), objectMessage.message.getFilePath());
+                ChatSdkClient.getInstance().sendFileToGroup(objectMessage.groupId, objectMessage.message.getText(), objectMessage.message.getFilePath());
         } else if (type == Constant.TYPE_AUDIO_INCOME || type == Constant.TYPE_AUDIO_SENT || type == Constant.TYPE_AUDIO_URL) {
             if (chatType == Constant.CHAT_TYPE_PRIVATE)
-                AzStackClient.getInstance().sendAudioToUser(objectMessage.azStackUserId, objectMessage.message.getAudioDuration(), objectMessage.message.getFilePath());
+                ChatSdkClient.getInstance().sendAudioToUser(objectMessage.chatSdkUserId, objectMessage.message.getAudioDuration(), objectMessage.message.getFilePath());
             else
-                AzStackClient.getInstance().sendAudioToGroup(objectMessage.groupId, objectMessage.message.getAudioDuration(), objectMessage.message.getFilePath());
+                ChatSdkClient.getInstance().sendAudioToGroup(objectMessage.groupId, objectMessage.message.getAudioDuration(), objectMessage.message.getFilePath());
         } else if (type == Constant.TYPE_LOCATION_SENT || type == Constant.TYPE_LOCATION_INCOME) {
             if (chatType == Constant.CHAT_TYPE_PRIVATE)
-                AzStackClient.getInstance().sendLocationToUser(objectMessage.azStackUserId, objectMessage.message.getText(), objectMessage.message.getLocationLat(), objectMessage.message.getLocationLng());
+                ChatSdkClient.getInstance().sendLocationToUser(objectMessage.chatSdkUserId, objectMessage.message.getText(), objectMessage.message.getLocationLat(), objectMessage.message.getLocationLng());
             else
-                AzStackClient.getInstance().sendLocationToGroup(objectMessage.groupId, objectMessage.message.getText(), objectMessage.message.getLocationLat(), objectMessage.message.getLocationLng());
+                ChatSdkClient.getInstance().sendLocationToGroup(objectMessage.groupId, objectMessage.message.getText(), objectMessage.message.getLocationLat(), objectMessage.message.getLocationLng());
         }
     }
 

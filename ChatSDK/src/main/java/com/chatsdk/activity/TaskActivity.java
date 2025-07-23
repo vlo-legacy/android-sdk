@@ -8,7 +8,7 @@ import android.widget.RelativeLayout;
 import com.chatsdk.R;
 
 /**
- * Created by VuVan on 19/05/2016.
+ * Created by Zaider
  */
 public class TaskActivity extends CusActionbarActivity {
 

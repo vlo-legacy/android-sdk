@@ -16,7 +16,7 @@ import android.widget.AdapterView;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.activity.FileDetailActivity;
 import com.chatsdk.adapter.FileFolderAdapter;
@@ -41,7 +41,7 @@ import java.util.List;
 ;
 
 /**
- * Created by tantn on 21/01/2016.
+ * Created by Zaider
  */
 public class AzFileFragment extends MFragment implements CallBack, FilterFileAdapter.FilterFileAdapterListener {
     private static final String ACTION_GET_ALL_FILE = "get_all_file";
@@ -88,8 +88,8 @@ public class AzFileFragment extends MFragment implements CallBack, FilterFileAda
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
 
-        animationOpen = AnimationUtils.loadAnimation(getActivity(), R.anim.azstack_filter_file_open);
-        animationClose = AnimationUtils.loadAnimation(getActivity(), R.anim.azstack_filter_file_close);
+        animationOpen = AnimationUtils.loadAnimation(getActivity(), R.anim.chatsdk_filter_file_open);
+        animationClose = AnimationUtils.loadAnimation(getActivity(), R.anim.chatsdk_filter_file_close);
     }
 
     @Override
@@ -209,7 +209,7 @@ public class AzFileFragment extends MFragment implements CallBack, FilterFileAda
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_fragment_file, container, false);
+        View view = inflater.inflate(R.layout.chatsdk_fragment_file, container, false);
         lvFilter = (ListView) view.findViewById(R.id.lv_filter);
         lvFile = (ListView) view.findViewById(R.id.lv_file_all);
         tabChat = (TextView) view.findViewById(R.id.sp_chat);
@@ -375,7 +375,7 @@ public class AzFileFragment extends MFragment implements CallBack, FilterFileAda
                         isLoadMore = true;
                         vLoading.setVisibility(View.VISIBLE);
                         long lastUpdate = PrefUtils.getLong(Constant.PREF_OLDEST_LOADED_FILE, 0);
-                        AzStackClient.getInstance().getFilesByPage(lastUpdate);
+                        ChatSdkClient.getInstance().getFilesByPage(lastUpdate);
                     }
                 }
             }
@@ -720,7 +720,7 @@ public class AzFileFragment extends MFragment implements CallBack, FilterFileAda
     public void closeListFilter(final View mView) {
         positionTabSelected = -1;
         mView.clearAnimation();
-        Animation animationClose = AnimationUtils.loadAnimation(getActivity(), R.anim.azstack_filter_file_close);
+        Animation animationClose = AnimationUtils.loadAnimation(getActivity(), R.anim.chatsdk_filter_file_close);
         animationClose.setAnimationListener(new Animation.AnimationListener() {
 
             @Override

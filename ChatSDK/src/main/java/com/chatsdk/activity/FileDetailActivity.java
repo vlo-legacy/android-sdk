@@ -12,7 +12,7 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.business.AsyncTaskProgressManager;
 import com.chatsdk.business.DownloadFileFromServer;
@@ -54,7 +54,7 @@ public class FileDetailActivity extends CusActionbarActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_file_detail);
+        setContentView(R.layout.chatsdk_activity_file_detail);
 
         getSupportActionBar().setTitle(R.string.chatsdk_file_details);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -168,14 +168,14 @@ public class FileDetailActivity extends CusActionbarActivity {
             imAvatar.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    AzStackClient.getInstance().getUserListener().viewUserInfo(fromContact.getAzStackUserId());
+                    ChatSdkClient.getInstance().getUserListener().viewUserInfo(fromContact.getChatSdkUserId());
                 }
             });
 
             tvName.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    AzStackClient.getInstance().getUserListener().viewUserInfo(fromContact.getAzStackUserId());
+                    ChatSdkClient.getInstance().getUserListener().viewUserInfo(fromContact.getChatSdkUserId());
                 }
             });
 

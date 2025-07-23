@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:background="@drawable/chatsdk_btn_white_selector"
+                android:minHeight="75dp">
+
+    <ImageView
+        android:id="@+id/im_mini_cover"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="10dp"
+        android:contentDescription="@string/chatsdk_desc"
+        android:scaleType="fitCenter"
+        android:src="@drawable/chatsdk_sticker_emoticon"/>
+
+    <Button
+        android:id="@+id/btn_download"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="10dp"
+        android:background="@drawable/emma_cus_button_blue"
+        android:minHeight="30dp"
+        android:paddingLeft="5dp"
+        android:paddingRight="5dp"
+        android:text="@string/chatsdk_download"
+        android:textColor="@color/chatsdk_app_color"
+        android:textSize="@dimen/chatsdk_text_button_small"/>
+
+    <TextView
+        android:id="@+id/tv_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_toLeftOf="@id/btn_download"
+        android:layout_toRightOf="@id/im_mini_cover"
+        android:ellipsize="end"
+        android:lines="1"
+        android:scrollHorizontally="true"
+        android:textColor="@color/chatsdk_text_color"
+        android:textSize="@dimen/chatsdk_text_content"/>
+
+</RelativeLayout>

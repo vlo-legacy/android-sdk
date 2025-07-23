@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <style name="AzStack_CustomListView" parent="android:Theme">
-        <item name="android:scrollbarThumbVertical">@drawable/azstack_custom_scroll_bar</item>
+    <style name="ChatSdk_CustomListView" parent="android:Theme">
+        <item name="android:scrollbarThumbVertical">@drawable/chatsdk_custom_scroll_bar</item>
     </style>
 
-    <style name="AzStack_PopupWindowAnimation" parent="android:Animation">
-        <item name="android:windowEnterAnimation">@anim/azstack_slide_from_top</item>
-        <item name="android:windowExitAnimation">@anim/azstack_slide_from_bottom</item>
+    <style name="ChatSdk_PopupWindowAnimation" parent="android:Animation">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_slide_from_top</item>
+        <item name="android:windowExitAnimation">@anim/chatsdk_slide_from_bottom</item>
     </style>
 
-    <style name="AzStack_Theme.Dialog" parent="android:style/Theme.Translucent">
+    <style name="ChatSdk_Theme.Dialog" parent="android:style/Theme.Translucent">
         <item name="android:windowIsFloating">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -19,80 +19,80 @@
     </style>
 
     <!-- Style Progress bar in audio income -->
-    <style name="AzStack_CustomProgressBarVoiceIncome" parent="android:Widget.ProgressBar.Horizontal">
+    <style name="ChatSdk_CustomProgressBarVoiceIncome" parent="android:Widget.ProgressBar.Horizontal">
         <item name="android:indeterminateOnly">false</item>
-        <item name="android:progressDrawable">@drawable/azstack_drawable_progress_bar_audio_income
+        <item name="android:progressDrawable">@drawable/chatsdk_drawable_progress_bar_audio_income
         </item>
         <item name="android:minHeight">10dip</item>
         <item name="android:maxHeight">20dip</item>
     </style>
     <!-- Style Progress bar in audio sent -->
-    <style name="AzStack_CustomProgressBarVoiceSent" parent="android:Widget.ProgressBar.Horizontal">
+    <style name="ChatSdk_CustomProgressBarVoiceSent" parent="android:Widget.ProgressBar.Horizontal">
         <item name="android:indeterminateOnly">false</item>
-        <item name="android:progressDrawable">@drawable/azstack_drawable_progress_bar_audio_sent
+        <item name="android:progressDrawable">@drawable/chatsdk_drawable_progress_bar_audio_sent
         </item>
         <item name="android:minHeight">10dip</item>
         <item name="android:maxHeight">20dip</item>
     </style>
 
     <!-- Cac style cho popup window -->
-    <style name="AzStack_Animations" />
+    <style name="ChatSdk_Animations" />
 
     <!-- PopDownMenu -->
-    <style name="AzStack_Animations.PopDownMenu" />
+    <style name="ChatSdk_Animations.PopDownMenu" />
 
-    <style name="AzStack_Animations.PopDownMenu.Center">
-        <item name="android:windowEnterAnimation">@anim/azstack_grow_from_top</item>
-        <item name="android:windowExitAnimation">@anim/azstack_shrink_from_bottom</item>
+    <style name="ChatSdk_Animations.PopDownMenu.Center">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_grow_from_top</item>
+        <item name="android:windowExitAnimation">@anim/chatsdk_shrink_from_bottom</item>
     </style>
 
-    <style name="AzStack_Animations.PopDownMenu.Left">
-        <item name="android:windowEnterAnimation">@anim/azstack_grow_from_topleft_to_bottomright
+    <style name="ChatSdk_Animations.PopDownMenu.Left">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_grow_from_topleft_to_bottomright
         </item>
-        <item name="android:windowExitAnimation">@anim/azstack_shrink_from_bottomright_to_topleft
-        </item>
-    </style>
-
-    <style name="AzStack_Animations.PopDownMenu.Right">
-        <item name="android:windowEnterAnimation">@anim/azstack_grow_from_topright_to_bottomleft
-        </item>
-        <item name="android:windowExitAnimation">@anim/azstack_shrink_from_bottomleft_to_topright
+        <item name="android:windowExitAnimation">@anim/chatsdk_shrink_from_bottomright_to_topleft
         </item>
     </style>
 
-    <style name="AzStack_Animations.PopDownMenu.Reflect">
-        <item name="android:windowEnterAnimation">@anim/azstack_pump_top</item>
-        <item name="android:windowExitAnimation">@anim/azstack_disappear</item>
+    <style name="ChatSdk_Animations.PopDownMenu.Right">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_grow_from_topright_to_bottomleft
+        </item>
+        <item name="android:windowExitAnimation">@anim/chatsdk_shrink_from_bottomleft_to_topright
+        </item>
+    </style>
+
+    <style name="ChatSdk_Animations.PopDownMenu.Reflect">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_pump_top</item>
+        <item name="android:windowExitAnimation">@anim/chatsdk_disappear</item>
     </style>
 
     <!-- PopUpMenu -->
-    <style name="AzStack_Animations.PopUpMenu" />
+    <style name="ChatSdk_Animations.PopUpMenu" />
 
-    <style name="AzStack_Animations.PopUpMenu.Center">
-        <item name="android:windowEnterAnimation">@anim/azstack_grow_from_bottom</item>
-        <item name="android:windowExitAnimation">@anim/azstack_shrink_from_top</item>
+    <style name="ChatSdk_Animations.PopUpMenu.Center">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_grow_from_bottom</item>
+        <item name="android:windowExitAnimation">@anim/chatsdk_shrink_from_top</item>
     </style>
 
-    <style name="AzStack_Animations.PopUpMenu.Left">
-        <item name="android:windowEnterAnimation">@anim/azstack_grow_from_bottomleft_to_topright
+    <style name="ChatSdk_Animations.PopUpMenu.Left">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_grow_from_bottomleft_to_topright
         </item>
-        <item name="android:windowExitAnimation">@anim/azstack_shrink_from_topright_to_bottomleft
-        </item>
-    </style>
-
-    <style name="AzStack_Animations.PopUpMenu.Right">
-        <item name="android:windowEnterAnimation">@anim/azstack_grow_from_bottomright_to_topleft
-        </item>
-        <item name="android:windowExitAnimation">@anim/azstack_shrink_from_topleft_to_bottomright
+        <item name="android:windowExitAnimation">@anim/chatsdk_shrink_from_topright_to_bottomleft
         </item>
     </style>
 
-    <style name="AzStack_Animations.PopUpMenu.Reflect">
-        <item name="android:windowEnterAnimation">@anim/azstack_pump_bottom</item>
-        <item name="android:windowExitAnimation">@anim/azstack_disappear</item>
+    <style name="ChatSdk_Animations.PopUpMenu.Right">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_grow_from_bottomright_to_topleft
+        </item>
+        <item name="android:windowExitAnimation">@anim/chatsdk_shrink_from_topleft_to_bottomright
+        </item>
     </style>
 
-    <declare-styleable name="AzStack_SlidingMenu">
+    <style name="ChatSdk_Animations.PopUpMenu.Reflect">
+        <item name="android:windowEnterAnimation">@anim/chatsdk_pump_bottom</item>
+        <item name="android:windowExitAnimation">@anim/chatsdk_disappear</item>
+    </style>
+
+    <declare-styleable name="ChatSdk_SlidingMenu">
         <attr name="chatsdk_mode">
             <enum name="left" value="0" />
             <enum name="right" value="1" />
@@ -120,51 +120,51 @@
         <attr name="chatsdk_selectorDrawable" format="reference" />
     </declare-styleable>
 
-    <style name="AzStackTheme.Light" parent="Theme.AppCompat.Light">
+    <style name="ChatSdkTheme.Light" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="android:windowContentOverlay">@null</item>
-        <item name="android:actionBarStyle">@style/AzStackTheme.ActionBarStyle</item>
-        <item name="actionBarStyle">@style/AzStackTheme.ActionBarStyle</item>
-        <item name="android:homeAsUpIndicator">@drawable/azstack_navigate_back</item>
-        <item name="homeAsUpIndicator">@drawable/azstack_navigate_back</item>
-        <item name="android:searchViewStyle">@style/AzStackTheme.SearchViewStyle</item>
-        <item name="searchViewStyle">@style/AzStackTheme.SearchViewStyle</item>
+        <item name="android:actionBarStyle">@style/ChatSdkTheme.ActionBarStyle</item>
+        <item name="actionBarStyle">@style/ChatSdkTheme.ActionBarStyle</item>
+        <item name="android:homeAsUpIndicator">@drawable/chatsdk_navigate_back</item>
+        <item name="homeAsUpIndicator">@drawable/chatsdk_navigate_back</item>
+        <item name="android:searchViewStyle">@style/ChatSdkTheme.SearchViewStyle</item>
+        <item name="searchViewStyle">@style/ChatSdkTheme.SearchViewStyle</item>
     </style>
 
-    <style name="AzStackTheme.ActionBarStyle" parent="@style/Widget.AppCompat.ActionBar">
-        <item name="android:titleTextStyle">@style/AzStackTheme.ActionBar.TitleTextStyle</item>
-        <item name="titleTextStyle">@style/AzStackTheme.ActionBar.TitleTextStyle</item>
-        <item name="android:subtitleTextStyle">@style/AzStackTheme.ActionBar.SubTitleTextStyle
+    <style name="ChatSdkTheme.ActionBarStyle" parent="@style/Widget.AppCompat.ActionBar">
+        <item name="android:titleTextStyle">@style/ChatSdkTheme.ActionBar.TitleTextStyle</item>
+        <item name="titleTextStyle">@style/ChatSdkTheme.ActionBar.TitleTextStyle</item>
+        <item name="android:subtitleTextStyle">@style/ChatSdkTheme.ActionBar.SubTitleTextStyle
         </item>
-        <item name="subtitleTextStyle">@style/AzStackTheme.ActionBar.SubTitleTextStyle</item>
+        <item name="subtitleTextStyle">@style/ChatSdkTheme.ActionBar.SubTitleTextStyle</item>
     </style>
 
-    <style name="AzStackTheme.ActionBar.TitleTextStyle" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
+    <style name="ChatSdkTheme.ActionBar.TitleTextStyle" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
         <item name="android:textColor">@color/chatsdk_white</item>
     </style>
 
-    <style name="AzStackTheme.ActionBar.SubTitleTextStyle" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle">
+    <style name="ChatSdkTheme.ActionBar.SubTitleTextStyle" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle">
         <item name="android:textColor">@color/chatsdk_white</item>
     </style>
 
-    <style name="AzStackTheme.SearchViewStyle" parent="Widget.AppCompat.Light.SearchView">
-        <item name="android:closeIcon">@drawable/azstack_ic_action_close</item>
-        <item name="android:searchIcon">@drawable/azstack_ic_search_white</item>
-        <item name="closeIcon">@drawable/azstack_ic_action_close</item>
-        <item name="searchIcon">@drawable/azstack_ic_search_white</item>
+    <style name="ChatSdkTheme.SearchViewStyle" parent="Widget.AppCompat.Light.SearchView">
+        <item name="android:closeIcon">@drawable/chatsdk_ic_action_close</item>
+        <item name="android:searchIcon">@drawable/chatsdk_ic_search_white</item>
+        <item name="closeIcon">@drawable/chatsdk_ic_action_close</item>
+        <item name="searchIcon">@drawable/chatsdk_ic_search_white</item>
     </style>
 
-    <style name="AzStackTheme.Emma" parent="@style/Theme.AppCompat.Light">
+    <style name="ChatSdkTheme.Emma" parent="@style/Theme.AppCompat.Light">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="android:windowContentOverlay">@null</item>
-        <item name="android:actionBarStyle">@style/AzStackTheme.ActionBarStyle.Emma</item>
-        <item name="actionBarStyle">@style/AzStackTheme.ActionBarStyle.Emma</item>
+        <item name="android:actionBarStyle">@style/ChatSdkTheme.ActionBarStyle.Emma</item>
+        <item name="actionBarStyle">@style/ChatSdkTheme.ActionBarStyle.Emma</item>
         <item name="android:homeAsUpIndicator">@drawable/emma_back_dark</item>
         <item name="homeAsUpIndicator">@drawable/emma_back_dark</item>
-        <item name="android:searchViewStyle">@style/AzStackTheme.SearchViewStyle</item>
-        <item name="searchViewStyle">@style/AzStackTheme.SearchViewStyle</item>
+        <item name="android:searchViewStyle">@style/ChatSdkTheme.SearchViewStyle</item>
+        <item name="searchViewStyle">@style/ChatSdkTheme.SearchViewStyle</item>
         <item name="android:textColorPrimary">@color/chatsdk_text_color</item>
         <item name="android:actionMenuTextColor">@color/chatsdk_text_color</item>
         <item name="android:textColorSecondary">@color/chatsdk_text_color</item>
@@ -172,22 +172,22 @@
         <item name="android:textCursorDrawable">@null</item>
     </style>
 
-    <style name="AzStackTheme.ActionBarStyle.Emma" parent="@style/Widget.AppCompat.ActionBar">
+    <style name="ChatSdkTheme.ActionBarStyle.Emma" parent="@style/Widget.AppCompat.ActionBar">
         <item name="android:height">@dimen/emma_actionbar_height</item>
-        <item name="android:titleTextStyle">@style/AzStackTheme.ActionBar.TitleTextStyle.Emma</item>
-        <item name="titleTextStyle">@style/AzStackTheme.ActionBar.TitleTextStyle.Emma</item>
-        <item name="android:subtitleTextStyle">@style/AzStackTheme.ActionBar.SubTitleTextStyle.Emma
+        <item name="android:titleTextStyle">@style/ChatSdkTheme.ActionBar.TitleTextStyle.Emma</item>
+        <item name="titleTextStyle">@style/ChatSdkTheme.ActionBar.TitleTextStyle.Emma</item>
+        <item name="android:subtitleTextStyle">@style/ChatSdkTheme.ActionBar.SubTitleTextStyle.Emma
         </item>
-        <item name="subtitleTextStyle">@style/AzStackTheme.ActionBar.SubTitleTextStyle.Emma</item>
+        <item name="subtitleTextStyle">@style/ChatSdkTheme.ActionBar.SubTitleTextStyle.Emma</item>
         <item name="elevation">0dp</item>
     </style>
 
-    <style name="AzStackTheme.ActionBar.TitleTextStyle.Emma" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
+    <style name="ChatSdkTheme.ActionBar.TitleTextStyle.Emma" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Title">
         <item name="android:textColor">@color/chatsdk_text_color</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="AzStackTheme.ActionBar.SubTitleTextStyle.Emma" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle">
+    <style name="ChatSdkTheme.ActionBar.SubTitleTextStyle.Emma" parent="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle">
         <item name="android:textColor">@color/chatsdk_text_color</item>
         <item name="android:textSize">13sp</item>
     </style>

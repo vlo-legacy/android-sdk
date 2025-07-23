@@ -24,7 +24,7 @@
                 android:layout_width="@dimen/chatsdk_avatar_row_contact"
                 android:layout_height="@dimen/chatsdk_avatar_row_contact"
                 android:contentDescription="@string/chatsdk_desc"
-                android:src="@drawable/azstack_ic_male"/>
+                android:src="@drawable/chatsdk_ic_male"/>
         </FrameLayout>
 
         <TextView

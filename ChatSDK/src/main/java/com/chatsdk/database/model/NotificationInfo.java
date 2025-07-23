@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by tantn on 3/11/2016.
+ * Created by Zaider
  */
 public class NotificationInfo {
     public String title;

@@ -19,7 +19,7 @@ public class AzContact implements Parcelable {
     private int status;
     private int blockType;
     private long lastVisitDate;
-    private String azStackUserId;
+    private String chatSdkUserId;
 
     private String strLastVisitDate;
     private boolean isAdmin;
@@ -57,8 +57,8 @@ public class AzContact implements Parcelable {
         if (name == null) {
             name = "";
             //if name == null thi sent ban tin de cap nhat
-//            if(azStackUserId!=null && azStackUserId.length()>0)
-//            AzStackClient.getInstance().getUserListener().getUserInfo(azStackUserId, Constant.GET_USER_INFO_TO_CHAT);
+//            if(chatSdkUserId!=null && chatSdkUserId.length()>0)
+//            ChatSdkClient.getInstance().getUserListener().getUserInfo(chatSdkUserId, Constant.GET_USER_INFO_TO_CHAT);
         }
         return name;
     }
@@ -190,12 +190,12 @@ public class AzContact implements Parcelable {
         this.startTyping = startTyping;
     }
 
-    public String getAzStackUserId() {
-        return azStackUserId;
+    public String getChatSdkUserId() {
+        return chatSdkUserId;
     }
 
-    public void setAzStackUserId(String azStackUserId) {
-        this.azStackUserId = azStackUserId;
+    public void setChatSdkUserId(String chatSdkUserId) {
+        this.chatSdkUserId = chatSdkUserId;
     }
 
     public int describeContents() {
@@ -225,7 +225,7 @@ public class AzContact implements Parcelable {
         } else {
             isAdmin = false;
         }
-        azStackUserId = in.readString();
+        chatSdkUserId = in.readString();
         status = in.readInt();
     }
 
@@ -250,7 +250,7 @@ public class AzContact implements Parcelable {
         } else {
             dest.writeInt(0);
         }
-        dest.writeString(azStackUserId);
+        dest.writeString(chatSdkUserId);
         dest.writeInt(status);
     }
 

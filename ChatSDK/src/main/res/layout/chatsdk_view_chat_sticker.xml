@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/chatsdk_white"
+                android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/v_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_alignParentBottom="true">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.25dp"
+            android:background="@color/chatsdk_gray"/>
+
+        <ImageButton
+            android:id="@+id/btn_download"
+            android:layout_width="49.5dp"
+            android:layout_height="49.5dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="0.5dp"
+            android:background="@drawable/chatsdk_btn_white_selector"
+            android:src="@drawable/chatsdk_ic_download"/>
+
+        <View
+            android:id="@+id/v_line"
+            android:layout_width="0.25dp"
+            android:layout_height="match_parent"
+            android:layout_toLeftOf="@id/btn_download"
+            android:background="@color/chatsdk_gray"/>
+
+        <com.chatsdk.sephiroth.widget.HListView
+            android:id="@+id/lv_stickers"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="0.5dp"
+            android:layout_toLeftOf="@id/v_line"/>
+    </RelativeLayout>
+
+    <androidx.viewpager.widget.ViewPager
+        android:id="@+id/emoticons_pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/v_bottom"/>
+
+</RelativeLayout>

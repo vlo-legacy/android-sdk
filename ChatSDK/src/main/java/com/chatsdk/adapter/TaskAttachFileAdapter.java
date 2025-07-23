@@ -60,7 +60,7 @@ public class TaskAttachFileAdapter extends BaseAdapter {
         ViewHolder holder;
         if (convertView == null) {
             holder = new ViewHolder();
-            convertView = mInflater.inflate(R.layout.azstack_row_task_file_attach, null);
+            convertView = mInflater.inflate(R.layout.chatsdk_row_task_file_attach, null);
             holder.imPhoto = (ImageView) convertView.findViewById(R.id.im_photo);
             holder.tvName = (TextView) convertView.findViewById(R.id.tv_name);
             holder.imAddNew = (ImageView) convertView.findViewById(R.id.im_add_new);

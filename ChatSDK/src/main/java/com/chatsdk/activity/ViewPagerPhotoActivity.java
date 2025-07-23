@@ -14,7 +14,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.adapter.ViewPagerAdapter;
 import com.chatsdk.common.CallBack;
@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by VuVan on 05/05/2016.
+ * Created by Zaider
  */
 public class ViewPagerPhotoActivity extends CusActionbarActivity implements CallBack {
     private CusViewPager viewPagerPhoto;
@@ -50,7 +50,7 @@ public class ViewPagerPhotoActivity extends CusActionbarActivity implements Call
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_activity_view_pager_photo);
+        setContentView(R.layout.chatsdk_activity_view_pager_photo);
 
         Intent intent = getIntent();
 
@@ -237,7 +237,7 @@ public class ViewPagerPhotoActivity extends CusActionbarActivity implements Call
     public static void doneDownloadFile(Context context, String filepath, String localPath) {
         Utils.reportMessage(
                 context,
-                context.getString(R.string.chatsdk_done_download, AzStackClient.getInstance().getAppName() + "/"
+                context.getString(R.string.chatsdk_done_download, ChatSdkClient.getInstance().getAppName() + "/"
                         + Constant.PICTURES));
         Utils.scanMedia(localPath, context);
     }

@@ -22,7 +22,7 @@ import android.widget.AdapterView.OnItemLongClickListener;
 import android.widget.ListView;
 
 import com.chatsdk.AzOptions;
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.R;
 import com.chatsdk.activity.ChatActivity;
 import com.chatsdk.activity.ChatGroupActivity;
@@ -94,7 +94,7 @@ public class AzConversationFragment extends MFragment implements CallBack {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.azstack_fragment_conversation, null);
+        View view = inflater.inflate(R.layout.chatsdk_fragment_conversation, null);
 
         lvConversations = (ListView) view.findViewById(R.id.lv_chat);
         vLoadMore = view.findViewById(R.id.v_loading);
@@ -227,8 +227,8 @@ public class AzConversationFragment extends MFragment implements CallBack {
                                 if (conversation.getChatType() == Constant.CHAT_TYPE_PRIVATE) {
                                     AzContact azContact = UserManager.getInstance().getContactUserId(
                                             conversation.getUserId());
-                                    AzStackClient.getInstance().getUserListener()
-                                            .viewUserInfo(azContact.getAzStackUserId());
+                                    ChatSdkClient.getInstance().getUserListener()
+                                            .viewUserInfo(azContact.getChatSdkUserId());
                                 } else {
                                     Intent intent = new Intent(getActivity(), GroupInfoActivity.class);
                                     intent.putExtra("userId", conversation.getUserId());

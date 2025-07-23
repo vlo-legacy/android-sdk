@@ -49,7 +49,7 @@ public class GunGDirectoryAdapter extends BaseAdapter {
 
 
 		if (convertView == null) {
-			convertView = mInflater.inflate(R.layout.azstack_gung_item_album, null);
+			convertView = mInflater.inflate(R.layout.chatsdk_gung_item_album, null);
 			holder = new ViewHolder();
 			holder.imvPhoto = (ImageView) convertView.findViewById(R.id.imv_photo);
 			holder.tvName = (TextView) convertView.findViewById(R.id.tv_name);

@@ -75,7 +75,7 @@ public class FilterFileAdapter extends BaseAdapter {
         final ViewHolder holder;
         if (convertView == null) {
             holder = new ViewHolder();
-            convertView = mInflater.inflate(R.layout.azstack_row_file_filter, null);
+            convertView = mInflater.inflate(R.layout.chatsdk_row_file_filter, null);
             holder.tvName = (TextView) convertView.findViewById(R.id.tv_name);
             holder.imAvatar = (ImageView) convertView.findViewById(R.id.im_avatar);
             holder.imIconChat = (ImageView) convertView.findViewById(R.id.im_icon_chat);
@@ -141,13 +141,13 @@ public class FilterFileAdapter extends BaseAdapter {
         } else if (mode == 2) {
             holder.imIconChat.setVisibility(View.VISIBLE);
             if (position == 0)
-                holder.imIconChat.setImageResource(R.drawable.azstack_filter_all_file);
+                holder.imIconChat.setImageResource(R.drawable.chatsdk_filter_all_file);
             else if (position == 1)
-                holder.imIconChat.setImageResource(R.drawable.azstack_filter_audio);
+                holder.imIconChat.setImageResource(R.drawable.chatsdk_filter_audio);
             else if (position == 2)
-                holder.imIconChat.setImageResource(R.drawable.azstack_filter_image);
+                holder.imIconChat.setImageResource(R.drawable.chatsdk_filter_image);
             else if (position == 3)
-                holder.imIconChat.setImageResource(R.drawable.azstack_filter_file);
+                holder.imIconChat.setImageResource(R.drawable.chatsdk_filter_file);
             holder.imAvatar.setVisibility(View.GONE);
             holder.tvName.setText(datas.get(position));
 

@@ -113,7 +113,7 @@ public class ConversationAdapter extends BaseAdapter {
 
         if (mType == Constant.CONVERSATION_TYPE_FRAGMENT || mType == Constant.CONVERSATION_TYPE_ACTIVITY) {
             if (convertView == null) {
-                holder.view = inflater.inflate(R.layout.azstack_row_conversations, null);
+                holder.view = inflater.inflate(R.layout.chatsdk_row_conversations, null);
                 holder.tvName = (TextView) holder.view.findViewById(R.id.tv_name);
                 holder.tvMessage = (TextView) holder.view.findViewById(R.id.tv_message);
                 holder.imvAvatar = (ImageView) holder.view.findViewById(R.id.im_avatar);
@@ -155,14 +155,14 @@ public class ConversationAdapter extends BaseAdapter {
                 case Constant.TYPE_PICTURE_SENT:
                 case Constant.TYPE_PICTURE_URL:
                     holder.imvMessageType.setVisibility(View.GONE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_conversation_image);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_conversation_image);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
                 case Constant.TYPE_AUDIO_INCOME:
                 case Constant.TYPE_AUDIO_SENT:
                 case Constant.TYPE_AUDIO_URL:
                     holder.imvMessageType.setVisibility(View.GONE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_conversation_voice);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_conversation_voice);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
 //                case Constant.TYPE_VIDEO_SEND:
@@ -170,19 +170,19 @@ public class ConversationAdapter extends BaseAdapter {
                 case Constant.TYPE_FILE_INCOME:
                 case Constant.TYPE_FILE_SENT:
                     holder.imvMessageType.setVisibility(View.GONE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_conversation_file);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_conversation_file);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
                 case Constant.TYPE_STICKER_INCOME:
                 case Constant.TYPE_STICKER_SENT:
                     holder.imvMessageType.setVisibility(View.GONE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_conversation_sticker);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_conversation_sticker);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
                 case Constant.TYPE_LOCATION_INCOME:
                 case Constant.TYPE_LOCATION_SENT:
                     holder.imvMessageType.setVisibility(View.GONE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_conversation_location);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_conversation_location);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
                 case Constant.TYPE_MESSAGE_SENT:
@@ -194,26 +194,26 @@ public class ConversationAdapter extends BaseAdapter {
                     break;
                 case Constant.TYPE_NOTIFICATION:
                     holder.imvMessageType.setVisibility(View.GONE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_conversation_notify);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_conversation_notify);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
                 case Constant.TYPE_CALL_SENT:
                     holder.imvMessageType.setVisibility(View.VISIBLE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_ic_call_sent);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_ic_call_sent);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
                 case Constant.TYPE_CALL_OUT:
                     holder.imvMessageType.setVisibility(View.VISIBLE);
-                    holder.imvMessageType.setImageResource(R.drawable.azstack_ic_callout);
+                    holder.imvMessageType.setImageResource(R.drawable.chatsdk_ic_callout);
 //                    holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     break;
                 case Constant.TYPE_CALL_TO:
                     holder.imvMessageType.setVisibility(View.VISIBLE);
                     if (conversation.getState() == Constant.MESSAGE_CALL_MISSED) {
-                        holder.imvMessageType.setImageResource(R.drawable.azstack_ic_call_miss);
+                        holder.imvMessageType.setImageResource(R.drawable.chatsdk_ic_call_miss);
                         holder.tvMessage.setTextColor(Constant.Param.RED_COLOR);
                     } else {
-                        holder.imvMessageType.setImageResource(R.drawable.azstack_ic_call_to);
+                        holder.imvMessageType.setImageResource(R.drawable.chatsdk_ic_call_to);
 //                        holder.tvMessage.setTextColor(Constant.Param.APP_COLOR);
                     }
                     break;
@@ -313,25 +313,25 @@ public class ConversationAdapter extends BaseAdapter {
                 int state = conversation.getState();
                 switch (state) {
                     case Constant.MESSAGE_SENDING:
-                        holder.imvState.setImageResource(R.drawable.azstack_message_sending);
+                        holder.imvState.setImageResource(R.drawable.chatsdk_message_sending);
                         break;
 
                     case Constant.MESSAGE_SENT:
-                        holder.imvState.setImageResource(R.drawable.azstack_message_sent);
+                        holder.imvState.setImageResource(R.drawable.chatsdk_message_sent);
                         break;
 
                     case Constant.MESSAGE_DELIVERED:
-                        holder.imvState.setImageResource(R.drawable.azstack_message_delivered);
+                        holder.imvState.setImageResource(R.drawable.chatsdk_message_delivered);
                         break;
 
                     case Constant.MESSAGE_BLOCK:
-                        holder.imvState.setImageResource(R.drawable.azstack_message_block);
+                        holder.imvState.setImageResource(R.drawable.chatsdk_message_block);
                         break;
                     case Constant.MESSAGE_DELETED:
                         holder.imvState.setVisibility(View.GONE);
                         break;
                     case Constant.MESSAGE_SEND_ERROR:
-                        holder.imvState.setImageResource(R.drawable.azstack_message_error);
+                        holder.imvState.setImageResource(R.drawable.chatsdk_message_error);
                         break;
                     case Constant.MESSAGE_DRAFT: {
                         holder.imvState.setVisibility(View.GONE);
@@ -354,7 +354,7 @@ public class ConversationAdapter extends BaseAdapter {
             }
         } else if (mType == Constant.CONVERSATION_TYPE_FAVORITE_FRAGMENT) {
             if (convertView == null) {
-                holder.view = inflater.inflate(R.layout.azstack_row_favorite_conversations, null);
+                holder.view = inflater.inflate(R.layout.chatsdk_row_favorite_conversations, null);
                 holder.tvName = (TextView) holder.view.findViewById(R.id.tv_name);
                 holder.imvAvatar = (ImageView) holder.view.findViewById(R.id.im_avatar);
                 holder.view.setTag(holder);

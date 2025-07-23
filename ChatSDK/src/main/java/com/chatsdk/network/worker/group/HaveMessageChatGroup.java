@@ -1,8 +1,8 @@
 package com.chatsdk.network.worker.group;
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackConversation;
-import com.chatsdk.AzStackMessage;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkConversation;
+import com.chatsdk.ChatSdkMessage;
 import com.chatsdk.R;
 import com.chatsdk.business.GroupManager;
 import com.chatsdk.business.UserManager;
@@ -254,20 +254,20 @@ public class HaveMessageChatGroup extends ProcessorBase {
 
         // Notify new messages
         NotifyService.notifyHaveMessage(imMessage);
-        if (AzStackClient.getInstance().getAzStackMessageListener() != null) {
-            AzStackMessage azStackMessage = Utils.gen(imMessage);
-            AzStackClient.getInstance().getAzStackMessageListener().onAddMessage(azStackMessage);
+        if (ChatSdkClient.getInstance().getChatSdkMessageListener() != null) {
+            ChatSdkMessage chatSdkMessage = Utils.gen(imMessage);
+            ChatSdkClient.getInstance().getChatSdkMessageListener().onAddMessage(chatSdkMessage);
         }
-        if (AzStackClient.getInstance().getAzStackConversationListener() != null) {
-            AzStackConversation azStackConversation = Utils.gen(conversation);
-            AzStackClient.getInstance().getAzStackConversationListener().onUpdateConversation(azStackConversation);
+        if (ChatSdkClient.getInstance().getChatSdkConversationListener() != null) {
+            ChatSdkConversation chatSdkConversation = Utils.gen(conversation);
+            ChatSdkClient.getInstance().getChatSdkConversationListener().onUpdateConversation(chatSdkConversation);
         }
 
         Common.mSendPacketBusiness.responseMessageGroup(imMessage);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
         }
     }
 
@@ -353,19 +353,19 @@ public class HaveMessageChatGroup extends ProcessorBase {
         // HaveMessage.sendReport(msgId, fromId);
         Common.mSendPacketBusiness.responseMessageGroup(imMessage);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
         }
 
-        if (AzStackClient.getInstance().getAzStackConversationListener() != null) {
-            AzStackConversation azStackConversation = Utils.gen(conversation);
-            AzStackClient.getInstance().getAzStackConversationListener().onUpdateConversation(azStackConversation);
+        if (ChatSdkClient.getInstance().getChatSdkConversationListener() != null) {
+            ChatSdkConversation chatSdkConversation = Utils.gen(conversation);
+            ChatSdkClient.getInstance().getChatSdkConversationListener().onUpdateConversation(chatSdkConversation);
         }
 
-        if (AzStackClient.getInstance().getAzStackMessageListener() != null) {
-            AzStackMessage azStackMessage = Utils.gen(imMessage);
-            AzStackClient.getInstance().getAzStackMessageListener().onAddMessage(azStackMessage);
+        if (ChatSdkClient.getInstance().getChatSdkMessageListener() != null) {
+            ChatSdkMessage chatSdkMessage = Utils.gen(imMessage);
+            ChatSdkClient.getInstance().getChatSdkMessageListener().onAddMessage(chatSdkMessage);
         }
     }
 
@@ -441,13 +441,13 @@ public class HaveMessageChatGroup extends ProcessorBase {
         // HaveMessage.sendReport(msgId, fromId);
         Common.mSendPacketBusiness.responseMessageGroup(imMessage);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
         }
-        if (AzStackClient.getInstance().getAzStackConversationListener() != null) {
-            AzStackConversation azStackConversation = Utils.gen(conversation);
-            AzStackClient.getInstance().getAzStackConversationListener().onUpdateConversation(azStackConversation);
+        if (ChatSdkClient.getInstance().getChatSdkConversationListener() != null) {
+            ChatSdkConversation chatSdkConversation = Utils.gen(conversation);
+            ChatSdkClient.getInstance().getChatSdkConversationListener().onUpdateConversation(chatSdkConversation);
         }
 
     }
@@ -542,13 +542,13 @@ public class HaveMessageChatGroup extends ProcessorBase {
         //ban broad cast update list file
         NotifyService.notifyAddNewFile(imMessage);
 
-        if (AzStackClient.getInstance().getCountNotifyListener() != null) {
+        if (ChatSdkClient.getInstance().getCountNotifyListener() != null) {
             //get list message
-            AzStackClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
+            ChatSdkClient.getInstance().getCountNotifyListener().onUpdateCountNotify(Common.messageDb.getCountMessageUnread());
         }
-        if (AzStackClient.getInstance().getAzStackConversationListener() != null) {
-            AzStackConversation azStackConversation = Utils.gen(conversation);
-            AzStackClient.getInstance().getAzStackConversationListener().onUpdateConversation(azStackConversation);
+        if (ChatSdkClient.getInstance().getChatSdkConversationListener() != null) {
+            ChatSdkConversation chatSdkConversation = Utils.gen(conversation);
+            ChatSdkClient.getInstance().getChatSdkConversationListener().onUpdateConversation(chatSdkConversation);
         }
 
 

@@ -21,8 +21,8 @@ public class StickerAdapter extends BaseAdapter {
 	private List<Sticker> lstStickers;
 	private LayoutInflater mInflater;
 	private DisplayImageOptions options = new DisplayImageOptions.Builder().resetViewBeforeLoading(true)
-			.bitmapConfig(Config.ARGB_8888).showImageForEmptyUri(R.drawable.azstack_sticker_emoticon)
-			.showImageOnFail(R.drawable.azstack_sticker_emoticon).showImageOnLoading(R.drawable.azstack_sticker_emoticon)
+			.bitmapConfig(Config.ARGB_8888).showImageForEmptyUri(R.drawable.chatsdk_sticker_emoticon)
+			.showImageOnFail(R.drawable.chatsdk_sticker_emoticon).showImageOnLoading(R.drawable.chatsdk_sticker_emoticon)
 			.cacheInMemory(true).build();
 	private EmotionClickListener mListener;
 
@@ -55,7 +55,7 @@ public class StickerAdapter extends BaseAdapter {
 	public View getView(int position, View convertView, ViewGroup arg2) {
 		ViewHolder holder;
 		if (convertView == null) {
-			convertView = mInflater.inflate(R.layout.azstack_sticker_cell, null);
+			convertView = mInflater.inflate(R.layout.chatsdk_sticker_cell, null);
 			holder = new ViewHolder();
 			holder.imSticker = (ImageView) convertView.findViewById(R.id.im_sticker);
 			convertView.setTag(holder);

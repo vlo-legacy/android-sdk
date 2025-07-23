@@ -14,7 +14,7 @@ import android.os.Build;
 import androidx.core.app.NotificationCompat;
 import android.util.Log;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.AzUI;
 import com.chatsdk.R;
 import com.chatsdk.business.UserManager;
@@ -36,7 +36,7 @@ public class Notification {
     public static long TIME_BETWEEN_VIBRATION_AND_SOUND = 1000;
 
     public synchronized static void showNotification(Context context, IMMessage imMessage) {
-        if (AzStackClient.getInstance().getHomeIntent() != null) {
+        if (ChatSdkClient.getInstance().getHomeIntent() != null) {
             showSingleNotification(context, imMessage, false, false);
             return;
         }
@@ -177,7 +177,7 @@ public class Notification {
 
     public synchronized static void showSingleNotification(Context context, IMMessage imMessage, boolean isUpdate, boolean isPushNotificaion) {
         if (imMessage != null && imMessage.getType() == Constant.TYPE_NOTIFICATION
-                && AzStackClient.getInstance() != null && !AzStackClient.getInstance().isEnableNotifyGroupEven())
+                && ChatSdkClient.getInstance() != null && !ChatSdkClient.getInstance().isEnableNotifyGroupEven())
             return;
         //add total unread + 1 vao conversation
         if (imMessage != null && isPushNotificaion) {
@@ -274,7 +274,7 @@ public class Notification {
                 PendingIntent.FLAG_UPDATE_CURRENT);
         builder.setContentIntent(pendingIntent);
 
-        Intent intent = new Intent(Common.context, AzStackNotificationReceiver.class);
+        Intent intent = new Intent(Common.context, ChatSdkNotificationReceiver.class);
         intent.setAction("chatsdk_notification_cancelled");
         PendingIntent deleteIntent = PendingIntent.getBroadcast(Common.context, notificationIdDef, intent, PendingIntent.FLAG_CANCEL_CURRENT);
         builder.setDeleteIntent(deleteIntent);
@@ -320,28 +320,28 @@ public class Notification {
 
 
         if (notificationInfo.numContact == 1 && notificationInfo.oneContact != null) {
-            Intent callIntent = Utils.getCallIntent(Common.context, notificationInfo.oneContact.getAzStackUserId(),
+            Intent callIntent = Utils.getCallIntent(Common.context, notificationInfo.oneContact.getChatSdkUserId(),
                     notificationInfo.oneContact.getName(), notificationInfo.oneContact.getAvatar());
             callIntent.putExtra("isNotificationDisplay", true);
             PendingIntent pendingCallback = PendingIntent.getActivity(Common.context, notificationIdDefCall,
                     callIntent, PendingIntent.FLAG_UPDATE_CURRENT);
-            builder.addAction(R.drawable.azstack_ic_notification_call, Common.context.getString(R.string.chatsdk_call_back), pendingCallback);
+            builder.addAction(R.drawable.chatsdk_ic_notification_call, Common.context.getString(R.string.chatsdk_call_back), pendingCallback);
 
             Intent messageIntent = Utils.getChatIntent(Common.context, notificationInfo.oneContact.getUserId());
             messageIntent.putExtra("isNotificationDisplay", true);
             PendingIntent pendingMessage = PendingIntent.getActivity(Common.context, notificationIdDefCall,
                     messageIntent, PendingIntent.FLAG_UPDATE_CURRENT);
-            builder.addAction(R.drawable.azstack_ic_notification_message, Common.context.getString(R.string.chatsdk_message), pendingMessage);
+            builder.addAction(R.drawable.chatsdk_ic_notification_message, Common.context.getString(R.string.chatsdk_message), pendingMessage);
             builder.setContentIntent(pendingMessage);
-        } else if (AzStackClient.getInstance().getHomeIntent() != null) {
-            Intent homeIntent = AzStackClient.getInstance().getHomeIntent();
+        } else if (ChatSdkClient.getInstance().getHomeIntent() != null) {
+            Intent homeIntent = ChatSdkClient.getInstance().getHomeIntent();
             homeIntent.putExtra("isNotificationDisplay", true);
             PendingIntent pendingIntent = PendingIntent.getActivity(Common.context, notificationIdDef, homeIntent,
                     PendingIntent.FLAG_UPDATE_CURRENT);
             builder.setContentIntent(pendingIntent);
         }
 
-        Intent intent = new Intent(Common.context, AzStackNotificationReceiver.class);
+        Intent intent = new Intent(Common.context, ChatSdkNotificationReceiver.class);
         intent.setAction("chatsdk_notification_cancelled");
         PendingIntent deleteIntent = PendingIntent.getBroadcast(Common.context, notificationIdDefCall, intent, PendingIntent.FLAG_CANCEL_CURRENT);
         builder.setDeleteIntent(deleteIntent);
@@ -384,7 +384,7 @@ public class Notification {
 
         PrefUtils.putBoolean(Constant.PREF_IS_NOTIFICATION_DISPLAY, true);
 
-        Intent intent = new Intent(Common.context, AzStackNotificationReceiver.class);
+        Intent intent = new Intent(Common.context, ChatSdkNotificationReceiver.class);
         intent.setAction("chatsdk_notification_cancelled");
         PendingIntent deleteIntent = PendingIntent.getBroadcast(Common.context,
                 notificationIdDefCallIn, intent, PendingIntent.FLAG_CANCEL_CURRENT);
@@ -462,7 +462,7 @@ public class Notification {
         NotificationCompat.Builder builder = new NotificationCompat.Builder(Common.context);
         builder.setSmallIcon(AzUI.getInstance(Common.context).getNotificationIcon());
         builder.setLargeIcon(BitmapFactory.decodeResource(Common.context.getResources(), AzUI.getInstance(Common.context).getNotificationIcon()));
-        builder.setContentTitle(AzStackClient.getInstance().getAppName());
+        builder.setContentTitle(ChatSdkClient.getInstance().getAppName());
         builder.setContentText(text);
         builder.setAutoCancel(true);
         builder.setTicker(text);
@@ -550,7 +550,7 @@ public class Notification {
     }
 
     public synchronized static void showPushNotification(Context context, int userId, int groupId, int chatType, int msgType, String text, String name, String groupName) {
-        if (AzStackClient.getInstance().getHomeIntent() != null) {
+        if (ChatSdkClient.getInstance().getHomeIntent() != null) {
             IMMessage message = new IMMessage();
             message.setChatType(chatType);
             if ((msgType == Constant.TYPE_PICTURE_INCOME || msgType == Constant.TYPE_PICTURE_URL)) {

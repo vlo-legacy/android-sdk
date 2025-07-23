@@ -21,7 +21,7 @@ public class AppUserManager {
 	private Map<String, AzContact> users = new HashMap<String, AzContact>();
 
 	public void add(AzContact user) {
-		users.put(user.getAzStackUserId(), user);
+		users.put(user.getChatSdkUserId(), user);
 	}
 
 	public AzContact get(String appUserId) {

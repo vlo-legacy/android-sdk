@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tv_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="@dimen/chatsdk_margin_small"
+        android:layout_marginTop="@dimen/chatsdk_margin_small"
+        android:background="@drawable/chatsdk_shape_time_header"
+        android:gravity="center"
+        android:paddingBottom="1dp"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="1dp"
+        android:textColor="@color/chatsdk_white"
+        android:textSize="@dimen/chatsdk_text_chat_content"
+        android:textStyle="normal" />
+
+</FrameLayout>

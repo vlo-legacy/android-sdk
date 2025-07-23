@@ -1,6 +1,6 @@
 package com.chatsdk.activity;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.sephiroth.imagezoom.ImageViewTouch;
 import com.chatsdk.sephiroth.imagezoom.ImageViewTouch.OnImageViewTouchSingleTapListener;
 import com.chatsdk.sephiroth.imagezoom.ImageViewTouchBase.DisplayType;
@@ -33,8 +33,8 @@ public class ViewPhotoActivity extends CusActionbarActivity implements CallBack 
     private String filePath = "";
     private boolean isClicked = false;
     private DisplayImageOptions options = new DisplayImageOptions.Builder().cacheInMemory(true).cacheOnDisk(true)
-            .resetViewBeforeLoading(true).showImageOnLoading(R.drawable.azstack_photo_loading).showImageForEmptyUri(R.drawable.azstack_photo_loading)
-            .showImageOnFail(R.drawable.azstack_photo_loading).resetViewBeforeLoading(true).build();
+            .resetViewBeforeLoading(true).showImageOnLoading(R.drawable.chatsdk_photo_loading).showImageForEmptyUri(R.drawable.chatsdk_photo_loading)
+            .showImageOnFail(R.drawable.chatsdk_photo_loading).resetViewBeforeLoading(true).build();
     private String localPath = "";
     private ProgressBar progressBar;
     private View vHeader;
@@ -43,7 +43,7 @@ public class ViewPhotoActivity extends CusActionbarActivity implements CallBack 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.azstack_view_photo);
+        setContentView(R.layout.chatsdk_view_photo);
         progressBar = (ProgressBar) findViewById(R.id.pr_loading);
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -176,7 +176,7 @@ public class ViewPhotoActivity extends CusActionbarActivity implements CallBack 
     public static void doneDownloadFile(Context context, String filepath, String localPath) {
         Utils.reportMessage(
                 context,
-                context.getString(R.string.chatsdk_done_download, AzStackClient.getInstance().getAppName() + "/"
+                context.getString(R.string.chatsdk_done_download, ChatSdkClient.getInstance().getAppName() + "/"
                         + Constant.PICTURES));
         Utils.scanMedia(localPath, context);
     }

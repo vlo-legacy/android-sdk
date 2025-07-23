@@ -2,7 +2,7 @@ package com.chatsdk.network.connect;
 
 import android.util.Log;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.network.worker.ProcessorBase;
 import com.chatsdk.service.NotifyService;
@@ -77,11 +77,11 @@ public class SlaveIoHandler extends HandlerBase {
             }
 
             // Reconnect
-            AzStackClient.getInstance().connect(AzStackClient.getAzStackUserId(), AzStackClient.getUserCredentials(), AzStackClient.getFullName());
+            ChatSdkClient.getInstance().connect(ChatSdkClient.getChatSdkUserId(), ChatSdkClient.getUserCredentials(), ChatSdkClient.getFullName());
         } else {
-            AzStackClient.getInstance().setConnected(false);
-            AzStackClient.getInstance().setAuthenticated(false);
-            AzStackClient.getInstance().getConnectListener().onConnectionDisconnected(AzStackClient.getInstance());
+            ChatSdkClient.getInstance().setConnected(false);
+            ChatSdkClient.getInstance().setAuthenticated(false);
+            ChatSdkClient.getInstance().getConnectListener().onConnectionDisconnected(ChatSdkClient.getInstance());
         }
     }
 

@@ -89,7 +89,7 @@ public class Constant {
     public static final String PREF_MUTE_NOTIFICATION_BASE = PREF_BASE + ".notification_mute";
     public static final String PREF_ICE_SERVER = PREF_BASE + ".ice_server";
     public static final String PREF_IS_NOTIFICATION_DISPLAY = PREF_BASE + ".is_notification_cancel";
-    public static final String PREF_CURRENT_AZSTACK_USER_ID = PREF_BASE + ".current.chatsdk.userid";
+    public static final String PREF_CURRENT_CHATSDK_USER_ID = PREF_BASE + ".current.chatsdk.userid";
     public static final String PREF_CURRENT_USER_CREDENTIALS = PREF_BASE + ".current.user.credentials";
     public static final String PREF_CURRENT_FULL_NAME = PREF_BASE + ".current.fullname";
     public static final String PREF_MUTE_MESSAGE_NOTIFICATION = PREF_BASE + "mute.message.notification";//notification app
@@ -589,32 +589,32 @@ public class Constant {
     public static final int CONVERSATION_TYPE_BROADCAST_FRAGMENT = 4;
 
     public static class Stickers {
-        public static int[] stickerDefault = {R.drawable.azstack_st_01, R.drawable.azstack_st_02,
-                R.drawable.azstack_st_03, R.drawable.azstack_st_04, R.drawable.azstack_st_05, R.drawable.azstack_st_06,
-                R.drawable.azstack_st_07, R.drawable.azstack_st_08, R.drawable.azstack_st_09, R.drawable.azstack_st_10,
-                R.drawable.azstack_st_11, R.drawable.azstack_st_12, R.drawable.azstack_st_13, R.drawable.azstack_st_14,
-                R.drawable.azstack_st_15, R.drawable.azstack_st_16, R.drawable.azstack_st_17, R.drawable.azstack_st_18,
-                R.drawable.azstack_st_19, R.drawable.azstack_st_20, R.drawable.azstack_st_21, R.drawable.azstack_st_22,
-                R.drawable.azstack_st_23, R.drawable.azstack_st_24, R.drawable.azstack_st_25, R.drawable.azstack_st_26,
-                R.drawable.azstack_st_27, R.drawable.azstack_st_28, R.drawable.azstack_st_29, R.drawable.azstack_st_30,
-                R.drawable.azstack_st_31, R.drawable.azstack_st_32, R.drawable.azstack_st_33, R.drawable.azstack_st_34,
-                R.drawable.azstack_st_35, R.drawable.azstack_st_36, R.drawable.azstack_st_37, R.drawable.azstack_st_38,
-                R.drawable.azstack_st_39, R.drawable.azstack_st_40, R.drawable.azstack_st_41, R.drawable.azstack_st_42,
-                R.drawable.azstack_st_43, R.drawable.azstack_st_44, R.drawable.azstack_st_45, R.drawable.azstack_st_46,
-                R.drawable.azstack_st_47, R.drawable.azstack_st_48, R.drawable.azstack_st_49, R.drawable.azstack_st_50};
-        public static final int[] stickerSdk = {R.drawable.azstack_st_01, R.drawable.azstack_st_02,
-                R.drawable.azstack_st_03, R.drawable.azstack_st_04, R.drawable.azstack_st_05, R.drawable.azstack_st_06,
-                R.drawable.azstack_st_07, R.drawable.azstack_st_08, R.drawable.azstack_st_09, R.drawable.azstack_st_10,
-                R.drawable.azstack_st_11, R.drawable.azstack_st_12, R.drawable.azstack_st_13, R.drawable.azstack_st_14,
-                R.drawable.azstack_st_15, R.drawable.azstack_st_16, R.drawable.azstack_st_17, R.drawable.azstack_st_18,
-                R.drawable.azstack_st_19, R.drawable.azstack_st_20, R.drawable.azstack_st_21, R.drawable.azstack_st_22,
-                R.drawable.azstack_st_23, R.drawable.azstack_st_24, R.drawable.azstack_st_25, R.drawable.azstack_st_26,
-                R.drawable.azstack_st_27, R.drawable.azstack_st_28, R.drawable.azstack_st_29, R.drawable.azstack_st_30,
-                R.drawable.azstack_st_31, R.drawable.azstack_st_32, R.drawable.azstack_st_33, R.drawable.azstack_st_34,
-                R.drawable.azstack_st_35, R.drawable.azstack_st_36, R.drawable.azstack_st_37, R.drawable.azstack_st_38,
-                R.drawable.azstack_st_39, R.drawable.azstack_st_40, R.drawable.azstack_st_41, R.drawable.azstack_st_42,
-                R.drawable.azstack_st_43, R.drawable.azstack_st_44, R.drawable.azstack_st_45, R.drawable.azstack_st_46,
-                R.drawable.azstack_st_47, R.drawable.azstack_st_48, R.drawable.azstack_st_49, R.drawable.azstack_st_50};
+        public static int[] stickerDefault = {R.drawable.chatsdk_st_01, R.drawable.chatsdk_st_02,
+                R.drawable.chatsdk_st_03, R.drawable.chatsdk_st_04, R.drawable.chatsdk_st_05, R.drawable.chatsdk_st_06,
+                R.drawable.chatsdk_st_07, R.drawable.chatsdk_st_08, R.drawable.chatsdk_st_09, R.drawable.chatsdk_st_10,
+                R.drawable.chatsdk_st_11, R.drawable.chatsdk_st_12, R.drawable.chatsdk_st_13, R.drawable.chatsdk_st_14,
+                R.drawable.chatsdk_st_15, R.drawable.chatsdk_st_16, R.drawable.chatsdk_st_17, R.drawable.chatsdk_st_18,
+                R.drawable.chatsdk_st_19, R.drawable.chatsdk_st_20, R.drawable.chatsdk_st_21, R.drawable.chatsdk_st_22,
+                R.drawable.chatsdk_st_23, R.drawable.chatsdk_st_24, R.drawable.chatsdk_st_25, R.drawable.chatsdk_st_26,
+                R.drawable.chatsdk_st_27, R.drawable.chatsdk_st_28, R.drawable.chatsdk_st_29, R.drawable.chatsdk_st_30,
+                R.drawable.chatsdk_st_31, R.drawable.chatsdk_st_32, R.drawable.chatsdk_st_33, R.drawable.chatsdk_st_34,
+                R.drawable.chatsdk_st_35, R.drawable.chatsdk_st_36, R.drawable.chatsdk_st_37, R.drawable.chatsdk_st_38,
+                R.drawable.chatsdk_st_39, R.drawable.chatsdk_st_40, R.drawable.chatsdk_st_41, R.drawable.chatsdk_st_42,
+                R.drawable.chatsdk_st_43, R.drawable.chatsdk_st_44, R.drawable.chatsdk_st_45, R.drawable.chatsdk_st_46,
+                R.drawable.chatsdk_st_47, R.drawable.chatsdk_st_48, R.drawable.chatsdk_st_49, R.drawable.chatsdk_st_50};
+        public static final int[] stickerSdk = {R.drawable.chatsdk_st_01, R.drawable.chatsdk_st_02,
+                R.drawable.chatsdk_st_03, R.drawable.chatsdk_st_04, R.drawable.chatsdk_st_05, R.drawable.chatsdk_st_06,
+                R.drawable.chatsdk_st_07, R.drawable.chatsdk_st_08, R.drawable.chatsdk_st_09, R.drawable.chatsdk_st_10,
+                R.drawable.chatsdk_st_11, R.drawable.chatsdk_st_12, R.drawable.chatsdk_st_13, R.drawable.chatsdk_st_14,
+                R.drawable.chatsdk_st_15, R.drawable.chatsdk_st_16, R.drawable.chatsdk_st_17, R.drawable.chatsdk_st_18,
+                R.drawable.chatsdk_st_19, R.drawable.chatsdk_st_20, R.drawable.chatsdk_st_21, R.drawable.chatsdk_st_22,
+                R.drawable.chatsdk_st_23, R.drawable.chatsdk_st_24, R.drawable.chatsdk_st_25, R.drawable.chatsdk_st_26,
+                R.drawable.chatsdk_st_27, R.drawable.chatsdk_st_28, R.drawable.chatsdk_st_29, R.drawable.chatsdk_st_30,
+                R.drawable.chatsdk_st_31, R.drawable.chatsdk_st_32, R.drawable.chatsdk_st_33, R.drawable.chatsdk_st_34,
+                R.drawable.chatsdk_st_35, R.drawable.chatsdk_st_36, R.drawable.chatsdk_st_37, R.drawable.chatsdk_st_38,
+                R.drawable.chatsdk_st_39, R.drawable.chatsdk_st_40, R.drawable.chatsdk_st_41, R.drawable.chatsdk_st_42,
+                R.drawable.chatsdk_st_43, R.drawable.chatsdk_st_44, R.drawable.chatsdk_st_45, R.drawable.chatsdk_st_46,
+                R.drawable.chatsdk_st_47, R.drawable.chatsdk_st_48, R.drawable.chatsdk_st_49, R.drawable.chatsdk_st_50};
         public static final int[] stickerEmma = {R.drawable.emma_st_01, R.drawable.emma_st_02,
                 R.drawable.emma_st_03, R.drawable.emma_st_04, R.drawable.emma_st_05, R.drawable.emma_st_06,
                 R.drawable.emma_st_07, R.drawable.emma_st_08, R.drawable.emma_st_09, R.drawable.emma_st_10, R.drawable.emma_st_11, R.drawable.emma_st_12};
@@ -622,7 +622,7 @@ public class Constant {
 
     public static class Backgrounds {
         public static int[] backgroundDefault = {
-                R.drawable.azstack_bg_chat_0, R.drawable.azstack_bg_chat_1, R.drawable.azstack_bg_chat_2, R.drawable.azstack_bg_chat_3, R.drawable.azstack_bg_chat_4, R.drawable.azstack_bg_chat_5
+                R.drawable.chatsdk_bg_chat_0, R.drawable.chatsdk_bg_chat_1, R.drawable.chatsdk_bg_chat_2, R.drawable.chatsdk_bg_chat_3, R.drawable.chatsdk_bg_chat_4, R.drawable.chatsdk_bg_chat_5
         };
     }
 

@@ -3,7 +3,7 @@ package com.chatsdk.network.worker.group;
 import java.sql.Date;
 import java.text.SimpleDateFormat;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.common.Common;
 import com.chatsdk.common.Constant;
 import com.chatsdk.common.DateTimeUtils;
@@ -87,8 +87,8 @@ public class ReportMessageGroupSent extends ProcessorBase {
                     }
                 }
                 NotifyService.notifyMessageSent(r, msgId, groupId, state, imMessage);
-                if (AzStackClient.getInstance().getAzStackReportSentMessageListener() != null && conversation != null)
-                    AzStackClient.getInstance().getAzStackReportSentMessageListener().onUpdateState(msgId, conversation.getId(), Constant.MESSAGE_SENT);
+                if (ChatSdkClient.getInstance().getChatSdkReportSentMessageListener() != null && conversation != null)
+                    ChatSdkClient.getInstance().getChatSdkReportSentMessageListener().onUpdateState(msgId, conversation.getId(), Constant.MESSAGE_SENT);
             }
         } catch (Exception e) {
             e.printStackTrace();

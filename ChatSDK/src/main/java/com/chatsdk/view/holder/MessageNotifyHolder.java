@@ -14,7 +14,7 @@ public class MessageNotifyHolder extends BaseHolder {
 
     public MessageNotifyHolder(Context context, LayoutInflater inflater) {
         if (AzOptions.CODE_TYPE == 0)
-            view = inflater.inflate(R.layout.azstack_row_chat_notify, null);
+            view = inflater.inflate(R.layout.chatsdk_row_chat_notify, null);
         if (AzOptions.CODE_TYPE == 1)
             view = inflater.inflate(R.layout.emma_row_chat_notify, null);
         tvMessage = (TextView) view.findViewById(R.id.tv_message);

@@ -1,7 +1,7 @@
 package com.chatsdk.network.worker.group;
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackContact;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkContact;
 import com.chatsdk.R;
 import com.chatsdk.business.GroupManager;
 import com.chatsdk.business.UserManager;
@@ -14,7 +14,7 @@ import com.chatsdk.database.model.AzContact;
 import com.chatsdk.database.model.Conversation;
 import com.chatsdk.database.model.Group;
 import com.chatsdk.database.model.IMMessage;
-import com.chatsdk.listener.AzStackGroupListener;
+import com.chatsdk.listener.ChatSdkGroupListener;
 import com.chatsdk.network.packet.Packet;
 import com.chatsdk.network.worker.ProcessorBase;
 import com.chatsdk.service.GroupNotifyService;
@@ -95,7 +95,7 @@ public class MakeChatGroupNotification extends ProcessorBase {
 
             // get list user in group
             JSONArray jsonMembers = (JSONArray) packet.getField("members");
-            List<AzStackContact> azStackContacts = new ArrayList<>();
+            List<ChatSdkContact> chatSdkContacts = new ArrayList<>();
             for (int i = 0; i < jsonMembers.length(); i++) {
                 int userId = jsonMembers.getInt(i);
                 // new khong co check trong database user
@@ -107,8 +107,8 @@ public class MakeChatGroupNotification extends ProcessorBase {
                     return;
                 } else {
                     groupCheck.removeUserId(userId);
-                    AzStackContact azStackContact = Utils.gen(contactDb);
-                    azStackContacts.add(azStackContact);
+                    ChatSdkContact chatSdkContact = Utils.gen(contactDb);
+                    chatSdkContacts.add(chatSdkContact);
                 }
             }
             // check group da san sang chua
@@ -141,9 +141,9 @@ public class MakeChatGroupNotification extends ProcessorBase {
             GroupNotifyService.notifyMakeChatGroup(groupId);
 
 
-            AzStackGroupListener groupListener = AzStackClient.getInstance().getGroupListener();
-            if (AzStackClient.getInstance().getAzStackMakeChatGroupListener() != null)
-                AzStackClient.getInstance().getAzStackMakeChatGroupListener().onMakeChatGroupComplete(0, groupId, groupName, azStackContacts, group.getTag());
+            ChatSdkGroupListener groupListener = ChatSdkClient.getInstance().getGroupListener();
+            if (ChatSdkClient.getInstance().getChatSdkMakeChatGroupListener() != null)
+                ChatSdkClient.getInstance().getChatSdkMakeChatGroupListener().onMakeChatGroupComplete(0, groupId, groupName, chatSdkContacts, group.getTag());
 
             if (groupListener != null) {
                 groupListener.onDoneCreateGroup(groupId, Constant.ChatGroup.Create.RESULT_NEW_GROUP, group.getTag());

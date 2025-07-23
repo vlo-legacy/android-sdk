@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.BlockListManager;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Constant;
@@ -32,7 +32,7 @@ public class ListUserNameByUserId extends ProcessorBase {
     public void process(Packet packet) {
         packet.decodeJson();
         try {
-            List<String> azStackUserIds = new ArrayList<>();
+            List<String> chatSdkUserIds = new ArrayList<>();
             int purpose = packet.getFieldInt("purpose");
             JSONArray arrUserInfoGetted = new JSONArray();
             JSONArray arrayUserInfo = (JSONArray) packet.getField("userInfoList");
@@ -42,7 +42,7 @@ public class ListUserNameByUserId extends ProcessorBase {
                 final int userId = jsonObject.getInt("userId");
                 long lastVisitDate = jsonObject.optLong("lastVisitDate") * 1000L;
                 int status = jsonObject.optInt("status");
-                String azStackUserId = jsonObject.optString("username", "0");
+                String chatSdkUserId = jsonObject.optString("username", "0");
                 String fullname = jsonObject.optString("fullname", null);
                 String fullnameAscii = jsonObject.optString("fullnameAscii", null);
                 if (result == -2 && purpose == Constant.GET_USER_INFO_HAVE_MSG) {
@@ -50,7 +50,7 @@ public class ListUserNameByUserId extends ProcessorBase {
                     AzContact contact = new AzContact();
                     contact.setName("User");
                     contact.setUserId(userId);
-                    contact.setAzStackUserId(azStackUserId);
+                    contact.setChatSdkUserId(chatSdkUserId);
                     contact.setLastVisitDate(lastVisitDate);
                     contact.setStatus(status);
                     UserManager.getInstance().addContact(contact);
@@ -72,7 +72,7 @@ public class ListUserNameByUserId extends ProcessorBase {
                     continue;
 
                 if (purpose == Constant.GET_USER_INFO_BLOCK_LIST) {
-                    BlockListManager.getInstance().addBlock(userId, azStackUserId);
+                    BlockListManager.getInstance().addBlock(userId, chatSdkUserId);
                     if (i == arrayUserInfo.length() - 1) {
                         BlockListManager.getInstance().checkGetListBlockComplete();
                     }
@@ -82,11 +82,11 @@ public class ListUserNameByUserId extends ProcessorBase {
                 if (contact == null) {
                     contact = new AzContact();
                     contact.setUserId(userId);
-                    contact.setAzStackUserId(azStackUserId);
+                    contact.setChatSdkUserId(chatSdkUserId);
                     contact.setLastVisitDate(lastVisitDate);
                     contact.setStatus(status);
                 } else {
-                    contact.setAzStackUserId(azStackUserId);
+                    contact.setChatSdkUserId(chatSdkUserId);
                     contact.setLastVisitDate(lastVisitDate);
                     contact.setStatus(status);
                 }
@@ -97,19 +97,19 @@ public class ListUserNameByUserId extends ProcessorBase {
 //                    contact.setAvatar(avatar);
 
                     JSONObject ob = new JSONObject();
-                    ob.put("azStackUserId", azStackUserId);
+                    ob.put("chatSdkUserId", chatSdkUserId);
                     ob.put("userId", userId);
                     ob.put("name", fullname);
                     arrUserInfoGetted.put(ob);
                 }
                 UserManager.getInstance().addContactNeedGetInfo(contact);
-                azStackUserIds.add(azStackUserId);
+                chatSdkUserIds.add(chatSdkUserId);
             }
-            if (arrUserInfoGetted.length() > 0 && AzStackClient.getInstance() != null) {
-                AzStackClient.getInstance().getUserInfoComplete(arrUserInfoGetted, purpose);
+            if (arrUserInfoGetted.length() > 0 && ChatSdkClient.getInstance() != null) {
+                ChatSdkClient.getInstance().getUserInfoComplete(arrUserInfoGetted, purpose);
             }
-            if (AzStackClient.getInstance().getUserListener() != null) {
-                AzStackClient.getInstance().getUserListener().getUserInfo(azStackUserIds, purpose);
+            if (ChatSdkClient.getInstance().getUserListener() != null) {
+                ChatSdkClient.getInstance().getUserListener().getUserInfo(chatSdkUserIds, purpose);
             }
         } catch (JSONException e) {
             e.printStackTrace();

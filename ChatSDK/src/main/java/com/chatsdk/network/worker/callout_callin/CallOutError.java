@@ -7,7 +7,7 @@ import com.chatsdk.network.worker.ProcessorBase;
 import com.chatsdk.service.NotifyService;
 
 /**
- * Created by v2tien on 2018-01-19.
+ * Created by Zaider
  */
 
 public class CallOutError extends ProcessorBase {

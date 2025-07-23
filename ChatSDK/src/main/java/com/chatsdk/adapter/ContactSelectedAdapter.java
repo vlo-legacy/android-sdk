@@ -14,7 +14,7 @@ import com.chatsdk.database.model.AzContact;
 import java.util.List;
 
 /**
- * Created by luannguyen on 11/23/2015.
+ * Created by Zaider
  */
 public class ContactSelectedAdapter extends BaseAdapter {
 
@@ -57,7 +57,7 @@ public class ContactSelectedAdapter extends BaseAdapter {
         ViewHolder holder;
         if (convertView == null) {
             holder = new ViewHolder();
-            convertView = mLayoutInflater.inflate(R.layout.azstack_selected_contact_row, null);
+            convertView = mLayoutInflater.inflate(R.layout.chatsdk_selected_contact_row, null);
             holder.imAvatar = (ImageView) convertView.findViewById(R.id.im_avatar);
             holder.imOverlay = (ImageView) convertView.findViewById(R.id.im_overlay);
             convertView.setTag(holder);

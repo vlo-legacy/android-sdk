@@ -10,7 +10,7 @@ public class AzProgressDialog extends ProgressDialog {
 
 	public AzProgressDialog(Context context, String message) {
 		super(context);
-		setContentView(R.layout.azstack_progress_dialog);
+		setContentView(R.layout.chatsdk_progress_dialog);
 		setCancelable(true);
 		TextView tvMessage = (TextView)findViewById(R.id.tv_message);
 		tvMessage.setText(message);

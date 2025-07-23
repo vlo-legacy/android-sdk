@@ -7,7 +7,7 @@ import org.json.JSONObject;
 import org.webrtc.MediaStream;
 
 /**
- * Created by tantn on 3/15/2016.
+ * Created by Zaider
  */
 public class MyWebRtcCallListener implements WebRtcCallListener {
 

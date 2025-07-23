@@ -21,7 +21,7 @@ public class CallToHolder extends BaseHolder {
 
     public CallToHolder(Context context, LayoutInflater inflater) {
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_call_to, null);
+            view = inflater.inflate(R.layout.chatsdk_row_call_to, null);
         }
         if (AzOptions.CODE_TYPE == 1)
             view = inflater.inflate(R.layout.emma_row_call_to, null);
@@ -58,9 +58,9 @@ public class CallToHolder extends BaseHolder {
         tvTime.setText(imMessage.getShortDate());
 
         if (imMessage.getState() == Constant.MESSAGE_CALL_MISSED) {
-            imCall.setImageResource(R.drawable.azstack_ic_call_miss);
+            imCall.setImageResource(R.drawable.chatsdk_ic_call_miss);
         } else {
-            imCall.setImageResource(R.drawable.azstack_ic_call_to);
+            imCall.setImageResource(R.drawable.chatsdk_ic_call_to);
         }
     }
 

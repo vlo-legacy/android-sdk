@@ -67,7 +67,7 @@ public class BroadcastAdapter extends BaseAdapter {
         final ViewHolder holder = new ViewHolder();
 
         final Group group = groups.get(position);
-        convertView = inflater.inflate(R.layout.azstack_row_favorite_conversations, null);
+        convertView = inflater.inflate(R.layout.chatsdk_row_favorite_conversations, null);
         holder.tvName = (TextView) convertView.findViewById(R.id.tv_name);
         holder.imAvatar = (ImageView) convertView.findViewById(R.id.im_avatar);
         convertView.setTag(holder);

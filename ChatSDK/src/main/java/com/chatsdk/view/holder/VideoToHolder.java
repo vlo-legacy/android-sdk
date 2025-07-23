@@ -50,7 +50,7 @@ public class VideoToHolder extends BaseHolder {
     public VideoToHolder(Context context, LayoutInflater inflater) {
         mContext = context;
 //        if (AzOptions.CODE_TYPE == 0)
-//            view = inflater.inflate(R.layout.azstack_row_file_send, null);
+//            view = inflater.inflate(R.layout.chatsdk_row_file_send, null);
 //        if (AzOptions.CODE_TYPE == 1)
         view = inflater.inflate(R.layout.emma_row_video_send, null);
         tvTime = (TextView) view.findViewById(R.id.tv_time);
@@ -117,10 +117,10 @@ public class VideoToHolder extends BaseHolder {
         // kiem tra xem da download chua
         if (message.getIsDownloadFile() == 0) {
             // chua download
-            btnOpen.setImageResource(R.drawable.azstack_ic_download);
+            btnOpen.setImageResource(R.drawable.chatsdk_ic_download);
         } else if (message.getIsDownloadFile() == 1) {
             // da download
-            btnOpen.setImageResource(R.drawable.azstack_ic_play_black);
+            btnOpen.setImageResource(R.drawable.chatsdk_ic_play_black);
         }
 
         if (ProgressManager.getInstance().containProgress(message.getMsgId())) {
@@ -222,7 +222,7 @@ public class VideoToHolder extends BaseHolder {
                             Common.messageDb.updateMessageDownloadState(message);
                             vUpload.setVisibility(View.GONE);
                             btnOpen.setVisibility(View.VISIBLE);
-                            btnOpen.setImageResource(R.drawable.azstack_ic_download_file);
+                            btnOpen.setImageResource(R.drawable.chatsdk_ic_download_file);
                             Utils.reportMessage(Common.context,
                                     Common.context.getString(R.string.chatsdk_file_not_found_download_again));
                         }
@@ -263,25 +263,25 @@ public class VideoToHolder extends BaseHolder {
             }
             break;
             case Constant.MESSAGE_SENDING: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sending);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sending);
             }
             break;
             case Constant.MESSAGE_SENT: {
                 if (message.getChatType() == Constant.CHAT_TYPE_ROOM)
                     imvStatusSend.setVisibility(View.GONE);
-                imvStatusSend.setImageResource(R.drawable.azstack_message_sent);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_sent);
             }
             break;
             case Constant.MESSAGE_DELIVERED: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_delivered);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_delivered);
             }
             break;
             case Constant.MESSAGE_BLOCK: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_block);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_block);
             }
             break;
             case Constant.MESSAGE_SEND_ERROR: {
-                imvStatusSend.setImageResource(R.drawable.azstack_message_error);
+                imvStatusSend.setImageResource(R.drawable.chatsdk_message_error);
                 btnResend.setVisibility(View.VISIBLE);
             }
             break;
@@ -325,7 +325,7 @@ public class VideoToHolder extends BaseHolder {
 //                                btnOpen.setVisibility(View.VISIBLE);
 //
 //                                // set message downloaded
-//                                btnOpen.setImageResource(R.drawable.azstack_ic_open_file);
+//                                btnOpen.setImageResource(R.drawable.chatsdk_ic_open_file);
 //                                try {
 //                                    message.setIsDownloadFile(1);
 //                                    Common.messageDb.updateMessageDownloadState(message);

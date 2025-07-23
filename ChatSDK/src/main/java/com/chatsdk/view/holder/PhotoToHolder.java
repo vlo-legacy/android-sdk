@@ -38,7 +38,7 @@ public class PhotoToHolder extends BaseHolder {
     public PhotoToHolder(Context context, LayoutInflater inflater) {
         mContext = context;
         if (AzOptions.CODE_TYPE == 0) {
-            view = inflater.inflate(R.layout.azstack_row_photo_to, null);
+            view = inflater.inflate(R.layout.chatsdk_row_photo_to, null);
         } else if (AzOptions.CODE_TYPE == 1) {
             view = inflater.inflate(R.layout.emma_row_photo_to, null);
             imvBroadcast = (ImageView) view.findViewById(R.id.imv_broadcast);
@@ -115,8 +115,8 @@ public class PhotoToHolder extends BaseHolder {
         }
 
         DisplayImageOptions options = new DisplayImageOptions.Builder().cacheInMemory(true).cacheOnDisk(true)
-                .resetViewBeforeLoading(true).showImageOnLoading(R.drawable.azstack_photo_loading).showImageForEmptyUri(R.drawable.azstack_photo_loading)
-                .showImageOnFail(R.drawable.azstack_photo_loading).resetViewBeforeLoading(true).build();
+                .resetViewBeforeLoading(true).showImageOnLoading(R.drawable.chatsdk_photo_loading).showImageForEmptyUri(R.drawable.chatsdk_photo_loading)
+                .showImageOnFail(R.drawable.chatsdk_photo_loading).resetViewBeforeLoading(true).build();
         fileUrl = imMessage.getFileUrl();
         String path = imMessage.getPath();
         if (path != null && path.length() > 10 && !path.equals(fileUrl)) {

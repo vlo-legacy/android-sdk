@@ -100,7 +100,7 @@ public class ClearableEditText extends EditText implements OnTouchListener,
 		xD = getCompoundDrawables()[2];
 		if (xD == null) {
 			xD = getResources()
-.getDrawable(R.drawable.azstack_ic_x);
+.getDrawable(R.drawable.chatsdk_ic_x);
 		}
 		xD.setBounds(0, 0, xD.getIntrinsicWidth(), xD.getIntrinsicHeight());
 		setClearIconVisible(false);

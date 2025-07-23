@@ -7,9 +7,9 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.database.sqlite.SQLiteStatement;
 
-import com.chatsdk.AzStackClient;
-import com.chatsdk.AzStackConversation;
-import com.chatsdk.AzStackMessage;
+import com.chatsdk.ChatSdkClient;
+import com.chatsdk.ChatSdkConversation;
+import com.chatsdk.ChatSdkMessage;
 import com.chatsdk.R;
 import com.chatsdk.business.GroupManager;
 import com.chatsdk.business.RoomManager;
@@ -383,23 +383,23 @@ public class MessageHandler extends SQLiteOpenHelper {
         return conversations;
     }
 
-    public List<AzStackConversation> getListAzStackConversation(long minConverstionModified) {
-        List<AzStackConversation> conversations = new ArrayList<AzStackConversation>();
+    public List<ChatSdkConversation> getListChatSdkConversation(long minConverstionModified) {
+        List<ChatSdkConversation> conversations = new ArrayList<ChatSdkConversation>();
         String query = "SELECT * FROM " + ConversationConstant.TABLE_NAME + " WHERE " + ConversationConstant.MODIFIED + " < " + minConverstionModified + " ORDER BY "
                 + ConversationConstant.DATETIME + " DESC LIMIT 10";
         Cursor cursor = writeDatabase.rawQuery(query, null);
         if (cursor != null) {
             if (cursor.moveToFirst()) {
                 do {
-                    AzStackConversation azStackConversation = new AzStackConversation();
-                    azStackConversation.setId(cursor.getInt(0));
-                    azStackConversation.setText(cursor.getString(4));
-                    azStackConversation.setLastMessageType(cursor.getInt(6));
-                    azStackConversation.setTotalUnreadMessage(cursor.getInt(10));
-                    azStackConversation.setName(cursor.getString(11));
-                    azStackConversation.setLastMessageState(cursor.getInt(13));
-                    azStackConversation.setModified(cursor.getLong(14));
-                    conversations.add(azStackConversation);
+                    ChatSdkConversation chatSdkConversation = new ChatSdkConversation();
+                    chatSdkConversation.setId(cursor.getInt(0));
+                    chatSdkConversation.setText(cursor.getString(4));
+                    chatSdkConversation.setLastMessageType(cursor.getInt(6));
+                    chatSdkConversation.setTotalUnreadMessage(cursor.getInt(10));
+                    chatSdkConversation.setName(cursor.getString(11));
+                    chatSdkConversation.setLastMessageState(cursor.getInt(13));
+                    chatSdkConversation.setModified(cursor.getLong(14));
+                    conversations.add(chatSdkConversation);
                 } while (cursor.moveToNext());
             }
             if (cursor != null && !cursor.isClosed()) {
@@ -409,21 +409,21 @@ public class MessageHandler extends SQLiteOpenHelper {
         return conversations;
     }
 
-    public AzStackConversation getAzStackConversationById(int conversationId) {
+    public ChatSdkConversation getChatSdkConversationById(int conversationId) {
         String query = "SELECT * FROM " + ConversationConstant.TABLE_NAME + " WHERE " + ConversationConstant.ID + " = " + conversationId + " LIMIT 1";
         Cursor cursor = writeDatabase.rawQuery(query, null);
         if (cursor != null) {
             if (cursor.moveToFirst()) {
                 do {
-                    AzStackConversation azStackConversation = new AzStackConversation();
-                    azStackConversation.setId(cursor.getInt(0));
-                    azStackConversation.setText(cursor.getString(4));
-                    azStackConversation.setLastMessageType(cursor.getInt(6));
-                    azStackConversation.setTotalUnreadMessage(cursor.getInt(10));
-                    azStackConversation.setName(cursor.getString(11));
-                    azStackConversation.setLastMessageState(cursor.getInt(13));
-                    azStackConversation.setModified(cursor.getLong(14));
-                    return azStackConversation;
+                    ChatSdkConversation chatSdkConversation = new ChatSdkConversation();
+                    chatSdkConversation.setId(cursor.getInt(0));
+                    chatSdkConversation.setText(cursor.getString(4));
+                    chatSdkConversation.setLastMessageType(cursor.getInt(6));
+                    chatSdkConversation.setTotalUnreadMessage(cursor.getInt(10));
+                    chatSdkConversation.setName(cursor.getString(11));
+                    chatSdkConversation.setLastMessageState(cursor.getInt(13));
+                    chatSdkConversation.setModified(cursor.getLong(14));
+                    return chatSdkConversation;
                 } while (cursor.moveToNext());
             }
             if (cursor != null && !cursor.isClosed()) {
@@ -860,8 +860,8 @@ public class MessageHandler extends SQLiteOpenHelper {
     }
 
     // Get messages by user name
-    public List<AzStackMessage> getAzStackMessage(int userId, long minMessageCreate) {
-        List<AzStackMessage> messages = new ArrayList<AzStackMessage>();
+    public List<ChatSdkMessage> getChatSdkMessage(int userId, long minMessageCreate) {
+        List<ChatSdkMessage> messages = new ArrayList<ChatSdkMessage>();
         String query = "SELECT * FROM " + MessageConstant.TABLE_NAME + " WHERE(" + MessageConstant.FROM_USER_ID
                 + " = ? AND " + MessageConstant.TO_USER_ID + " = ?) OR(" + MessageConstant.FROM_USER_ID + " = ? AND "
                 + MessageConstant.TO_USER_ID + " = ?) AND " + MessageConstant.CREATED + " < ? ORDER BY " + MessageConstant.CREATED + " DESC LIMIT 50";
@@ -871,23 +871,23 @@ public class MessageHandler extends SQLiteOpenHelper {
         if (cursor != null) {
             if (cursor.moveToFirst()) {
                 do {
-                    AzStackMessage azStackMessage = new AzStackMessage();
-                    azStackMessage.setId(cursor.getInt(0));
-                    azStackMessage.setConversationId(cursor.getInt(2));
-                    azStackMessage.setText(cursor.getString(8));
-                    azStackMessage.setState(cursor.getInt(9));
-                    azStackMessage.setType(cursor.getInt(10));
-                    azStackMessage.setRead(cursor.getInt(11));
-                    azStackMessage.setCreated(cursor.getLong(36));
-                    azStackMessage.setStickerCatId(cursor.getInt(18));
-                    azStackMessage.setStickerName(cursor.getString(19));
-                    azStackMessage.setFileUrl(cursor.getString(32));
-                    azStackMessage.setFilePath(cursor.getString(12));
-                    azStackMessage.setFileSize(cursor.getInt(28));
-                    azStackMessage.setAudioDuration(cursor.getDouble(17));
-                    azStackMessage.setLocationLat(cursor.getString(14));
-                    azStackMessage.setLocationLng(cursor.getString(15));
-                    messages.add(azStackMessage);
+                    ChatSdkMessage chatSdkMessage = new ChatSdkMessage();
+                    chatSdkMessage.setId(cursor.getInt(0));
+                    chatSdkMessage.setConversationId(cursor.getInt(2));
+                    chatSdkMessage.setText(cursor.getString(8));
+                    chatSdkMessage.setState(cursor.getInt(9));
+                    chatSdkMessage.setType(cursor.getInt(10));
+                    chatSdkMessage.setRead(cursor.getInt(11));
+                    chatSdkMessage.setCreated(cursor.getLong(36));
+                    chatSdkMessage.setStickerCatId(cursor.getInt(18));
+                    chatSdkMessage.setStickerName(cursor.getString(19));
+                    chatSdkMessage.setFileUrl(cursor.getString(32));
+                    chatSdkMessage.setFilePath(cursor.getString(12));
+                    chatSdkMessage.setFileSize(cursor.getInt(28));
+                    chatSdkMessage.setAudioDuration(cursor.getDouble(17));
+                    chatSdkMessage.setLocationLat(cursor.getString(14));
+                    chatSdkMessage.setLocationLng(cursor.getString(15));
+                    messages.add(chatSdkMessage);
                 } while (cursor.moveToNext());
             }
             if (cursor != null && !cursor.isClosed()) {
@@ -1237,8 +1237,8 @@ public class MessageHandler extends SQLiteOpenHelper {
         }
 
         if (totalConversationUnread > 1) {
-            notificationInfo.title = AzStackClient.getInstance().getNotificationTitle();
-            notificationInfo.intent = AzStackClient.getInstance().getHomeIntent();
+            notificationInfo.title = ChatSdkClient.getInstance().getNotificationTitle();
+            notificationInfo.intent = ChatSdkClient.getInstance().getHomeIntent();
         } else if (totalConversationUnread == 1) {
             int userId = oneConversation.getUserId();
             if (oneConversation.getChatType() == Constant.CHAT_TYPE_PRIVATE) {

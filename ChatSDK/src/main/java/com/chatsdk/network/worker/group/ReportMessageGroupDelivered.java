@@ -2,7 +2,7 @@ package com.chatsdk.network.worker.group;
 
 import org.json.JSONArray;
 
-import com.chatsdk.AzStackClient;
+import com.chatsdk.ChatSdkClient;
 import com.chatsdk.business.GroupManager;
 import com.chatsdk.business.UserManager;
 import com.chatsdk.common.Common;
@@ -84,8 +84,8 @@ public class ReportMessageGroupDelivered extends ProcessorBase {
                     }
                 }
                 GroupNotifyService.notifyMessageGroupDelivered(msgId, groupId, imMessage.getGroupNumDilivery());
-                if (AzStackClient.getInstance().getAzStackReportSentMessageListener() != null && conversation != null)
-                    AzStackClient.getInstance().getAzStackReportSentMessageListener().onUpdateState(msgId, conversation.getId(), Constant.MESSAGE_DELIVERED);
+                if (ChatSdkClient.getInstance().getChatSdkReportSentMessageListener() != null && conversation != null)
+                    ChatSdkClient.getInstance().getChatSdkReportSentMessageListener().onUpdateState(msgId, conversation.getId(), Constant.MESSAGE_DELIVERED);
             }
         } catch (Exception e) {
             e.printStackTrace();

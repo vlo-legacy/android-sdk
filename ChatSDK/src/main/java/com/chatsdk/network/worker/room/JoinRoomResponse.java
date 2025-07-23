@@ -21,7 +21,7 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * Created by VuVan on 08/04/2016.
+ * Created by Zaider
  */
 public class JoinRoomResponse extends ProcessorBase {
     @Override

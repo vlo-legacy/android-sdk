@@ -60,7 +60,7 @@ public class PublicGroupListActivity extends CusActionbarActivity {
         super.onCreate(savedInstanceState);
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
 
-        setContentView(R.layout.azstack_activity_group_list);
+        setContentView(R.layout.chatsdk_activity_group_list);
 
         lvGroup = (ListView) findViewById(R.id.groups);
         vSearch = findViewById(R.id.v_search);
@@ -109,7 +109,7 @@ public class PublicGroupListActivity extends CusActionbarActivity {
         lvGroup.setVisibility(View.VISIBLE);
         vSearch.setVisibility(View.GONE);
         getSupportActionBar().show();
-        Animation animation = android.view.animation.AnimationUtils.loadAnimation(PublicGroupListActivity.this, R.anim.azstack_layout_close);
+        Animation animation = android.view.animation.AnimationUtils.loadAnimation(PublicGroupListActivity.this, R.anim.chatsdk_layout_close);
         animation.setDuration(250);
         vSearch.setAnimation(animation);
         vSearch.animate();
@@ -143,7 +143,7 @@ public class PublicGroupListActivity extends CusActionbarActivity {
             public void onClick(View view) {
                 if (vSearch.getVisibility() == View.VISIBLE) {
                     closeLayout();
-                    getSupportActionBar().setHomeAsUpIndicator(R.drawable.azstack_type_back);
+                    getSupportActionBar().setHomeAsUpIndicator(R.drawable.chatsdk_type_back);
 
                     getGroups();
                     getSupportActionBar().show();
@@ -334,7 +334,7 @@ public class PublicGroupListActivity extends CusActionbarActivity {
                 etSearch.setText("");
                 vSearch.setVisibility(View.VISIBLE);
                 getSupportActionBar().hide();
-                Animation animation1 = android.view.animation.AnimationUtils.loadAnimation(PublicGroupListActivity.this, R.anim.azstack_layout_open);
+                Animation animation1 = android.view.animation.AnimationUtils.loadAnimation(PublicGroupListActivity.this, R.anim.chatsdk_layout_open);
                 animation1.setDuration(250);
                 vSearch.setAnimation(animation1);
                 vSearch.animate();

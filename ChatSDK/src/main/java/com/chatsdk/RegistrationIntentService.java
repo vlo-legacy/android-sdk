@@ -9,7 +9,7 @@ import com.google.android.gms.gcm.GoogleCloudMessaging;
 import com.google.android.gms.iid.InstanceID;
 
 /**
- * Created by Luan Nguyen on 7/6/2015.
+ * Created by Zaider
  */
 public class RegistrationIntentService extends IntentService {
 
@@ -25,7 +25,7 @@ public class RegistrationIntentService extends IntentService {
             synchronized (TAG) {
                 InstanceID instanceID = InstanceID.getInstance(this);
                 String token = instanceID.getToken(
-                        AzStackClient.getInstance().getOptions().getGoogleCloudMessagingId(),
+                        ChatSdkClient.getInstance().getOptions().getGoogleCloudMessagingId(),
                         GoogleCloudMessaging.INSTANCE_ID_SCOPE, null);
                 String bundleId = getPackageName();
                 ServerUtilities.register(this, token, bundleId);
